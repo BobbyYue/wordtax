@@ -1,84 +1,144 @@
-# WordTax · 表达税
+# WordTax · 表达税（v3.4.0）
 
 **简体中文** · [English](README.en.md)
 
-面向 Codex、Claude Code、Cursor、Antigravity 等主流 AI Agent 的**文档价值评分、表达税诊断、手术刀改稿与低税起草工具**（原名：`the-grader`）。
+**核心定位**：WordTax 把文档的**内容含金量（`内容分 C`）**与**读者吸收率（`有效读懂率 E_eff`）**拆开测量，算出糟糕表达吞掉的价值损耗（**`表达税 = C − C × E_eff`**），并按预计提分（`ΔV`）给出 1 对 1 改稿处方。
 
-一份方案写得再扎实，只要读者扫读 15 秒找不到结论、被大段文字墙和绕弯长句卡住，真实传递出去的价值就会打折。WordTax 把**内容本身值多少分（`内容分`）**与**目标读者能吸收几成（`有效读懂率`）**拆开度量：
+全仓仅用 **Python 3.9+ 标准库**，零第三方依赖，支持 Codex、Claude Code、Cursor 与 Antigravity；在 44 篇跨语种公开样稿上达成 **`21/21` 双盲胜负一致**。
 
-> **`实得总分 = 内容分 × 有效读懂率`**　｜　**`表达税 = 内容分 − 实得总分`**（被糟糕表达白白吞掉的价值）
-
-[效果示例](#效果示例) · [一分钟安装与试用](#一分钟安装与试用) · [四种常用用法](#四种常用用法) · [为什么算得准且防刷分](#为什么算得准且防刷分) · [参考与许可](#维护与许可)
+路线：[真实案例](#真实诊断案例) → [安装与用法](#一分钟安装) → [计分与防刷原理](#三明治算分闭环) → [深度交互手册](#交互原理手册) → [适用边界与导览](#适用边界与局限)。
 
 ---
 
-## 效果示例
+## 真实诊断案例
 
-所有诊断书均为**零外部依赖的单文件 HTML**，下载后直接用本地浏览器打开即可查看总分瀑布图、22 项审计徽章与 1 对 1 可直接替换的改稿处方：
+所有报告均为**零外部依赖的单文件 HTML**，下载后直接用浏览器离线打开，即可查看总分瀑布图与 1 对 1 改稿处方：
 
-| 典型场景 | 发生了什么 | 评分拆解（`实得总分 = 内容分 × 读懂率`） | 原文与离线 HTML 报告 |
+| 案例类型 | 核心痛点与验证点 | 得分拆解（`V = C × E`） | 原文与离线报告 |
 | :--- | :--- | :--- | :--- |
-| **[高矿差壳 · 手术刀改稿前后对比](examples/zh-warehouse-decision/)** | 财务测算与风控边界极扎实，但被 600 字一逗到底字墙、文末埋结论与双重否定吞掉过半价值；不编造任何新事实，仅做结构重组即夺回 **`+47 分`** | 初稿：`87` × `45%` → **`39 分`**（表达税 `−48`）<br>改后：`89` × `97%` → **`86 分`**（表达税 `−3`） | [初稿](examples/zh-warehouse-decision/draft.md) · [改后稿](examples/zh-warehouse-decision/revised.md)<br>[初稿诊断 HTML](https://raw.githubusercontent.com/BobbyYue/wordtax/main/examples/zh-warehouse-decision/draft-diagnosis.html) · [复评对比 HTML](https://raw.githubusercontent.com/BobbyYue/wordtax/main/examples/zh-warehouse-decision/revision-comparison.html) |
-| **[低矿好壳 · 漂亮空壳防刷分](examples/zh-pretty-slop-trap/)** | Markdown 标题、加粗与表格极度工整（读懂率 `92%`），但暗藏环比减法算错（`84.0%→78.5%` 写成 `-7.5pp`）、无证据断言“唯一根因”与整段黑话口号 | `1.9` × `92%` → **`1.8 分`**（低分段保留一位小数梯度，触发暂缓发布红线） | [样稿](examples/zh-pretty-slop-trap/document.md)<br>[防刷分诊断 HTML](https://raw.githubusercontent.com/BobbyYue/wordtax/main/examples/zh-pretty-slop-trap/diagnosis-report.html) |
-| **[英文技术复盘（`--lang en`）](examples/en-cache-postmortem/)** | 缓存雪崩因果链与监控反证清晰，精准揪出行动项中的英文双重否定官僚缓冲句（`not unreasonable... to consider`）与缺失排期 | `88` × `94%` → **`82 分`**（表达税 `−6`） | [English Postmortem](examples/en-cache-postmortem/document.md)<br>[English Diagnosis HTML](https://raw.githubusercontent.com/BobbyYue/wordtax/main/examples/en-cache-postmortem/diagnosis-report.html) |
+| **高矿差壳改稿** | 测算扎实但困于 600 字逗号墙，仅靠结构重组夺回 `+47` 分 | 初稿 `87 × 45% = 39`<br>改后 `89 × 97% = 86` | [初稿](examples/zh-warehouse-decision/draft.md) · [改后稿](examples/zh-warehouse-decision/revised.md)<br>[初稿 HTML](https://raw.githubusercontent.com/BobbyYue/wordtax/main/examples/zh-warehouse-decision/draft-diagnosis.html) · [对比 HTML](https://raw.githubusercontent.com/BobbyYue/wordtax/main/examples/zh-warehouse-decision/revision-comparison.html) |
+| **漂亮空壳防刷** | 排版精致（`E = 92%`），但环比算错且无证据强下唯一根因 | `1.9 × 92% = 1.8`<br>（触发暂缓发布） | [样稿](examples/zh-pretty-slop-trap/document.md)<br>[诊断 HTML](https://raw.githubusercontent.com/BobbyYue/wordtax/main/examples/zh-pretty-slop-trap/diagnosis-report.html) |
+| **英文故障复盘** | 因果反证扎实，精准揪出行动项双重否定缓冲句与漏排期 | `88 × 94% = 82`<br>（表达税 `−6`） | [English RFC](examples/en-cache-postmortem/document.md)<br>[Report HTML](https://raw.githubusercontent.com/BobbyYue/wordtax/main/examples/en-cache-postmortem/diagnosis-report.html) |
 
 ---
 
-## 一分钟安装与试用
+## 一分钟安装
 
-全仓仅使用 **Python 3.9+ 标准库**，**无需 `pip install` 任何第三方包**，开箱支持 Codex、Claude Code、Cursor、Antigravity 等兼容 `SKILL.md` 的 AI 宿主。
-
-**1. 克隆到通用技能目录：**
+**第 1 步 · 克隆到通用技能目录**（无需 `pip install` 任何包）：
 
 ```bash
 mkdir -p ~/.agents/skills
 git clone https://github.com/BobbyYue/wordtax.git ~/.agents/skills/wordtax
 ```
 
-**2. 打开对话直接诊断或改稿：**
+**第 2 步 · 在对话中直接调用**（报告语言自动对齐提问语言）：
 
 ```text
-用 wordtax 给下面这篇方案打分诊断，生成离线 HTML 报告，并告诉我先改哪两处提分最多：
-（粘贴你的文档正文、本地文件路径，或已授权的在线文档链接）
+用 wordtax 给下面这篇方案打分诊断，生成离线 HTML 报告，并列出提分最高的两处修改：
+（粘贴正文、本地文件路径，或已授权的在线文档链接）
 ```
 
-<details>
-<summary>其他宿主路径（Claude Code / Codex / Cursor）、版本更新与本地自检</summary>
-
-- **其他宿主目录**：若你的宿主从 `~/.claude/skills`、`~/.codex/skills` 或项目内 `.cursor/skills` 读取技能，把克隆目标换为对应目录下的 `wordtax`（或建立软链接 `ln -s ~/.agents/skills/wordtax ~/.claude/skills/wordtax`）即可。
-- **如何更新**：在安装目录运行 `git pull --ff-only`。
-- **命令行自检**：无需调用大模型，可在仓库目录运行 `python3 -B -m unittest discover -s tests -p 'test_*.py'` 跑完全套回归测试。
-
-</details>
+- **其他宿主目录**：Claude Code、Codex 或 Cursor 用户，可克隆或软链至 `~/.claude/skills/wordtax`、`~/.codex/skills/wordtax` 或 `.cursor/skills/wordtax`。
+- **本地无模型自检**：在仓库根目录运行 `python3 -B -m unittest discover -s tests -p 'test_*.py'`，即可跑完 554 项回归测试。
 
 ---
 
 ## 四种常用用法
 
-在对话中直接用自然语言交代目标即可，Agent 会按需加载对应模块，不会一次性把无关规范塞进上下文：
+在对话中直接交代目标即可，Agent 会按需加载对应手册，不会把无关规则塞进上下文：
 
-| 你想做的事 | 直接这样对 AI 说 | 对应工作方式 |
+| 使用目标 | 直接这样对 AI 说 | 后台执行机制 |
 | :--- | :--- | :--- |
-| **给现成文章算分、查表达税** | “用 `wordtax` 给这篇技术方案面向跨团队同事打分，出 HTML 诊断书。” | **单轮快评轨**：本地程序先查排版几何与数字加总，大模型取证记账，Python 确定性算分并按提分幅度排优先级 |
-| **按处方做手术刀改稿并复评** | “按刚才 `wordtax` 的处方帮我改一版，不准编造新数据，改完出前后对比 HTML。” | **Judge → Fix 改稿轨**：篇幅受控在原文 `1.05×` 以内，自动拦截“未补新证据却虚抬内容分”及表格/样式丢失 |
-| **从零起草低表达税文档** | “参考 `wordtax` 标准，把这份实验记录写成给业务负责人看的决策复盘，写完自测。” | **写前导航 + 写后自检**：按 [写前高分规范](references/authoring-checklist.md) 起草，跑分过线后再交付 |
-| **抽水检验或隔离读者盲测** | “帮我对这篇长文跑 `wordtax` 物理抽删盲测（或三阶盲读抽查），看删掉背景段影不影响读懂。” | **反事实隔离盲测轨**：物理挖掉疑似注水段交给无记忆隔离子 Agent 盲答，用真实阅读损失锁死干货上限 |
+| **单篇诊断打分** | “用 `wordtax` 面向跨团队同事给这篇方案打分，出 HTML 报告。” | 静态几何与算术预扫 → 探针原文取证 → Python 算分与提分排序 |
+| **手术刀改稿** | “按 `wordtax` 处方改一版，禁编造数据，出前后对比 HTML。” | 篇幅限制 `≤ 1.05×`，拦截虚抬内容分与表格样式丢失 |
+| **低税从零起草** | “按 `wordtax` 标准把实验记录写成决策复盘，写完自测。” | 加载 [写前高分规范](references/authoring-checklist.md) 起草，静态自检过线后交付 |
+| **物理抽删盲测** | “对这篇长文跑 `wordtax` 抽删盲测，看删掉背景段有无损失。” | 挖掉疑似注水段交给隔离子 Agent 盲答，实测锁死干货上限 |
 
 ---
 
-## 为什么算得准且防刷分
+## 三明治算分闭环
 
-大模型直接当裁判给文章打分，极易出现**“看排版漂亮就给高分、一处语病连带扣光内容分、每次算术加权随心情漂移”**三大通病。WordTax 从工程与计分机制两层做了硬约束：
+**核心机制**：大模型直接打总分极易受“排版光环、跨维双扣、加权漂移”干扰；WordTax 强制**大模型只做取证记账，Python 独占全部算分公式**。
 
-- **大模型只取证记账，Python 独占全部算分公式**：入口 [SKILL.md](SKILL.md) 仅 7.5 KB；本地程序先完成段落字墙、表格算术闭合与长句卡点预扫，再向大模型下发当前单场景专属的填表契约。大模型只填“第几段见结论、有几处绕弯句、贴哪句原文当证据”，所有加权、封顶与每条改稿动作的提分测算 **100% 由本地 Python 代码确定性完成**。
-- **内容分过三道关，漂亮排版刷不出干货分**：内容分由**任务阶梯底盘 × 信噪比干货纯度 × 事实可信度**连乘得出。基础必答项没答全时自动锁死高阶洞察刷分通道；存在算术硬伤或无证据强下“唯一根因”会触发指数衰减与暂缓发布红线，同时在 10 分以下保留小数梯度，烂稿之间也能分出高下。
-- **宏观废话与单句绕弯分家，拒绝一处毛病扣两遍分**：整段车轱辘话唯一归入**内容干货纯度**扣减；表达维度的**句式流畅度**只管单句层面的多层长定语、双重否定和核心数字汉字长串，并直接限制读者的逐句解码上限。同一原文片段跨模块重复记账会被程序当场拦截打回。
-- **高阶得分必须贴出原文真引句**：申报“归因层”或“决策层”高分时，必须附带能在原文精确匹配到的机制解释、已排除的替代原因及改主意边界条件；贴不出真引句由代码自动降级封顶。
+```mermaid
+flowchart LR
+    A["1. Python lite-scan<br/>测字墙/算术/长句卡点<br/>下发单场景契约"] --> B["2. AI Agent 精读取证<br/>贴原文逐字引句<br/>填四维客观计数账本"]
+    B --> C["3. Python lite-score<br/>核验引文真伪与防双扣<br/>公式算分 + 提分模拟"]
+    C --> D["4. 离线 HTML 报告<br/>总分瀑布图 + 三轨处方"]
+```
+
+- **上下文按需隔离**：运行入口 [SKILL.md](SKILL.md) 仅 7.5 KB（81 行），`README`、示例与实证附录均不进入模型上下文。
+- **报错自愈防双扣**：大模型填完 `assessment.json` 后，若同一原句在内容和表达两边重复扣分，Python 当场报错打回修正。
+- **逐项反事实排优先级**：`scoring.py` 逐一把每个短板单独拉到健康值重算总分，按真实提分 `ΔV` 排出改稿先后顺序。
 
 ---
 
-## 维护与许可
+## 统一三因子内容分
 
-[技能执行总纲](SKILL.md) · [评分公式与参数规范](references/grading.md) · [中英术语表](references/glossary.md) · [写前高分规范](references/authoring-checklist.md) · [改稿与保真规范](references/rewrite-and-feishu.md) · [抽删与盲读规范](references/ablation-and-spotcheck.md) · [评价基准](evals/README.md) · [数学推导与双盲标定归档](appendix/README.md) · [版本记录](CHANGELOG.md)
+**公式设计**：排除了低分会断崖归零的“加减法混合扣分”，采用严格保正梯度的三因子连乘架构（`< 10` 分自动保留 1 位小数）：
 
-原创代码、计分模型与文档采用 [MIT License](LICENSE)；`assets/` 内置的公开语言学词表遵循各自目录内的原始开源/公开许可声明。
+$$C = \operatorname{round}\!\left(C_{\text{ladder}} \times G_{\text{purity}} \times G_{\text{trust}}\right)$$
+
+$$C_{\text{ladder}} = W_1 r_1 + W_2 \tilde{r}_1 r_2 + W_3 \tilde{r}_1 \tilde{r}_2 r_3, \quad G_{\text{purity}} = \frac{C_{\text{ladder}}}{C_{\text{ladder}} + 1.5 P_{\text{bloat}}}, \quad G_{\text{trust}} = e^{-0.19(n_{\text{core}} + 1.8 n_{\text{over}})^{1.5}} \cdot 0.15^m$$
+
+| 内容因子 | 核心参数与触发机制 | 解决的真实评分痛点 | 双盲标定出处 |
+| :--- | :--- | :--- | :--- |
+| **三阶嵌套底盘** | 门控 $\tilde{r}_1, \tilde{r}_2$，`90%` 饱和 | 基础必答不过关时锁死高阶刷分，达标即满分 | [附录 G](appendix/G-nested-ladder-v3/)（`0/15` 逆序） |
+| **信噪比纯度门** | 系数 `λ = 1.5`，`≤ 10%` 免罚 | 容忍自然过渡，超标车轱辘话按信噪比平滑衰减 | [附录 J](appendix/J-unified-3factor-v33/README.md)（`R² = +0.985`） |
+| **连续可信度门** | 越权权重 `1.8`，捏造乘 `0.15` | 统一惩罚算术硬伤与无证据强下结论，保正梯度 | [附录 J](appendix/J-unified-3factor-v33/README.md)（`21/21` 一致） |
+
+- **高阶认知强制验真**：申报“归因层”或“决策层”高分时，正文必须精确匹配到机制引句、排除的替代解释与反转条件，否则代码自动降级。
+
+---
+
+## 阅读漏斗与句法解耦
+
+**正交解耦原理**：模拟读者“看首屏 → 扫左缘 → 解码句子”的真实漏斗，并将**宏观整段废话**与**微观单句绕弯**彻底切开：
+
+$$V = C \times E_{\text{eff}}, \qquad E_{\text{eff}} = \left(E_{\text{top}}^{\alpha_s} \cdot \left(P_{\text{skim\_stay}}^{\gamma_{\text{stay}}(s, L)} \cdot P_{\text{decode}}\right)^{1 - \alpha_s}\right)^{\gamma_{\text{cd}}(s)}$$
+
+| 读懂率环节 | 度量对象 | 关键门禁与自适应弹性 | 双盲实证结果 |
+| :--- | :--- | :--- | :--- |
+| **首屏切题 $E_{\text{top}}$** | 前 3 行主结论与路线 | 首屏塞未定义英文缩写或巨幅画板时，程序自动压顶 | [附录 H](appendix/H-fpattern-causal-readability/)（`0/41` 逆序） |
+| **扫读留存 $P_{\text{skim\_stay}}$** | 标题导航、左缘锚词与字墙 | 篇幅 $L$ 越长，留存弹性 $\gamma_{\text{stay}}(s,L)$ 自动收紧 | [附录 D](appendix/D-layout-thresholds-120/README.md)（125 字墙阈值） |
+| **句法解码 $P_{\text{decode}}$** | 术语解释、衔接与分句流畅 | `句式流畅度 s_syntax` 以 `+0.25` 刚性封顶解码上限 | [附录 K](appendix/K-orthogonality-syntax-decoupling-v34/README.md)（`r = 0.989`） |
+| **场景弹性 $\gamma_{\text{cd}}(s)$** | 矿石与外壳的取舍权重 | 决策分析 `0.85` 保干货，执行 `1.00`，短消息 `1.05` 重扫读 | [附录 I](appendix/I-asymmetric-elasticity/README.md)（`0/15` 逆序） |
+
+- **消除跨模块双扣（`v3.4` 升级）**：整段空话只归内容纯度扣分；`s_syntax` 按呼吸分句只抓超 32 字长分句、多层“的”字链、多重否定与汉字长数字，跨模块相关从 `+0.947` 降至 **`+0.162`**。
+
+---
+
+## 交互原理手册
+
+想深挖完整数学推导、大模型训练局限对比或共线性体检过程，可下载以下三部**零外部依赖的离线 HTML 手册**直接阅读：
+
+| 手册名称 | 核心内容范围 | 适合读者 | 离线文件与下载 |
+| :--- | :--- | :--- | :--- |
+| **全景架构指南** | 22 子场景路由，CLI 与测试样例 | 使用者与接入者 | [源码](appendix/reports/wordtax_guide.html) · [下载](https://raw.githubusercontent.com/BobbyYue/wordtax/main/appendix/reports/wordtax_guide.html) |
+| **数学原理白皮书** | 训练局限，三因子推导与试算器 | 算法与方法审视者 | [源码](appendix/reports/wordtax_math_principles.html) · [下载](https://raw.githubusercontent.com/BobbyYue/wordtax/main/appendix/reports/wordtax_math_principles.html) |
+| **正交体检教科书** | 协方差，VIF 与互信息实测过程 | 指标设计研究者 | [源码](appendix/reports/wordtax_orthogonality_collinearity_textbook.html) · [下载](https://raw.githubusercontent.com/BobbyYue/wordtax/main/appendix/reports/wordtax_orthogonality_collinearity_textbook.html) |
+
+---
+
+## 适用边界与局限
+
+为避免误用评分数字，使用前请确认以下 4 条真实能力边界：
+
+- **外部事实需给源材料**：静态 `lite-score` 只核验文内算术闭合与引句匹配，不会联网查证未提供出处之外的商业事实真伪。
+- **同域专文需声明专家受众**：内部高门槛技术 RFC 若默认按 `peer` 跨团队受众评测，专业行话会被计入解码阻力；对口评审请指定 `--audience expert`。
+- **文学创作切勿套用功能档**：小说、散文与特写请使用 `--profile literary`，自动豁免倒金字塔首屏、125 字段落墙与职场术语限制。
+- **盲测标定与真人样本边界**：附录中大样本跨模型双盲用于锁定公式单调性与防串扰斜率；当前独立人工盲排基线为 12 场（见 [附录 C](appendix/C-expression-weights-and-human-ranking/README.md)），更大规模真人分行业基准仍需持续扩充。
+
+---
+
+## 仓库导览与许可
+
+| 目录 / 文件 | 运行时加载 | 职责说明 |
+| :--- | :--- | :--- |
+| [`SKILL.md`](SKILL.md) / [`config/`](config/) | **是（核心）** | 7.5 KB 渐进披露入口与 `scoring.json`、`lenses.json` 唯一参数真源 |
+| [`scripts/`](scripts/) / [`assets/`](assets/) | **是（按需）** | 纯标准库扫描、校验、算分、HTML 渲染引擎与离线字词频表 |
+| [`references/`](references/) | **按需单篇** | [评分规范](references/grading.md)、[术语表](references/glossary.md)、[改稿保真](references/rewrite-and-feishu.md)、[抽删盲读](references/ablation-and-spotcheck.md) |
+| [`examples/`](examples/) / [`appendix/`](appendix/README.md) | **否（零开销）** | 3 组示例报告，11 组附录与 5 份手册 |
+| [`tests/`](tests/) / [`evals/`](evals/README.md) | **否（开发 CI）** | 554 项纯标准库回归测试、DOM 快照测试、[仓库门禁](tools/check_repository.py)与[版本记录](CHANGELOG.md) |
+
+原创代码、计分模型与方法文档采用 [MIT License](LICENSE)；`assets/` 内置公开语言学词表遵循各自目录内的原始开源许可声明。

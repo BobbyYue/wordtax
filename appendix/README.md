@@ -24,14 +24,15 @@
 
 ---
 
-## 研发推导白皮书与实验方法论归档（`archive/`）
+## 交互式原理教科书与方法手册（`reports/`）
 
-以下四份零外部依赖的离线 HTML 为研发期公式推导讲义与标定工具归档（日常使用与接入无需阅读，直接看仓库根目录 `README.md` 与 `references/` 即可）：
+五份零外部依赖的自包含离线 HTML，下载后直接用浏览器打开即可阅读完整推导、交互试算与实证图表（仅供人类读者查阅，不进入 Agent 运行时上下文）：
 
-- **[wordtax_math_principles.html](archive/wordtax_math_principles.html)**：《WordTax 中的数学原理（v3.4）》——从大模型交叉熵与 RLHF/RLVR 训练背景出发，系统推导统一三因子内容公式、双层动态读懂率、五次关键架构演进、可证伪探针及专家挑刺局限。
-- **[wordtax_orthogonality_collinearity_textbook.html](archive/wordtax_orthogonality_collinearity_textbook.html)**：《正交性、相关性与多重共线性：WordTax 公式数学体检教科书》——从协方差、内积与夹角余弦讲到 FWL 偏相关、VIF、距离相关 `dCor` 与 KSG 互信息，完整呈现 v3.3 → v3.4 正交解耦实测数据。
-- **[wordtax_blind_experiment_methodology.html](archive/wordtax_blind_experiment_methodology.html)**：《表达四维权重盲测实验设计、计算全过程与迭代方法论》——详述 Bradley-Terry（条件 Logit）求解、96 场跨模型 vs 12 场人工盲排对比与零和不可识别规避方法。
-- **[human_blind_ranking_bench.html](archive/human_blind_ranking_bench.html)**：《文档人工盲排打标台》——离线交互页面，可直接开展人工成对盲排投票并实时拟合四维权重（公开版 `D1` 案例已替换为独立虚构零售 SaaS 周度诊断演示）。
+- **[wordtax_guide.html](reports/wordtax_guide.html)**：《WordTax v3.4 全景使用与架构指南》——面向使用者与工程接入者的完整功能导览、场景路由、三明治流水线与 CLI 手册。
+- **[wordtax_math_principles.html](reports/wordtax_math_principles.html)**：《WordTax 中的数学原理（v3.4）》——从大模型交叉熵与 RLHF/RLVR 训练背景出发，系统推导统一三因子内容公式、双层动态读懂率、五次关键架构演进、可证伪探针及专家挑刺局限。
+- **[wordtax_orthogonality_collinearity_textbook.html](reports/wordtax_orthogonality_collinearity_textbook.html)**：《正交性、相关性与多重共线性：WordTax 公式数学体检教科书》——从协方差、内积与夹角余弦讲到 FWL 偏相关、VIF、距离相关 `dCor` 与 KSG 互信息，完整呈现 v3.3 → v3.4 正交解耦实测数据。
+- **[wordtax_blind_experiment_methodology.html](reports/wordtax_blind_experiment_methodology.html)**：《表达四维权重盲测实验设计、计算全过程与迭代方法论》——详述 Bradley-Terry（条件 Logit）求解、96 场跨模型 vs 12 场人工盲排对比与零和不可识别规避方法。
+- **[human_blind_ranking_bench.html](reports/human_blind_ranking_bench.html)**：《文档人工盲排打标台》——离线交互页面，可直接开展人工成对盲排投票并实时拟合四维权重（公开版 `D1` 案例已替换为独立虚构零售 SaaS 周度诊断演示）。
 
 ---
 
