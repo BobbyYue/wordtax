@@ -1,0 +1,3 @@
+Rudolf Flesch, A New Readability Yardstick (1948), DOI 10.1037/h0057532.
+Public archival copy: https://files.eric.ed.gov/fulltext/ED506404.pdf
+Reading Ease combines average sentence length in words and average word length in syllables. The Grader implements the formula with its explicitly documented English counting scope. This is not a test of reading comprehension, quality, or suitability for Chinese.

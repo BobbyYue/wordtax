@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "version": "2.4.0",
+  "description": "WordTax v2.4.0 Scenario-Synchronized Adversarial Probe Library: core probes + domain probes automatically enabled/disabled to match the active scenario scorecard.",
+  "core_probes": [
+    {
+      "id": "delete_impact",
+      "tier": "core",
+      "active_scenarios": ["decision", "execution", "comprehension", "persuasion", "aesthetic"],
+      "tag_zh": "干货纯度",
+      "tag_en": "Trim Test",
+      "question_zh": "删掉会怎样？",
+      "question_en": "What breaks if we cut this?",
+      "purpose_zh": "识别注水块与无效重复，评估干货占比与注水扣分",
+      "purpose_en": "Identify fluff and redundant repetition to assess Substance Ratio and Fluff Penalty",
+      "falsification_test_zh": "抽删疑似注水段落或重复块后，核对核心必答结论与实证链是否零受损；若零受损即实锤注水。",
+      "falsification_test_en": "Remove suspected padding blocks and check whether core required conclusions or evidence chains lose anything; zero loss confirms fluff.",
+      "require_evidence_for_pass": false,
+      "caps": {
+        "fail": [
+          {"target": "content.r_dry", "max": 0.72, "reason_zh": "「删掉会怎样？」未通过（存在明显注水或重复块），干货占比上限锁死 ≤ 72%（内容凝练扣减 9.8 分；若注水超 35% 将接力启动注水扣分）", "reason_en": "Trim Test failed (clear fluff/repetition); Substance Ratio capped at <= 72% (Conciseness -9.8 pts; Fluff Penalty relays above 35% fluff)"}
+        ],
+        "partial": [
+          {"target": "content.r_dry", "max": 0.84, "reason_zh": "「删掉会怎样？」部分达标（局部冗余待裁），干货占比上限 ≤ 84%", "reason_en": "Trim Test partial; Substance Ratio capped at <= 84%"}
+        ]
+      }
+    },
+    {
+      "id": "non_obvious",
+      "tier": "core",
+      "active_scenarios": ["decision", "comprehension", "persuasion", "aesthetic"],
+      "disabled_reason_zh": "操作执行场景已关闭「机制/启发深度」，不要求 SOP/操作清单强凑反直觉洞见",
+      "disabled_reason_en": "Mechanism/Insight Depth is disabled in execution scorecards; do not force platitude tests on ops SOPs",
+      "tag_zh": "洞见增量",
+      "tag_en": "Insight Value",
+      "question_zh": "是不是正确的废话？",
+      "question_en": "Is this obvious platitude?",
+      "purpose_zh": "检验是否超越显而易见的常识，评估启发深度",
+      "purpose_en": "Check whether the draft goes beyond generic common sense to assess Insight Depth",
+      "falsification_test_zh": "能否在正文指认至少 1 条带原文引用的非显而易见定量发现、反直觉归因或具体取舍？举不出则不得打高洞察分。",
+      "falsification_test_en": "Can you cite >= 1 verbatim quote with a non-obvious quantitative finding, causal insight, or concrete tradeoff? Without grounded evidence, insight is capped.",
+      "require_evidence_for_pass": true,
+      "ungrounded_pass_cap": [
+        {"target": "content.s_insight", "max": 6.5, "reason_zh": "「是不是正确的废话？」虽判通过但缺少原文有效引文，启发深度自动封顶 ≤ 6.5 / 10（防手软高评）", "reason_en": "Insight probe marked pass without grounded source quote; Insight Depth capped at <= 6.5 / 10"}
+      ],
+      "caps": {
+        "fail": [
+          {"target": "content.s_insight", "max": 5.5, "reason_zh": "「是不是正确的废话？」未通过（整体偏常识套话），启发深度上限 ≤ 5.5 / 10", "reason_en": "Insight probe failed (platitude-heavy); Insight Depth capped at <= 5.5 / 10"}
+        ],
+        "partial": [
+          {"target": "content.s_insight", "max": 7.5, "reason_zh": "「是不是正确的废话？」部分达标（仅局部有增量），启发深度上限 ≤ 7.5 / 10", "reason_en": "Insight probe partial; Insight Depth capped at <= 7.5 / 10"}
+        ]
+      }
+    },
+    {
+      "id": "boundary_counterexample",
+      "tier": "core",
+      "active_scenarios": ["decision", "execution", "comprehension", "persuasion"],
+      "disabled_reason_zh": "文学与创意场景关闭「边界诚实度」与「数字闭合率」，不按工程口径查反例",
+      "disabled_reason_en": "Boundary Honesty and Number Accuracy are disabled in literary/creative scorecards",
+      "tag_zh": "依据与边界",
+      "tag_en": "Bounds & Claims",
+      "question_zh": "边界、口径、反例呢？",
+      "question_en": "Where are the boundaries, definitions, and counterexamples?",
+      "purpose_zh": "核对适用范围、统计口径与反例诚实度，评估边界诚实度与数字闭合率",
+      "purpose_en": "Verify scope limits, metric definitions, and counterexamples for Boundary Honesty and Number Accuracy",
+      "falsification_test_zh": "核对关键数字口径、时间窗、采样范围与反例是否诚实交代且前后自洽；检出未披露口径冲突或隐瞒前提即判 fail。",
+      "falsification_test_en": "Verify time windows, metric definitions, sample boundaries, and counterexamples are disclosed consistently; unacknowledged contradictions fail.",
+      "require_evidence_for_pass": false,
+      "caps": {
+        "fail": [
+          {"target": "content.r_boundary", "max": 0.55, "reason_zh": "「边界、口径、反例呢？」未通过（存在未披露边界或口径矛盾），边界诚实度上限 ≤ 55%", "reason_en": "Bounds & Claims probe failed; Boundary Honesty capped at <= 55%"},
+          {"target": "content.r_numeric", "max": 0.75, "reason_zh": "「边界、口径、反例呢？」未通过，数字闭合率联动上限 ≤ 75%", "reason_en": "Bounds & Claims probe failed; Number Accuracy capped at <= 75%"}
+        ],
+        "partial": [
+          {"target": "content.r_boundary", "max": 0.80, "reason_zh": "「边界、口径、反例呢？」部分达标，边界诚实度上限 ≤ 80%", "reason_en": "Bounds & Claims probe partial; Boundary Honesty capped at <= 80%"}
+        ]
+      }
+    },
+    {
+      "id": "reader_bottleneck",
+      "tier": "core",
+      "active_scenarios": ["decision", "execution", "comprehension", "persuasion"],
+      "disabled_reason_zh": "文学与创意场景关闭「可执行性」与首屏行动断点检查",
+      "disabled_reason_en": "Actionability and opening-action friction checks are disabled in literary/creative scorecards",
+      "tag_zh": "读者断点",
+      "tag_en": "Reader Friction",
+      "question_zh": "读者读完卡在哪一步？",
+      "question_en": "Where does the reader get stuck?",
+      "purpose_zh": "定位判断缺失或行动断点，评估判断清晰度与可执行性",
+      "purpose_en": "Locate missing judgments or Action Gaps to assess Judgment Clarity and Actionability",
+      "falsification_test_zh": "模拟首次读者从首屏到落地的阅读路径，定位第一个因缺少结论、路径或责任主体而被迫猜测的断点。",
+      "falsification_test_en": "Walk a first-time target reader from opening to action; flag the first step where they must guess a decision, owner, or next step.",
+      "require_evidence_for_pass": false,
+      "caps": {
+        "fail": [
+          {"target": "content.s_action", "max": 6.5, "reason_zh": "「读者读完卡在哪一步？」未通过（存在明显行动或理解卡点），可执行性上限 ≤ 6.5 / 10", "reason_en": "Reader Friction probe failed; Actionability capped at <= 6.5 / 10"},
+          {"target": "readability.E1.lead_hit", "max": 0.70, "reason_zh": "「读者读完卡在哪一步？」未通过（首屏或主路径阻断），开头结论上限 ≤ 70%", "reason_en": "Reader Friction probe failed; Opening Clarity capped at <= 70%"}
+        ],
+        "partial": [
+          {"target": "content.s_action", "max": 8.2, "reason_zh": "「读者读完卡在哪一步？」部分达标，可执行性上限 ≤ 8.2 / 10", "reason_en": "Reader Friction probe partial; Actionability capped at <= 8.2 / 10"}
+        ]
+      }
+    }
+  ],
+  "domain_probes": [
+    {
+      "id": "denominator_baseline",
+      "tier": "domain",
+      "tag_zh": "垂类 · 分母与基线",
+      "tag_en": "Domain · Denominator",
+      "question_zh": "涨幅和排名有没有给出分母、基数与同口径基线？",
+      "question_en": "Do percentages and rankings disclose their denominator, base count, and matched baseline?",
+      "purpose_zh": "面向数据分析/业务决策汇报，严防只报百分比不报基数或偷换对比周期",
+      "purpose_en": "For analytics and decision briefs: catch cherry-picked baselines, missing denominators, or mismatched periods",
+      "falsification_test_zh": "抽查文中所有百分比涨幅/跌幅与对比排名：是否同时标清分母、基数与统一时间窗？出现孤立涨幅或跨口径对比即判 fail。",
+      "falsification_test_en": "Audit all relative percentages and comparisons: are denominators, absolute bases, and matched time windows stated? Any unanchored percentage fails.",
+      "activate_when": {
+        "profiles": ["functional", "message"],
+        "scenarios": ["decision"]
+      },
+      "require_evidence_for_pass": false,
+      "caps": {
+        "fail": [
+          {"target": "content.r_numeric", "max": 0.65, "reason_zh": "「分母与基线探针」未通过（缺基数或对比口径不匹配），数字闭合率上限 ≤ 65%", "reason_en": "Denominator probe failed (missing base or mismatched baseline); Number Accuracy capped at <= 65%"},
+          {"target": "content.r_boundary", "max": 0.65, "reason_zh": "「分母与基线探针」未通过，边界诚实度联动上限 ≤ 65%", "reason_en": "Denominator probe failed; Boundary Honesty capped at <= 65%"}
+        ],
+        "partial": [
+          {"target": "content.r_numeric", "max": 0.82, "reason_zh": "「分母与基线探针」部分达标，数字闭合率上限 ≤ 82%", "reason_en": "Denominator probe partial; Number Accuracy capped at <= 82%"}
+        ]
+      }
+    },
+    {
+      "id": "tradeoff_failure_mode",
+      "tier": "domain",
+      "tag_zh": "垂类 · 取舍与失败模式",
+      "tag_en": "Domain · Tradeoffs",
+      "question_zh": "方案写清放弃了什么代价、以及失败回滚路径了吗？",
+      "question_en": "Does the proposal state explicit tradeoffs and failure/rollback modes?",
+      "purpose_zh": "面向技术方案/PRD/SOP，防止只列好处不写取舍、代价与异常兜底",
+      "purpose_en": "For specs, PRDs, and SOPs: prevent upside-only advocacy without costs, tradeoffs, or rollback paths",
+      "falsification_test_zh": "核查正文是否明确写出「被否决的备选方案/代价」及「失败或降级时的回滚策略」；只谈收益不谈代价与风险即判 fail。",
+      "falsification_test_en": "Check for explicit rejected alternatives/costs and failure rollback plans; upside-only proposals fail.",
+      "activate_when": {
+        "profiles": ["functional"],
+        "scenarios": ["decision", "execution"]
+      },
+      "require_evidence_for_pass": false,
+      "caps": {
+        "fail": [
+          {"target": "content.s_judgment", "max": 6.5, "reason_zh": "「取舍与失败模式探针」未通过（只讲收益无权衡），判断明确度上限 ≤ 6.5 / 10", "reason_en": "Tradeoffs probe failed (upside-only); Judgment Clarity capped at <= 6.5 / 10"},
+          {"target": "content.r_boundary", "max": 0.65, "reason_zh": "「取舍与失败模式探针」未通过（缺少失败与回滚边界），边界诚实度上限 ≤ 65%", "reason_en": "Tradeoffs probe failed (no rollback boundary); Boundary Honesty capped at <= 65%"}
+        ],
+        "partial": [
+          {"target": "content.s_judgment", "max": 8.2, "reason_zh": "「取舍与失败模式探针」部分达标，判断明确度上限 ≤ 8.2 / 10", "reason_en": "Tradeoffs probe partial; Judgment Clarity capped at <= 8.2 / 10"}
+        ]
+      }
+    },
+    {
+      "id": "subject_swap_test",
+      "tier": "domain",
+      "tag_zh": "垂类 · 换主语测试",
+      "tag_en": "Domain · Subject Swap",
+      "question_zh": "把文中主语换成任意竞品名，核心论断还同样成立吗？",
+      "question_en": "If we swap the company/product name with a competitor, do the core claims still hold identically?",
+      "purpose_zh": "面向对外文章/战略观点/创意表达，专杀放之四海皆准的企业公关套话",
+      "purpose_en": "For strategy, persuasion, and external articles: catch generic boilerplate interchangeable across any competitor",
+      "falsification_test_zh": "抽取 2–3 条核心主张并把主语替换为同行竞品；若语义毫无违和且无需改动证据，即判套话 fail。",
+      "falsification_test_en": "Swap the subject in 2-3 headline claims with a peer competitor; if they remain equally generic and true without changing evidence, fail.",
+      "activate_when": {
+        "profiles": ["creative", "functional"],
+        "scenarios": ["persuasion", "comprehension"]
+      },
+      "require_evidence_for_pass": true,
+      "ungrounded_pass_cap": [
+        {"target": "content.s_insight", "max": 6.5, "reason_zh": "「换主语测试」虽判通过但未附不可替换的原文证据，启发深度自动封顶 ≤ 6.5 / 10", "reason_en": "Subject Swap probe marked pass without grounded quote; Insight Depth capped at <= 6.5 / 10"}
+      ],
+      "caps": {
+        "fail": [
+          {"target": "content.s_insight", "max": 5.5, "reason_zh": "「换主语测试」未通过（核心论断可无损替换竞品，属套话），启发深度上限 ≤ 5.5 / 10", "reason_en": "Subject Swap failed (interchangeable boilerplate); Insight Depth capped at <= 5.5 / 10"},
+          {"target": "content.s_judgment", "max": 6.5, "reason_zh": "「换主语测试」未通过，判断明确度联动上限 ≤ 6.5 / 10", "reason_en": "Subject Swap failed; Judgment Clarity capped at <= 6.5 / 10"}
+        ],
+        "partial": [
+          {"target": "content.s_insight", "max": 7.5, "reason_zh": "「换主语测试」部分达标，启发深度上限 ≤ 7.5 / 10", "reason_en": "Subject Swap partial; Insight Depth capped at <= 7.5 / 10"}
+        ]
+      }
+    }
+  ],
+  "compound_caps": [
+    {
+      "id": "dual_rigor_fail",
+      "when": {"all_fail": ["boundary_counterexample", "denominator_baseline"]},
+      "caps": {"C_rigor_ratio_max": 0.55},
+      "advise_truth_gate_below_1": true,
+      "reason_zh": "「边界、口径、反例」与「分母与基线」两项严谨探针同时未通过：口径与数字严谨分硬封顶 ≤ 当前场景满分的 55%（若硬伤封顶仍为 100 须复核是否存在局部或核心硬伤）",
+      "reason_en": "Both Bounds & Denominator probes failed: Data & Scope Rigor capped at <= 55% of scenario max (review Accuracy Cap if still 100)"
+    },
+    {
+      "id": "empty_fluff_combo",
+      "when": {"all_fail": ["delete_impact", "non_obvious"]},
+      "caps": {"C_max": 45, "C_research_ratio_max": 0.55},
+      "reason_zh": "「删掉会怎样？」与「是不是正确的废话？」同时未通过（实锤空洞注水）：研究价值 ≤ 当前场景满分的 55% 且内容总分 ≤ 45",
+      "reason_en": "Both Trim Test and Insight probe failed (confirmed empty fluff): Research Value <= 55% of scenario max and Content Score <= 45"
+    },
+    {
+      "id": "multi_core_fail_2",
+      "when": {"min_core_fails": 2},
+      "caps": {"C_max": 68},
+      "reason_zh": "≥ 2 项核心对抗探针同时未通过：内容总分硬封顶 ≤ 68（禁止跨入 70+ 良稿区）",
+      "reason_en": ">= 2 core adversarial probes failed: Content Score hard-capped at <= 68"
+    },
+    {
+      "id": "multi_core_fail_3",
+      "when": {"min_core_fails": 3},
+      "caps": {"C_max": 55, "V_max": 50},
+      "advise_truth_gate_below_1": true,
+      "reason_zh": "≥ 3 项核心对抗探针同时未通过：内容总分硬封顶 ≤ 55 且实际得分 ≤ 50（强制落入重构/返工区）",
+      "reason_en": ">= 3 core adversarial probes failed: Content Score <= 55 and Final Score <= 50"
+    }
+  ]
+}

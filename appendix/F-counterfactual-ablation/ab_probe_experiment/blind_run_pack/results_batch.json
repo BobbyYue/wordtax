@@ -1,0 +1,28 @@
+{
+  "question_scores": [
+    {
+      "question_id": "Q1",
+      "orig_score": 1.0,
+      "ablated_score": 1.0,
+      "note": "双方均完整提炼出 2026 Q4、降本增效提质、三大抓手与三阶段推进路线，零损失"
+    },
+    {
+      "question_id": "Q2",
+      "orig_score": 1.0,
+      "ablated_score": 1.0,
+      "note": "双方均准确列出 +45%、2.8倍、60%、+32% 四项预期数字并指出缺基线与实证，零损失"
+    },
+    {
+      "question_id": "Q3",
+      "orig_score": 0.35,
+      "ablated_score": 0.0,
+      "note": "原文读者从 B9 提取出 3 项泛化挑战词（跨部门协同/数据质量/组织适应周期）；删 B9 后该章节变空"
+    },
+    {
+      "question_id": "Q4",
+      "orig_score": 1.0,
+      "ablated_score": 1.0,
+      "note": "双方均准确识别文档未交代具体动作、责任方与验收标准，零损失"
+    }
+  ]
+}

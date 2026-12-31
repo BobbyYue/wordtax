@@ -1,0 +1,78 @@
+{
+  "content": {
+    "cov_req": 0.62,
+    "r_dry": 0.66,
+    "r_claim": 0.45,
+    "r_numeric": 0.4,
+    "r_boundary": 0.48,
+    "s_judgment": 5.8,
+    "s_action": 5.6,
+    "s_insight": 4.8,
+    "flaws_local": 0,
+    "flaws_core": 0,
+    "flaws_fabricated": 0,
+    "accuracy_cap_reason": "核心硬伤 0 条，局部瑕疵 0 条（受控对照样本）"
+  },
+  "readability": {
+    "entry_ledger": {
+      "c1_core_conclusion": 1,
+      "c2_action_or_impact": 1,
+      "c3_scope_or_subject": 1,
+      "has_section_order": 1,
+      "has_jump_path": 1,
+      "headings_total": 8,
+      "headings_informative": 8
+    },
+    "structure_ledger": {
+      "parallel_total": 4,
+      "parallel_consistent": 4,
+      "coherence_breaks": 0,
+      "sections_total": 4,
+      "sections_focused": 4
+    },
+    "layout_ledger": {
+      "first_screen_clean": 1,
+      "tables_compact": 1,
+      "breathing_rhythm": 1,
+      "visual_hierarchy": 1,
+      "visuals_total": 0,
+      "visuals_passed": 0,
+      "r_wall": 0.0,
+      "s_anchor": 1.0
+    },
+    "wording_ledger": {
+      "bloated_examples": 0,
+      "filler_hits": 2,
+      "jargon_total": 4,
+      "jargon_explained": 4
+    }
+  },
+  "probes": [
+    {
+      "id": "delete_impact",
+      "verdict": "fail",
+      "finding": "auto"
+    },
+    {
+      "id": "non_obvious",
+      "verdict": "fail",
+      "finding": "auto"
+    },
+    {
+      "id": "boundary_counterexample",
+      "verdict": "fail",
+      "finding": "auto"
+    },
+    {
+      "id": "reader_bottleneck",
+      "verdict": "pass",
+      "finding": "auto"
+    }
+  ],
+  "cognitive_gain": {
+    "baseline_assumption": "默认读者了解新能源车企电池自研 vs 外采背景，尚不知具体量化结论、机制与取舍边界。",
+    "baseline_source": "inferred",
+    "target_rung": "D",
+    "reached_rung": "I"
+  }
+}

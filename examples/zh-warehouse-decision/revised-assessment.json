@@ -1,0 +1,154 @@
+{
+  "scenario": "decision",
+  "sub_scenario": "proposal_prd",
+  "audience": "peer",
+  "disabled_items": [],
+  "probes": [
+    {
+      "id": "delete_impact",
+      "verdict": "pass",
+      "finding": "首屏拍板结论、三方案对照表与两条否决自建的量化边界各司其职，无冗余铺垫。",
+      "evidence": [
+        "盈亏平衡点卡在 **64 万单/年**；若明年关税上调导致订单跌超 **22%**，单均成本将飙至 **4.39 美元**"
+      ]
+    },
+    {
+      "id": "non_obvious",
+      "verdict": "pass",
+      "finding": "完整保留 64 万单盈亏平衡线与 4 个月人员爬坡错失黑五窗口两项关键反直觉约束。",
+      "evidence": [
+        "招满 **18 名**仓管需 **4 个月**爬坡期，今年旺季前无法投产"
+      ]
+    },
+    {
+      "id": "boundary_counterexample",
+      "verdict": "pass",
+      "finding": "首段直接亮明转向自建仓的量化阈值（明年 Q2 年化单量站稳 95 万单）与关税跌量风险。",
+      "evidence": [
+        "待明年 Q2 实际年化单量站稳 **95 万单**以上，再启动安大略市独立自建仓选址"
+      ]
+    },
+    {
+      "id": "reader_bottleneck",
+      "verdict": "pass",
+      "finding": "首屏 2 行看清拍板动作、责任人、截止日与反转条件，三方案对照表与双短句风险点一目了然。",
+      "evidence": [
+        "由供应链负责人**张伟于 10 月 18 日前**完成法务终审与签约"
+      ]
+    }
+  ],
+  "cognitive_gain": {
+    "reader_baseline": "熟悉跨境仓配常规报价，但不清楚美西自建仓的盈亏平衡单量与黑五前招工爬坡约束。",
+    "claimed_rung": "D",
+    "evidence": {
+      "mechanism_quote": "盈亏平衡点卡在 **64 万单/年**；若明年关税上调导致订单跌超 **22%**，单均成本将飙至 **4.39 美元**",
+      "alternative_ruled_out": "招满 **18 名**仓管需 **4 个月**爬坡期，今年旺季前无法投产",
+      "decision_quote": "先签**两年期半托管保底仓**（单均锁死 **3.68 美元**，旺季 48h 上网率 `< 92%` 触发双倍免租赔付），由供应链负责人**张伟于 10 月 18 日前**完成法务终审与签约",
+      "alternative_option": "立即全资自建",
+      "reversal_condition": "待明年 Q2 实际年化单量站稳 **95 万单**以上，再启动安大略市独立自建仓选址"
+    }
+  },
+  "question_ledger": [
+    {
+      "id": "Q1",
+      "question": "美西仓明年应续约三方仓、立即自建还是签半托管保底仓？",
+      "critical": true,
+      "support_status": "supported",
+      "evidence_quote": "暂缓全资自建，先签**两年期半托管保底仓**"
+    }
+  ],
+  "content": {
+    "cov_req": 0.96,
+    "r_dry": 0.96,
+    "r_claim": 0.94,
+    "r_numeric": 0.96,
+    "r_boundary": 0.95,
+    "s_judgment": 9.2,
+    "s_action": 9.2,
+    "s_insight": 9.0,
+    "accuracy_flaws": [],
+    "accuracy_cap_reason": "全部财务摊销数字、单量基数与责任排期与初稿严格对齐，零新增编造事实。"
+  },
+  "entry_ledger": {
+    "c1_core_conclusion": 1,
+    "c2_action_or_impact": 1,
+    "c3_scope_or_subject": 1,
+    "has_section_order": 1,
+    "has_jump_path": 0,
+    "headings_total": 3,
+    "headings_informative": 3
+  },
+  "structure_ledger": {
+    "parallel_total": 1,
+    "parallel_consistent": 1,
+    "coherence_breaks": 0,
+    "sections_total": 2,
+    "sections_focused": 2
+  },
+  "layout_ledger": {
+    "first_screen_clean": 1,
+    "tables_compact": 1,
+    "breathing_rhythm": 1,
+    "visual_hierarchy": 1,
+    "visuals_total": 0,
+    "visuals_passed": 0
+  },
+  "wording_ledger": {
+    "bloated_examples": 0,
+    "syntax_traps": 0,
+    "jargon_total": 2,
+    "jargon_explained": 2
+  },
+  "readability": {
+    "E1": {
+      "lead_hit": 1.0,
+      "roadmap_preview": 0.92,
+      "heading_nav": 0.96
+    },
+    "E2": {
+      "r_uniform": 0.96,
+      "r_coherence": 0.96,
+      "r_one_job": 0.98
+    },
+    "E3": {
+      "r_wall": 0.0,
+      "s_anchor": 0.95,
+      "s_layout": 0.96,
+      "s_page": 1.0,
+      "f_left_edge": 0.95
+    },
+    "E4": {
+      "r_example_sub": 1.0,
+      "s_syntax": 1.0,
+      "r_term": 0.95
+    }
+  },
+  "defect_ledger": [],
+  "executive_summary": {
+    "headline": "零新增事实完成表达减税，首屏拍板与三方案取舍一目了然",
+    "core_issues": [
+      "正文已无明显扫读与句法阻碍；后续签约前仅需法务核实双倍免租赔付上限条款。"
+    ],
+    "top_actions": [
+      "在合同附件中补齐旺季 48h 上网率的统计起止时区口径即可直接提交终审。"
+    ],
+    "keep": [
+      "首段前 2 行直接锁死拍板方案、负责人、截止日与 95 万单转自建触发线。",
+      "三方案 4 列对照表与两条左缘前置风险点在不丢失任何财务细节的前提下彻底消除阅读阻力。"
+    ]
+  },
+  "prescriptions": [
+    {
+      "track": "research",
+      "title": "在合同附件补齐 48h 上网率的起算时点口径",
+      "where": "首段赔付条款",
+      "why": "法务签约时明确按包裹出库扫描还是承运商首扫起算，可避免旺季索赔争议。",
+      "before": [
+        "旺季 48h 上网率 `< 92%` 触发双倍免租赔付"
+      ],
+      "after": [
+        "旺季 48h 上网率（自 WMS 下发拣货单起至承运商首扫 `< 48h`）`< 92%` 触发当月双倍免租赔付"
+      ]
+    }
+  ]
+}

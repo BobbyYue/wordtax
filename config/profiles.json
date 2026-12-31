@@ -1,0 +1,81 @@
+{
+  "schema_version": 2,
+  "version": "2.0.0",
+  "calibration": "provisional-percentage-reference-points",
+  "percentage_enabled": true,
+  "_e_weight_note": "E1-E4 weights override default 0.25 per dimension. Must sum to 1.0. Exempt flags relax specific sub-metric penalties.",
+  "profiles": {
+    "functional": {
+      "label": "功能性内容",
+      "focus": "按指定用途检验理解、判断、查阅或执行，不以资料数量验收。",
+      "E1_weight": 0.28,
+      "E2_weight": 0.24,
+      "E3_weight": 0.28,
+      "E4_weight": 0.20,
+      "exempt_wall_penalty": false,
+      "exempt_trace": false,
+      "_rationale": "温和非对称权重（v2.4.2 经真实文档 96 场跨模型 + 12 场人工盲排实证微调）：入口（28%）与版面（28%）决定前 3 秒扫读留存略高于结构（24%）与文字（20%），同时保留 +25% 短板宽容带封顶兜底任意单维崩盘",
+      "dimensions": {
+        "basis": "事实和结论的依据",
+        "value": "有用信息和必要解释",
+        "structure": "重点和展开顺序",
+        "expression": "用词和句意",
+        "presentation": "实际呈现"
+      }
+    },
+    "literary": {
+      "label": "文学作品",
+      "focus": "按具体体裁检验人物或观察、内部关系、声音与阅读体验；允许多义、慢节奏和留白，不统一要求人物冲突或高潮。",
+      "E1_weight": 0.20,
+      "E2_weight": 0.30,
+      "E3_weight": 0.15,
+      "E4_weight": 0.35,
+      "exempt_wall_penalty": true,
+      "exempt_trace": false,
+      "_rationale": "文学体：E4语言声音权重最高；E2叙事内部逻辑次之；E1降权（允许慢开篇）；E3降权且免文字墙惩罚（允许长段）",
+      "dimensions": {
+        "basis": "材料边界与内部成立性",
+        "value": "处境、观察和细节的分量",
+        "structure": "叙述组织与节奏",
+        "expression": "语言与声音",
+        "presentation": "实际呈现"
+      }
+    },
+    "creative": {
+      "label": "创意文案",
+      "focus": "检验切入、材料转化、信息推进与声音；人物任务看关系和说话姿态，非人物任务不硬造人物。",
+      "E1_weight": 0.30,
+      "E2_weight": 0.25,
+      "E3_weight": 0.20,
+      "E4_weight": 0.25,
+      "exempt_wall_penalty": false,
+      "exempt_trace": false,
+      "_rationale": "创意体：E1切入角度权重最高；E4语言和节奏并重；E3适度降权",
+      "dimensions": {
+        "basis": "事实、演绎与表达边界",
+        "value": "切入与材料转化",
+        "structure": "信息推进与形式组织",
+        "expression": "声音、语体与台词",
+        "presentation": "实际呈现"
+      }
+    },
+    "message": {
+      "label": "工作消息",
+      "focus": "保留事实、立场、情绪和承诺；按原本沟通意图检验理解和回应，不给表达型消息硬加行动要求。",
+      "E1_weight": 0.35,
+      "E2_weight": 0.20,
+      "E3_weight": 0.25,
+      "E4_weight": 0.20,
+      "exempt_wall_penalty": false,
+      "exempt_trace": true,
+      "_rationale": "工作消息：E1开头结论权重最高（消息先说结论）；免r_trace（短消息无需溯源链）；E2降权（消息无需严格结构一致性）",
+      "dimensions": {
+        "basis": "原意与事实保真",
+        "value": "沟通意图和必要信息",
+        "structure": "信息顺序与回应成本",
+        "expression": "语气、指代和用词",
+        "presentation": "实际呈现"
+      }
+    }
+  }
+}

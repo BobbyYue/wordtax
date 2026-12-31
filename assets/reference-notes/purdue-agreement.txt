@@ -1,0 +1,6 @@
+Purdue OWL：Making Subjects and Verbs Agree
+来源：https://owl.purdue.edu/owl/general_writing/grammar/subject_verb_agreement.html
+核对时间：2026-11-02；本次成功读取原页面正文。此文件仅保留相关短引与摘要，不是整页副本。
+原文短引：“require a singular verb”。
+规则摘要：each等主语使用单数动词；主谓之间插入的短语不改变动词与真正主语保持一致的要求。
+适用范围：英文主谓一致的相关规则。不能证明Purdue其他页面已读，也不是中文语法或所有病句类型的完整标准。

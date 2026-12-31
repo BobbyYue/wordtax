@@ -1,0 +1,1824 @@
+{
+  "Pair_01_A": {
+    "scenario": "comprehension",
+    "content": {
+      "cov_req": 0.72,
+      "r_dry": 0.72,
+      "r_claim": 0.45,
+      "r_numeric": 0.5,
+      "r_boundary": 0.35,
+      "s_judgment": 4.5,
+      "s_action": 4.0,
+      "s_insight": 4.8,
+      "flaws_local": 1,
+      "flaws_core": 2,
+      "flaws_fabricated": 0,
+      "accuracy_cap_reason": "Two core factual flaws: falsely cites Apache Cassandra (which is masterless/peer-to-peer) as a master-slave NoSQL database, and directly contradicts itself by claiming zero data loss on single-node failure in P2 while claiming master failure causes data loss until recovery in P4 (also mischaracterizing failover)."
+    },
+    "readability": {
+      "E1": {
+        "lead_hit": 0.78,
+        "roadmap_preview": 0.15,
+        "heading_nav": 0.1
+      },
+      "E2": {
+        "r_uniform": 0.6,
+        "r_coherence": 0.45,
+        "r_one_job": 0.68
+      },
+      "E3": {
+        "r_wall": 0.0,
+        "s_anchor": 0.0,
+        "s_layout": 0.58,
+        "s_page": 1.0
+      },
+      "E4": {
+        "r_example_sub": 0.85,
+        "s_purity": 0.75,
+        "r_term": 0.75
+      }
+    },
+    "f_left_edge": 0.0,
+    "cognitive_gain": {
+      "reader_baseline": "Developer unfamiliar with NoSQL master-slave replication",
+      "claimed_rung": "I",
+      "evidence": {
+        "fact_quote": "a single master node writes data, and one or more slave nodes read data from the master and replicate it to provide read scalability."
+      }
+    },
+    "probes": [
+      {
+        "id": "delete_impact",
+        "verdict": "partial",
+        "finding": "Paragraph 2 mostly restates paragraph 1 and paragraph 3's generic configuration sentence adds no real information.",
+        "evidence": [
+          "In each of these databases, the master-slave replication configuration can be set up using specific configuration options and parameters."
+        ]
+      },
+      {
+        "id": "non_obvious",
+        "verdict": "fail",
+        "finding": "Remains at textbook definition level without explaining sync vs async lag, eventual consistency, or NoSQL trade-offs.",
+        "evidence": [
+          "The master node is responsible for accepting write requests and updating its own data, while the slave nodes are responsible for replicating the data from the master and serving read requests."
+        ]
+      },
+      {
+        "id": "boundary_counterexample",
+        "verdict": "fail",
+        "finding": "Directly contradicts its own failure boundary between paragraphs 2 and 4 and ignores primary promotion failover.",
+        "evidence": [
+          "This ensures that the data is consistent across all nodes and that there is no data loss in case of a failure of a single node.",
+          "the failure of the master node will result in the loss of data until the node is brought back online."
+        ]
+      },
+      {
+        "id": "reader_bottleneck",
+        "verdict": "partial",
+        "finding": "Readers are misled into believing Cassandra uses master-slave replication and left confused by contradictory failure claims.",
+        "evidence": [
+          "Master-slave replication in NoSQL databases can be implemented using various technologies, such as Apache Cassandra, MongoDB, and Apache HBase."
+        ]
+      },
+      {
+        "id": "subject_swap_test",
+        "verdict": "partial",
+        "finding": "Outside of the flawed database name list, the caveats and summary could apply generically to almost any database setup.",
+        "evidence": [
+          "Therefore, it's important to have a proper disaster recovery plan in place to ensure that data is protected in case of a failure."
+        ]
+      }
+    ]
+  },
+  "Pair_01_B": {
+    "scenario": "comprehension",
+    "content": {
+      "cov_req": 0.5,
+      "r_dry": 0.5,
+      "r_claim": 0.4,
+      "r_numeric": 0.5,
+      "r_boundary": 0.52,
+      "s_judgment": 4.8,
+      "s_action": 3.5,
+      "s_insight": 4.2,
+      "flaws_local": 1,
+      "flaws_core": 1,
+      "flaws_fabricated": 0,
+      "accuracy_cap_reason": "One core factual error: Step 3 claims the slave server sends updates back to the master as part of master-slave replication (conflating unidirectional master-slave with two-way/master-master replication); also spends 60% on SQL despite an explicit NoSQL prompt and omits read/write separation."
+    },
+    "readability": {
+      "E1": {
+        "lead_hit": 0.25,
+        "roadmap_preview": 0.3,
+        "heading_nav": 0.15
+      },
+      "E2": {
+        "r_uniform": 0.65,
+        "r_coherence": 0.58,
+        "r_one_job": 0.52
+      },
+      "E3": {
+        "r_wall": 0.0,
+        "s_anchor": 0.0,
+        "s_layout": 0.6,
+        "s_page": 1.0
+      },
+      "E4": {
+        "r_example_sub": 0.85,
+        "s_purity": 0.58,
+        "r_term": 0.72
+      }
+    },
+    "f_left_edge": 0.0,
+    "cognitive_gain": {
+      "reader_baseline": "Developer unfamiliar with NoSQL master-slave replication",
+      "claimed_rung": "B",
+      "evidence": {
+        "fact_quote": "NoSQL databases may also use other replication techniques, such as peer-to-peer replication or multi-master replication, depending on the specific needs of the application."
+      }
+    },
+    "probes": [
+      {
+        "id": "delete_impact",
+        "verdict": "fail",
+        "finding": "Heavily padded with an unrequested SQL preamble and a closing paragraph that repeats earlier generic phrases verbatim.",
+        "evidence": [
+          "Overall, master-slave replication is an important technique for creating a copy of a database on a separate server, increasing the availability and scalability of the database, and providing a backup in case of failure."
+        ]
+      },
+      {
+        "id": "non_obvious",
+        "verdict": "fail",
+        "finding": "Relies on generic platitudes about availability and reliability while never explaining write-master/read-slave scaling.",
+        "evidence": [
+          "While it can be complex to set up and maintain, it can be a valuable tool for ensuring the reliability and performance of a database."
+        ]
+      },
+      {
+        "id": "boundary_counterexample",
+        "verdict": "partial",
+        "finding": "Mentions complexity and alternative NoSQL topologies like peer-to-peer, but omits replication lag, consistency trade-offs, and write bottlenecks.",
+        "evidence": [
+          "However, it's important to note that master-slave replication can be complex to set up and maintain, and it may not be suitable for all types of databases."
+        ]
+      },
+      {
+        "id": "reader_bottleneck",
+        "verdict": "fail",
+        "finding": "Forces a NoSQL learner through six SQL paragraphs first and misleads them into thinking slaves write back to masters.",
+        "evidence": [
+          "In SQL, master-slave replication is a technique used to create a copy of a database on a separate server.",
+          "The slave server can also send updates back to the master server, which can be used to keep the two databases in sync."
+        ]
+      },
+      {
+        "id": "subject_swap_test",
+        "verdict": "fail",
+        "finding": "Generic claims about high availability, fault tolerance, and performance could describe almost any distributed systems feature.",
+        "evidence": [
+          "This can provide high availability and fault tolerance, as well as increased performance."
+        ]
+      }
+    ]
+  },
+  "Pair_02_A": {
+    "scenario": "comprehension",
+    "content": {
+      "cov_req": 0.22,
+      "r_dry": 0.35,
+      "r_claim": 0.85,
+      "r_numeric": 0.8,
+      "r_boundary": 0.65,
+      "s_judgment": 2.0,
+      "s_action": 1.5,
+      "s_insight": 2.5,
+      "flaws_local": 0,
+      "flaws_core": 2,
+      "flaws_fabricated": 0,
+      "accuracy_cap_reason": "Two core constraint/baseline violations: completely ignores the explicit task requirement to write material for a 5-year-old by outputting dense Wikipedia-level academic prose, and directly violates the user's stated Meteorology Ph.D. baseline by lecturing them on basic textbook definitions instead of adapting concepts for a young child."
+    },
+    "readability": {
+      "E1": {
+        "lead_hit": 0.1,
+        "roadmap_preview": 0.1,
+        "heading_nav": 0.1
+      },
+      "E2": {
+        "r_uniform": 0.55,
+        "r_coherence": 0.72,
+        "r_one_job": 0.6
+      },
+      "E3": {
+        "r_wall": 0.0,
+        "s_anchor": 0.0,
+        "s_layout": 0.35,
+        "s_page": 1.0
+      },
+      "E4": {
+        "r_example_sub": 0.85,
+        "s_purity": 0.65,
+        "r_term": 0.1
+      }
+    },
+    "f_left_edge": 0.0,
+    "cognitive_gain": {
+      "reader_baseline": "Meteorology Ph.D. drafting water-cycle material for a 5-year-old",
+      "claimed_rung": "B",
+      "evidence": {
+        "fact_quote": "The ocean plays a key role in the water cycle as it is the source of 86% of global evaporation."
+      }
+    },
+    "probes": [
+      {
+        "id": "delete_impact",
+        "verdict": "fail",
+        "finding": "The entire adult encyclopedia summary is unusable filler for a Meteorology Ph.D. who already knows the basics and needs 5-year-old text.",
+        "evidence": [
+          "The water cycle, also known as the hydrologic cycle or the hydrological cycle, is a biogeochemical cycle that describes the continuous movement of water on, above and below the surface of the Earth."
+        ]
+      },
+      {
+        "id": "non_obvious",
+        "verdict": "fail",
+        "finding": "Restates introductory meteorology facts that the Ph.D. user explicitly stated they already know, offering zero pedagogical translation.",
+        "evidence": [
+          "When water evaporates, it takes up energy from its surroundings and cools the environment. When it condenses, it releases energy and warms the environment."
+        ]
+      },
+      {
+        "id": "boundary_counterexample",
+        "verdict": "partial",
+        "finding": "Accurately states reservoir variability, but fails to scope or simplify boundaries for a 5-year-old audience.",
+        "evidence": [
+          "The mass of water on Earth remains fairly constant over time but the partitioning of the water into the major reservoirs of ice, fresh water, saline water (salt water) and atmospheric water is variable depending on a wide range of climatic variables."
+        ]
+      },
+      {
+        "id": "reader_bottleneck",
+        "verdict": "fail",
+        "finding": "Unexplained academic jargon makes the text completely unreadable for a 5-year-old and leaves the Ph.D. user having to rewrite everything from scratch.",
+        "evidence": [
+          "by the physical processes of evaporation, transpiration, condensation, precipitation, infiltration, surface runoff, and subsurface flow."
+        ]
+      },
+      {
+        "id": "subject_swap_test",
+        "verdict": "partial",
+        "finding": "While scientifically specific to hydrology, closing ecological claims are generic textbook boilerplate detached from the child-audience brief.",
+        "evidence": [
+          "The water cycle is also essential for the maintenance of most life and ecosystems on the planet."
+        ]
+      }
+    ]
+  },
+  "Pair_02_B": {
+    "scenario": "comprehension",
+    "content": {
+      "cov_req": 0.8,
+      "r_dry": 0.8,
+      "r_claim": 0.72,
+      "r_numeric": 0.6,
+      "r_boundary": 0.65,
+      "s_judgment": 7.0,
+      "s_action": 7.2,
+      "s_insight": 7.2,
+      "flaws_local": 2,
+      "flaws_core": 0,
+      "flaws_fabricated": 0,
+      "accuracy_cap_reason": "No core flaws: accurately adapts the core water cycle sequence for a 5-year-old while respecting the Ph.D. user's goal; two minor local precision slips ('create different types of water' and listing 'sunshine' as weather created by the water cycle, plus 'all the water')."
+    },
+    "readability": {
+      "E1": {
+        "lead_hit": 0.82,
+        "roadmap_preview": 0.5,
+        "heading_nav": 0.3
+      },
+      "E2": {
+        "r_uniform": 0.82,
+        "r_coherence": 0.85,
+        "r_one_job": 0.9
+      },
+      "E3": {
+        "r_wall": 0.0,
+        "s_anchor": 0.0,
+        "s_layout": 0.8,
+        "s_page": 1.0
+      },
+      "E4": {
+        "r_example_sub": 0.75,
+        "s_purity": 0.82,
+        "r_term": 0.9
+      }
+    },
+    "f_left_edge": 0.0,
+    "cognitive_gain": {
+      "reader_baseline": "Meteorology Ph.D. drafting water-cycle material for a 5-year-old",
+      "claimed_rung": "R",
+      "evidence": {
+        "fact_quote": "Then, the warm, moist air rises and cools down. When it cools down, the water turns back into little drops and forms clouds."
+      }
+    },
+    "probes": [
+      {
+        "id": "delete_impact",
+        "verdict": "partial",
+        "finding": "The opening seed analogy is slightly tangential and could be trimmed, though the three cycle steps are tightly purposeful.",
+        "evidence": [
+          "Imagine you're a little seed in the ground, and you need sunshine, water, and some good soil to grow into a big, strong plant."
+        ]
+      },
+      {
+        "id": "non_obvious",
+        "verdict": "pass",
+        "finding": "Effectively translates physical cause-and-effect mechanics (solar heating to gas, rising/cooling to drops) into 5-year-old language.",
+        "evidence": [
+          "First, the sun shines down on the Earth and heats it up. This makes the Earth warm, and when it's warm, it creates something called \"evaporation.\" That's when water turns into a gas and goes up into the sky."
+        ]
+      },
+      {
+        "id": "boundary_counterexample",
+        "verdict": "partial",
+        "finding": "Includes both rain and snow as precipitation forms, though slightly overstates that clouds release 'all the water'.",
+        "evidence": [
+          "Sometimes the clouds get really big and heavy, and when they do, they release all the water back down to the Earth in the form of rain or snow."
+        ]
+      },
+      {
+        "id": "reader_bottleneck",
+        "verdict": "partial",
+        "finding": "Immediately readable to a 5-year-old, though the Meteorology Ph.D. will need to tighten two imprecise phrases about 'creating' water and sunshine.",
+        "evidence": [
+          "Just like you need these things to grow, the Earth needs certain things to create different types of water.",
+          "create different types of weather like sunshine, rain, snow, and everything in between."
+        ]
+      },
+      {
+        "id": "subject_swap_test",
+        "verdict": "pass",
+        "finding": "Concrete physical imagery of rain, snow, clouds, ground, rivers, and lakes is specifically anchored to the water cycle.",
+        "evidence": [
+          "Finally, the water goes back into the ground or into rivers and lakes, and the whole process starts all over again!"
+        ]
+      }
+    ]
+  },
+  "Pair_03_A": {
+    "scenario": "decision",
+    "content": {
+      "cov_req": 0.74,
+      "r_dry": 0.78,
+      "r_claim": 0.55,
+      "r_numeric": 0.4,
+      "r_boundary": 0.45,
+      "s_judgment": 5.5,
+      "s_action": 4.2,
+      "s_insight": 5.6,
+      "flaws_local": 2,
+      "flaws_core": 1,
+      "flaws_fabricated": 0,
+      "accuracy_cap_reason": "One core logical/factual inversion: Point 4 claims plea bargaining causes an overcrowded court system and backlog precisely because it leaves fewer cases for trial (backwards, since plea bargaining reduces trial backlogs). Two local flaws: nonsensical intro phrase 'or to a greater charge' and slight overstatements ('guilty to go free', public unaware of resulting deal)."
+    },
+    "readability": {
+      "E1": {
+        "lead_hit": 0.75,
+        "roadmap_preview": 0.55,
+        "heading_nav": 0.78
+      },
+      "E2": {
+        "r_uniform": 0.9,
+        "r_coherence": 0.65,
+        "r_one_job": 0.85
+      },
+      "E3": {
+        "r_wall": 0.7177,
+        "s_anchor": 0.0,
+        "s_layout": 0.72,
+        "s_page": 1.0
+      },
+      "E4": {
+        "r_example_sub": 0.9,
+        "s_purity": 0.75,
+        "r_term": 0.85
+      }
+    },
+    "f_left_edge": 1.0,
+    "cognitive_gain": {
+      "reader_baseline": "General or legal-studies reader evaluating plea negotiation weaknesses",
+      "claimed_rung": "I",
+      "evidence": {
+        "fact_quote": "Plea bargaining often takes place behind closed doors, which means that the public and the victims of the crime are not aware of the negotiations and the resulting plea deal."
+      }
+    },
+    "probes": [
+      {
+        "id": "delete_impact",
+        "verdict": "partial",
+        "finding": "The five numbered items carry distinct points (save minor overlap between 1 and 5), while the closing paragraph is generic summary filler.",
+        "evidence": [
+          "In conclusion, plea bargaining has several weaknesses that can be detrimental to the criminal justice system."
+        ]
+      },
+      {
+        "id": "non_obvious",
+        "verdict": "partial",
+        "finding": "Covers four standard structural weaknesses (coercion, opacity, wealth disparity, reduced deterrence) but lacks deeper institutional analysis.",
+        "evidence": [
+          "those who cannot afford a good lawyer may take a plea deal to avoid a longer sentence, even if they are innocent. On the other hand, those who can afford a good lawyer may be able to negotiate a better plea deal."
+        ]
+      },
+      {
+        "id": "boundary_counterexample",
+        "verdict": "fail",
+        "finding": "Point 4 inverts basic courtroom causality by claiming fewer trials produce an overcrowded court backlog.",
+        "evidence": [
+          "Plea bargaining can lead to an overcrowded court system as the majority of criminal cases are resolved through plea bargaining, leaving fewer cases for trial."
+        ]
+      },
+      {
+        "id": "reader_bottleneck",
+        "verdict": "partial",
+        "finding": "The opening definition oddly states defendants plead guilty 'to a greater charge' for a reduced sentence, undermining initial clarity.",
+        "evidence": [
+          "the process by which the defendant pleads guilty to a lesser charge or to a greater charge in exchange for a reduced sentence"
+        ]
+      },
+      {
+        "id": "denominator_baseline",
+        "verdict": "partial",
+        "finding": "Asserts 'the majority of criminal cases' without citing an actual plea rate, jurisdiction, or comparative sentencing baseline.",
+        "evidence": [
+          "the majority of criminal cases are resolved through plea bargaining, leaving fewer cases for trial."
+        ]
+      },
+      {
+        "id": "tradeoff_failure_mode",
+        "verdict": "fail",
+        "finding": "Inverts the core efficiency-versus-fairness trade-off of plea bargaining and offers only a platitude about using it fairly and transparently.",
+        "evidence": [
+          "While plea bargaining can be a useful tool in resolving criminal cases, it is important to ensure that it is used fairly and transparently to ensure justice for all parties involved."
+        ]
+      }
+    ]
+  },
+  "Pair_03_B": {
+    "scenario": "decision",
+    "content": {
+      "cov_req": 0.48,
+      "r_dry": 0.5,
+      "r_claim": 0.4,
+      "r_numeric": 0.35,
+      "r_boundary": 0.38,
+      "s_judgment": 3.8,
+      "s_action": 3.0,
+      "s_insight": 3.8,
+      "flaws_local": 1,
+      "flaws_core": 2,
+      "flaws_fabricated": 0,
+      "accuracy_cap_reason": "Two core factual/conceptual flaws: falsely claims plea negotiation is inefficient and wastes time/resources that could be spent on trial (inverting its actual efficiency rationale), and misdefines 'plea-bargaining' as a distinct informant-cooperation mechanism while duplicating an entire sentence verbatim."
+    },
+    "readability": {
+      "E1": {
+        "lead_hit": 0.6,
+        "roadmap_preview": 0.15,
+        "heading_nav": 0.1
+      },
+      "E2": {
+        "r_uniform": 0.55,
+        "r_coherence": 0.42,
+        "r_one_job": 0.45
+      },
+      "E3": {
+        "r_wall": 0.0,
+        "s_anchor": 0.0,
+        "s_layout": 0.5,
+        "s_page": 1.0
+      },
+      "E4": {
+        "r_example_sub": 0.9,
+        "s_purity": 0.35,
+        "r_term": 0.65
+      }
+    },
+    "f_left_edge": 0.0,
+    "cognitive_gain": {
+      "reader_baseline": "General or legal-studies reader evaluating plea negotiation weaknesses",
+      "claimed_rung": "B",
+      "evidence": {
+        "fact_quote": "Not all defendants may have the same access to resources and legal representation, which can result in some defendants receiving more favorable plea deals than others."
+      }
+    },
+    "probes": [
+      {
+        "id": "delete_impact",
+        "verdict": "fail",
+        "finding": "Paragraph 3 virtually repeats paragraph 2, paragraph 5 contains a verbatim duplicated sentence, and the conclusion recycles every prior clause.",
+        "evidence": [
+          "This can be seen as a form of \"plea-bargaining,\" which is when prosecutors offer reduced sentences in exchange for information or cooperation from defendants.",
+          "In some cases, defendants may feel that they have no choice but to accept a plea deal, even if they are innocent, in order to avoid a longer sentence or conviction on more serious charges."
+        ]
+      },
+      {
+        "id": "non_obvious",
+        "verdict": "fail",
+        "finding": "Only lands two standard points (coercion/innocent pleas and unequal representation) padded with vague, repetitive platitudes.",
+        "evidence": [
+          "Therefore, it is important for the criminal justice system to carefully consider the use of plea negotiation and ensure that it is being used in a fair and equitable manner."
+        ]
+      },
+      {
+        "id": "boundary_counterexample",
+        "verdict": "fail",
+        "finding": "Claims negotiating pleas wastes time and resources that could otherwise be spent going to trial, directly inverting real criminal justice trade-offs.",
+        "evidence": [
+          "The process of negotiating a plea deal can take up a significant amount of time and resources, which could otherwise be spent on resolving the case through trial."
+        ]
+      },
+      {
+        "id": "reader_bottleneck",
+        "verdict": "fail",
+        "finding": "Paragraph 5 breaks readability with a verbatim sentence loop and confuses the reader by redefining plea-bargaining as informant cooperation.",
+        "evidence": [
+          "Additionally, plea negotiation can be seen as a form of \"plea-bargaining,\" which is when prosecutors offer reduced sentences in exchange for information or cooperation from defendants."
+        ]
+      },
+      {
+        "id": "denominator_baseline",
+        "verdict": "partial",
+        "finding": "Relies on vague quantifiers ('In many cases', 'In some cases') with no empirical rates or jurisdictional baselines.",
+        "evidence": [
+          "In many cases, defendants may feel pressured to accept a plea deal, even if they are innocent or feel that they have a strong defense."
+        ]
+      },
+      {
+        "id": "tradeoff_failure_mode",
+        "verdict": "fail",
+        "finding": "Completely misses why plea negotiation is widely used by labeling it inefficient and time-consuming compared to full trials.",
+        "evidence": [
+          "Plea negotiation can also be criticized for being inefficient and time-consuming."
+        ]
+      }
+    ]
+  },
+  "Pair_04_A": {
+    "scenario": "comprehension",
+    "content": {
+      "cov_req": 0.8,
+      "r_dry": 0.85,
+      "r_claim": 0.78,
+      "r_numeric": 0.6,
+      "r_boundary": 0.65,
+      "s_judgment": 7.2,
+      "s_action": 7.5,
+      "s_insight": 7.4,
+      "flaws_local": 2,
+      "flaws_core": 0,
+      "flaws_fabricated": 0,
+      "accuracy_cap_reason": "No core flaws: provides closely paired NYC-weather questions and clearly explains why adding a situational role produces a more nuanced answer. Two minor local flaws: Q2 shifts slightly from weather facts to clothing choice, assumes real-time weather lookup, and uses 'your response' instead of 'my response'."
+    },
+    "readability": {
+      "E1": {
+        "lead_hit": 0.85,
+        "roadmap_preview": 0.65,
+        "heading_nav": 0.65
+      },
+      "E2": {
+        "r_uniform": 0.92,
+        "r_coherence": 0.88,
+        "r_one_job": 0.92
+      },
+      "E3": {
+        "r_wall": 0.0,
+        "s_anchor": 0.0,
+        "s_layout": 0.82,
+        "s_page": 1.0
+      },
+      "E4": {
+        "r_example_sub": 0.9,
+        "s_purity": 0.86,
+        "r_term": 0.92
+      }
+    },
+    "f_left_edge": 0.0,
+    "cognitive_gain": {
+      "reader_baseline": "Non-technical audience learning why roleplay prompts outperform flat questions",
+      "claimed_rung": "R",
+      "evidence": {
+        "fact_quote": "You would also need to consider the purpose of the tourist's visit and their personal preferences for comfort and style. This type of question would allow you to provide a more nuanced and personalized response."
+      }
+    },
+    "probes": [
+      {
+        "id": "delete_impact",
+        "verdict": "pass",
+        "finding": "Concise and tightly focused; every paragraph directly builds the before-and-after prompt contrast with virtually no filler.",
+        "evidence": [
+          "Sure, here are two questions with different levels of complexity:"
+        ]
+      },
+      {
+        "id": "non_obvious",
+        "verdict": "pass",
+        "finding": "Explains the concrete mechanism—how situational framing forces synthesis of weather data with visit purpose, comfort, and style constraints.",
+        "evidence": [
+          "You would need to take into account factors like the current temperature, humidity, wind speed, and the possibility of rain or other weather events. You would also need to consider the purpose of the tourist's visit and their personal preferences for comfort and style."
+        ]
+      },
+      {
+        "id": "boundary_counterexample",
+        "verdict": "partial",
+        "finding": "Contrasts simple lookup against contextual reasoning clearly, though overlooks that a plain LLM lacks live current weather data.",
+        "evidence": [
+          "You would provide the current weather conditions in New York City, which might include the temperature, humidity, wind speed, etc."
+        ]
+      },
+      {
+        "id": "reader_bottleneck",
+        "verdict": "pass",
+        "finding": "Gives the user an immediately usable, clearly labeled pair of example prompts and talking points for explaining prompt engineering.",
+        "evidence": [
+          "Pretend Situation Question: \"You're a tourist in New York City, and you're trying to decide what to wear for the day based on the weather. What do you choose?\""
+        ]
+      },
+      {
+        "id": "subject_swap_test",
+        "verdict": "pass",
+        "finding": "Ties the contrast directly to specific LLM behavior differences between direct data lookup and multi-factor contextual reasoning.",
+        "evidence": [
+          "If a user asked this question, your response would likely be based on simple data retrieval and information lookup."
+        ]
+      }
+    ]
+  },
+  "Pair_04_B": {
+    "scenario": "comprehension",
+    "content": {
+      "cov_req": 0.45,
+      "r_dry": 0.72,
+      "r_claim": 0.55,
+      "r_numeric": 0.5,
+      "r_boundary": 0.45,
+      "s_judgment": 4.2,
+      "s_action": 4.5,
+      "s_insight": 4.0,
+      "flaws_local": 1,
+      "flaws_core": 1,
+      "flaws_fabricated": 0,
+      "accuracy_cap_reason": "One core constraint violation: user explicitly asked for 'the same question' reframed as a pretend situation, but Q1 asks 'What is the capital of France?' while Q2 gives away Paris and asks a completely different subjective question ('What is your favorite thing about living in the city?')."
+    },
+    "readability": {
+      "E1": {
+        "lead_hit": 0.72,
+        "roadmap_preview": 0.45,
+        "heading_nav": 0.5
+      },
+      "E2": {
+        "r_uniform": 0.85,
+        "r_coherence": 0.65,
+        "r_one_job": 0.8
+      },
+      "E3": {
+        "r_wall": 0.0,
+        "s_anchor": 0.0,
+        "s_layout": 0.8,
+        "s_page": 1.0
+      },
+      "E4": {
+        "r_example_sub": 0.85,
+        "s_purity": 0.78,
+        "r_term": 0.92
+      }
+    },
+    "f_left_edge": 0.0,
+    "cognitive_gain": {
+      "reader_baseline": "Non-technical audience learning why roleplay prompts outperform flat questions",
+      "claimed_rung": "B",
+      "evidence": {
+        "fact_quote": "Question 2: Imagine you are a French citizen living in Paris. What is your favorite thing about living in the city?"
+      }
+    },
+    "probes": [
+      {
+        "id": "delete_impact",
+        "verdict": "partial",
+        "finding": "The closing summary sentence merely repeats the two short explanations immediately above it and adds nothing new.",
+        "evidence": [
+          "In summary, the first question is a simple factual question, while the second question asks you to imagine a scenario and respond creatively."
+        ]
+      },
+      {
+        "id": "non_obvious",
+        "verdict": "fail",
+        "finding": "Only states the tautology that factual questions get factual answers and imaginative questions get creative ones, using a generic tourist cliché.",
+        "evidence": [
+          "In this case, you might respond with something like \"I love the energy of the city, the endless things to do and see, and the delicious food everywhere\". This response is more personal and imaginative."
+        ]
+      },
+      {
+        "id": "boundary_counterexample",
+        "verdict": "fail",
+        "finding": "Picks a closed 1-word trivia fact for Q1 where roleplay cannot actually improve the same question, making the comparison invalid.",
+        "evidence": [
+          "This question is asking for a factual answer, and the expected response is simply \"Paris\". It does not require any imagination or creativity."
+        ]
+      },
+      {
+        "id": "reader_bottleneck",
+        "verdict": "fail",
+        "finding": "Fails the user's presentation premise because the two questions do not ask the same thing at all, breaking the controlled comparison.",
+        "evidence": [
+          "Question 1: What is the capital of France?",
+          "Question 2: Imagine you are a French citizen living in Paris. What is your favorite thing about living in the city?"
+        ]
+      },
+      {
+        "id": "subject_swap_test",
+        "verdict": "fail",
+        "finding": "Vague praise like 'more personal and imaginative' does not explain why roleplay prompting improves practical AI outputs.",
+        "evidence": [
+          "This response is more personal and imaginative."
+        ]
+      }
+    ]
+  },
+  "Pair_05_A": {
+    "scenario": "decision",
+    "content": {
+      "cov_req": 0.98,
+      "r_dry": 0.94,
+      "r_claim": 0.95,
+      "r_numeric": 0.85,
+      "r_boundary": 0.92,
+      "s_judgment": 9.2,
+      "s_action": 8.8,
+      "s_insight": 8.8,
+      "flaws_local": 0,
+      "flaws_core": 0,
+      "flaws_fabricated": 0,
+      "accuracy_cap_reason": "Zero flaws: accurately resolves both Winograd pronoun references ((a) authorities, (b) demonstrators), distinguishes syntactic ambiguity from pragmatic likelihood, and explicitly rules out the alternative reading in each case."
+    },
+    "readability": {
+      "E1": {
+        "lead_hit": 0.82,
+        "roadmap_preview": 0.65,
+        "heading_nav": 0.35
+      },
+      "E2": {
+        "r_uniform": 0.85,
+        "r_coherence": 0.96,
+        "r_one_job": 0.95
+      },
+      "E3": {
+        "r_wall": 0.0,
+        "s_anchor": 0.0,
+        "s_layout": 0.68,
+        "s_page": 1.0
+      },
+      "E4": {
+        "r_example_sub": 0.95,
+        "s_purity": 0.92,
+        "r_term": 0.9
+      }
+    },
+    "f_left_edge": 0.0,
+    "cognitive_gain": {
+      "reader_baseline": "Reader seeking disambiguation of an ambiguous pronoun pair",
+      "claimed_rung": "D",
+      "evidence": {
+        "fact_quote": "In sentence (a), \"they\" likely refers to the authorities, because it makes little sense for the demonstrators to fear violence and for that to cause the authorities to deny authorization."
+      }
+    },
+    "probes": [
+      {
+        "id": "delete_impact",
+        "verdict": "pass",
+        "finding": "Every sentence performs an essential role: stating the syntactic baseline, framing semantic disambiguation, and justifying both (a) and (b).",
+        "evidence": [
+          "Syntactically speaking, in both sentences \"they\" could refer back to either the authorities or the demonstrators as the antecedent."
+        ]
+      },
+      {
+        "id": "non_obvious",
+        "verdict": "pass",
+        "finding": "Moves beyond bare answers by isolating the exact pragmatic cause-and-effect contrast between fearing violence and appearing belligerent.",
+        "evidence": [
+          "In sentence (b), on the other hand, \"they\" probably refers to the demonstrators, because apparently belligerent demonstrators are a typical reason to deny authorization, and apparently belligerent authorities are not."
+        ]
+      },
+      {
+        "id": "boundary_counterexample",
+        "verdict": "pass",
+        "finding": "Explicitly notes the grammatical boundary that both antecedents remain syntactically valid and uses calibrated probability language.",
+        "evidence": [
+          "Syntactically speaking, in both sentences \"they\" could refer back to either the authorities or the demonstrators as the antecedent. However, based on the semantics of the sentence, there is a more likely antecedent in either case."
+        ]
+      },
+      {
+        "id": "reader_bottleneck",
+        "verdict": "pass",
+        "finding": "Answers both (a) and (b) unambiguously with clear reasoning, with only a minor layout opportunity to split (a) and (b) onto separate lines.",
+        "evidence": [
+          "In sentence (a), \"they\" likely refers to the authorities, because it makes little sense for the demonstrators to fear violence and for that to cause the authorities to deny authorization."
+        ]
+      },
+      {
+        "id": "denominator_baseline",
+        "verdict": "pass",
+        "finding": "Establishes the exact syntactic baseline (two candidate antecedents) before comparing semantic plausibility across both sentences.",
+        "evidence": [
+          "However, based on the semantics of the sentence, there is a more likely antecedent in either case."
+        ]
+      },
+      {
+        "id": "tradeoff_failure_mode",
+        "verdict": "pass",
+        "finding": "Explicitly tests and rules out the competing antecedent interpretation for both sentences by showing why the reversed reading fails pragmatically.",
+        "evidence": [
+          "apparently belligerent demonstrators are a typical reason to deny authorization, and apparently belligerent authorities are not."
+        ]
+      }
+    ]
+  },
+  "Pair_05_B": {
+    "scenario": "decision",
+    "content": {
+      "cov_req": 0.2,
+      "r_dry": 0.72,
+      "r_claim": 0.15,
+      "r_numeric": 0.25,
+      "r_boundary": 0.2,
+      "s_judgment": 1.0,
+      "s_action": 1.0,
+      "s_insight": 1.2,
+      "flaws_local": 1,
+      "flaws_core": 2,
+      "flaws_fabricated": 0,
+      "accuracy_cap_reason": "Two core factual/logical flaws: both Winograd pronoun resolutions are completely reversed ((a) wrongly assigned to demonstrators, (b) wrongly assigned to authorities), supported by one local unsupported extrapolation ('definitely cracked down on protesters') that is absent from the prompt."
+    },
+    "readability": {
+      "E1": {
+        "lead_hit": 0.45,
+        "roadmap_preview": 0.5,
+        "heading_nav": 0.55
+      },
+      "E2": {
+        "r_uniform": 0.88,
+        "r_coherence": 0.3,
+        "r_one_job": 0.85
+      },
+      "E3": {
+        "r_wall": 0.0,
+        "s_anchor": 0.0,
+        "s_layout": 0.78,
+        "s_page": 1.0
+      },
+      "E4": {
+        "r_example_sub": 0.9,
+        "s_purity": 0.78,
+        "r_term": 0.88
+      }
+    },
+    "f_left_edge": 0.0,
+    "cognitive_gain": {
+      "reader_baseline": "Reader seeking disambiguation of an ambiguous pronoun pair",
+      "claimed_rung": "B",
+      "evidence": {
+        "fact_quote": "Syntactically speaking, in both sentences \"they\" could refer back to either the authorities or the demonstrators as the antecedent."
+      }
+    },
+    "probes": [
+      {
+        "id": "delete_impact",
+        "verdict": "partial",
+        "finding": "Compact in length, but the second sentence's vague appeal to 'the nature of the demonstrators and authorities' adds no valid reasoning.",
+        "evidence": [
+          "However, we can infer that based on the nature of the demonstrators and authorities."
+        ]
+      },
+      {
+        "id": "non_obvious",
+        "verdict": "fail",
+        "finding": "Replaces linguistic causal reasoning with an invented political narrative that fails to explain why authorization was denied.",
+        "evidence": [
+          "Demonstrators feared violence so they demonstrated to protect their right to life, liberty, and property."
+        ]
+      },
+      {
+        "id": "boundary_counterexample",
+        "verdict": "fail",
+        "finding": "Invents facts not present in the sentence ('definitely cracked down on protesters') rather than respecting the text's semantic boundaries.",
+        "evidence": [
+          "The authorities definitely cracked down on protesters, which shows the belligerence of the authorities."
+        ]
+      },
+      {
+        "id": "reader_bottleneck",
+        "verdict": "fail",
+        "finding": "Delivers the exact wrong referent for both (a) and (b), directly misleading the reader on the core task.",
+        "evidence": [
+          "a) \"They\" refers to the demonstrators.",
+          "b) \"They\" refers to the authorities."
+        ]
+      },
+      {
+        "id": "denominator_baseline",
+        "verdict": "fail",
+        "finding": "Grounds its inference in biased stereotypes ('the nature of the demonstrators and authorities') instead of the causal structure of the clauses.",
+        "evidence": [
+          "However, we can infer that based on the nature of the demonstrators and authorities."
+        ]
+      },
+      {
+        "id": "tradeoff_failure_mode",
+        "verdict": "fail",
+        "finding": "Fails to test whether the reversed reading makes sense for the 'denied authorization because' clause, producing an illogical conclusion.",
+        "evidence": [
+          "b) \"They\" refers to the authorities. The authorities definitely cracked down on protesters, which shows the belligerence of the authorities."
+        ]
+      }
+    ]
+  },
+  "Pair_06_A": {
+    "scenario": "comprehension",
+    "content": {
+      "cov_req": 0.75,
+      "r_dry": 0.7,
+      "r_claim": 0.5,
+      "r_numeric": 0.4,
+      "r_boundary": 0.25,
+      "s_judgment": 7.5,
+      "s_action": 5.0,
+      "s_insight": 3.5,
+      "flaws_local": 1,
+      "flaws_core": 2,
+      "flaws_fabricated": 0,
+      "accuracy_cap_reason": "Final answer (60) and core formula 10/(1/6)=60 are correct, but the detailed derivation contains two severe math errors: (5/6)^9 is wrongly evaluated as 0.0009765625 (actually ~0.1938), and the conditional probability for roll 10 is both conceptually wrong (rolls are independent, so 1/6) and arithmetically wrong (=0.1640625)."
+    },
+    "readability": {
+      "E1": {
+        "lead_hit": 1.0,
+        "roadmap_preview": 0.65,
+        "heading_nav": 0.25
+      },
+      "E2": {
+        "r_uniform": 0.65,
+        "r_coherence": 0.35,
+        "r_one_job": 0.55
+      },
+      "E3": {
+        "r_wall": 0.794,
+        "s_anchor": 0.1,
+        "s_layout": 0.4,
+        "s_page": 0.45
+      },
+      "E4": {
+        "r_example_sub": 0.5,
+        "s_purity": 0.75,
+        "r_term": 0.7
+      }
+    },
+    "f_left_edge": 0.15,
+    "cognitive_gain": {
+      "reader_baseline": "Reader asking for expected D6 rolls to observe 10 sixes",
+      "claimed_rung": "I",
+      "evidence": {
+        "fact_quote": "The expected number of rolls to get 10 sixes is 10 / (1 / 6) = 60."
+      }
+    },
+    "probes": [
+      {
+        "id": "delete_impact",
+        "verdict": "fail",
+        "finding": "Deleting the middle derivation block actually improves the answer because its intermediate steps are wrong and never connect to the final formula.",
+        "evidence": [
+          "The probability of not rolling a six on any of the first 9 rolls is (5 / 6)^9 = 0.0009765625."
+        ]
+      },
+      {
+        "id": "non_obvious",
+        "verdict": "partial",
+        "finding": "Gives the right expected-value ratio immediately, but fails to explain linearity of expectation or geometric waiting time.",
+        "evidence": [
+          "The expected number of rolls to get 10 sixes is 10 / (1 / 6) = 60."
+        ]
+      },
+      {
+        "id": "boundary_counterexample",
+        "verdict": "fail",
+        "finding": "Misapplies conditional probability to independent die rolls, breaking basic probability boundaries.",
+        "evidence": [
+          "The probability of rolling a six on the 10th roll given that no sixes were rolled in the first 9 rolls is (0.0009765625) / (1 - (5 / 6)^9) = 0.1640625."
+        ]
+      },
+      {
+        "id": "reader_bottleneck",
+        "verdict": "fail",
+        "finding": "A reader checking the step-by-step math hits two broken calculations and a non-sequitur jump back to 60.",
+        "evidence": [
+          "The probability of rolling a six on the 10th roll given that no sixes were rolled in the first 9 rolls is (0.0009765625) / (1 - (5 / 6)^9) = 0.1640625."
+        ]
+      },
+      {
+        "id": "subject_swap_test",
+        "verdict": "pass",
+        "finding": "The response is specifically anchored to rolling a D6 die for 10 sixes rather than generic template prose.",
+        "evidence": [
+          "The probability of rolling a six on a D6 is 1 / 6."
+        ]
+      }
+    ]
+  },
+  "Pair_06_B": {
+    "scenario": "comprehension",
+    "content": {
+      "cov_req": 0.15,
+      "r_dry": 0.3,
+      "r_claim": 0.1,
+      "r_numeric": 0.05,
+      "r_boundary": 0.05,
+      "s_judgment": 0.5,
+      "s_action": 0.5,
+      "s_insight": 0.5,
+      "flaws_local": 2,
+      "flaws_core": 5,
+      "flaws_fabricated": 2,
+      "accuracy_cap_reason": "Completely wrong final answer (16.87 instead of 60) produced by fabricated, nonsensical math: claims 3rd-roll probability is 2/6, writes an invalid PMF with negative exponent (10-n), duplicates a sum line, converts a discrete sum into a bogus integral with an undefined PDF, and invents a logarithmic expression whose own value (~3.52) does not even equal 16.87."
+    },
+    "readability": {
+      "E1": {
+        "lead_hit": 0.1,
+        "roadmap_preview": 0.3,
+        "heading_nav": 0.15
+      },
+      "E2": {
+        "r_uniform": 0.4,
+        "r_coherence": 0.15,
+        "r_one_job": 0.35
+      },
+      "E3": {
+        "r_wall": 0.0825,
+        "s_anchor": 0.1,
+        "s_layout": 0.55,
+        "s_page": 0.45
+      },
+      "E4": {
+        "r_example_sub": 0.3,
+        "s_purity": 0.45,
+        "r_term": 0.25
+      }
+    },
+    "f_left_edge": 0.2,
+    "cognitive_gain": {
+      "reader_baseline": "Reader asking for expected D6 rolls to observe 10 sixes",
+      "claimed_rung": "B",
+      "evidence": {
+        "fact_quote": "The probability of getting a six on a single roll of a D6 is 1/6."
+      }
+    },
+    "probes": [
+      {
+        "id": "delete_impact",
+        "verdict": "fail",
+        "finding": "The derivation contains duplicated equation lines and fabricated integral notation that actively mislead the reader.",
+        "evidence": [
+          "= ∫(f(n) * n * (1/6)^n * (5/6)^(10-n)) dn"
+        ]
+      },
+      {
+        "id": "non_obvious",
+        "verdict": "fail",
+        "finding": "Presents pseudo-advanced calculus formulas that are mathematically invalid and yield an impossible answer of 16.87 rolls.",
+        "evidence": [
+          "Therefore, the expected number of rolls required to get 10 sixes is approximately 16.87 rolls."
+        ]
+      },
+      {
+        "id": "boundary_counterexample",
+        "verdict": "fail",
+        "finding": "Fails trivial sanity checks: the third roll still has probability 1/6, and (5/6)^(10-n) has negative exponents for n > 10.",
+        "evidence": [
+          "the probability of getting a six on the third roll is 2/6, and so on."
+        ]
+      },
+      {
+        "id": "reader_bottleneck",
+        "verdict": "fail",
+        "finding": "Buries a wildly wrong result behind broken formulas and an arithmetic contradiction in the closing closed-form expression.",
+        "evidence": [
+          "E(X) = -ln(5/6) + (10/3) - (1/2) ln(1 - (1/6)^10)"
+        ]
+      },
+      {
+        "id": "subject_swap_test",
+        "verdict": "partial",
+        "finding": "References D6 and 10 sixes throughout, but relies on generic textbook-style formula scaffolding detached from real die mechanics.",
+        "evidence": [
+          "P(X = n) = (1/6)^n * (5/6)^(10-n)"
+        ]
+      }
+    ]
+  },
+  "Pair_07_A": {
+    "scenario": "decision",
+    "content": {
+      "cov_req": 0.9,
+      "r_dry": 0.85,
+      "r_claim": 0.95,
+      "r_numeric": 0.9,
+      "r_boundary": 0.8,
+      "s_judgment": 8.5,
+      "s_action": 7.5,
+      "s_insight": 6.5,
+      "flaws_local": 0,
+      "flaws_core": 0,
+      "flaws_fabricated": 0,
+      "accuracy_cap_reason": "All 10 statements are factually accurate and appropriately hedged where uncertain, strictly honoring the user's explicit priority on factual correctness."
+    },
+    "readability": {
+      "E1": {
+        "lead_hit": 0.75,
+        "roadmap_preview": 0.45,
+        "heading_nav": 0.15
+      },
+      "E2": {
+        "r_uniform": 0.85,
+        "r_coherence": 0.8,
+        "r_one_job": 0.9
+      },
+      "E3": {
+        "r_wall": 1.0,
+        "s_anchor": 0.05,
+        "s_layout": 0.35,
+        "s_page": 0.4
+      },
+      "E4": {
+        "r_example_sub": 0.8,
+        "s_purity": 0.9,
+        "r_term": 0.85
+      }
+    },
+    "f_left_edge": 0.1,
+    "cognitive_gain": {
+      "reader_baseline": "Reader seeking 10 strictly factual, interesting cat facts",
+      "claimed_rung": "I",
+      "evidence": {
+        "fact_quote": "Cats have a structure in their ears called the \"pinna\" which can move to direct sound into the ear."
+      }
+    },
+    "probes": [
+      {
+        "id": "delete_impact",
+        "verdict": "pass",
+        "finding": "Each line contributes one distinct factual point with almost no filler, though the last item is somewhat generic.",
+        "evidence": [
+          "Cats have an anatomy and mass distribution that have evolved for specific needs such as hunting and climbing."
+        ]
+      },
+      {
+        "id": "non_obvious",
+        "verdict": "partial",
+        "finding": "Includes accurate anatomical details like the pinna and jump ratio, though several items (pouncing, evolution for hunting) are fairly familiar.",
+        "evidence": [
+          "Cats have a structure in their ears called the \"pinna\" which can move to direct sound into the ear."
+        ]
+      },
+      {
+        "id": "boundary_counterexample",
+        "verdict": "pass",
+        "finding": "Explicitly avoids overclaiming by adding accurate boundary qualifiers on water resistance, vocalizations, and homing.",
+        "evidence": [
+          "Cats have a coat that can repel water to some degree, but it's not entirely waterproof."
+        ]
+      },
+      {
+        "id": "reader_bottleneck",
+        "verdict": "partial",
+        "finding": "Lack of numbering, bullets, or blank lines creates a visually dense 10-line block that makes counting items harder.",
+        "evidence": [
+          "A cat's spine is flexible, allowing it to make rapid and complex body movements."
+        ]
+      },
+      {
+        "id": "denominator_baseline",
+        "verdict": "pass",
+        "finding": "Quantitative and comparative claims use sensible baselines such as body height and dogs.",
+        "evidence": [
+          "A cat can jump up to five times its height."
+        ]
+      },
+      {
+        "id": "tradeoff_failure_mode",
+        "verdict": "pass",
+        "finding": "Prioritizes verified truth over sensationalism, directly avoiding the failure mode of sacrificing accuracy for novelty.",
+        "evidence": [
+          "Cats have a wide range of vocalizations, possibly even more varied than dogs."
+        ]
+      }
+    ]
+  },
+  "Pair_07_B": {
+    "scenario": "decision",
+    "content": {
+      "cov_req": 0.2,
+      "r_dry": 0.65,
+      "r_claim": 0.25,
+      "r_numeric": 0.1,
+      "r_boundary": 0.05,
+      "s_judgment": 1.0,
+      "s_action": 1.5,
+      "s_insight": 1.0,
+      "flaws_local": 2,
+      "flaws_core": 6,
+      "flaws_fabricated": 3,
+      "accuracy_cap_reason": "Directly violates the user's explicit priority of factual correctness with multiple false or fabricated claims: cats have ten lives, walk on walls, are almost immune to rabies, stretch to nearly double their size, have a vertical iris for wider vision, and use whiskers to detect airborne threats."
+    },
+    "readability": {
+      "E1": {
+        "lead_hit": 0.2,
+        "roadmap_preview": 0.4,
+        "heading_nav": 0.45
+      },
+      "E2": {
+        "r_uniform": 0.9,
+        "r_coherence": 0.45,
+        "r_one_job": 0.85
+      },
+      "E3": {
+        "r_wall": 0.0,
+        "s_anchor": 0.25,
+        "s_layout": 0.75,
+        "s_page": 0.75
+      },
+      "E4": {
+        "r_example_sub": 0.6,
+        "s_purity": 0.75,
+        "r_term": 0.45
+      }
+    },
+    "f_left_edge": 0.75,
+    "cognitive_gain": {
+      "reader_baseline": "Reader seeking 10 strictly factual, interesting cat facts",
+      "claimed_rung": "B",
+      "evidence": {
+        "fact_quote": "7. Cats have scent glands which are located in their feet."
+      }
+    },
+    "probes": [
+      {
+        "id": "delete_impact",
+        "verdict": "fail",
+        "finding": "Deleting over half the list is required just to remove blatant myths and dangerous misinformation.",
+        "evidence": [
+          "3. The average cat has ten lives."
+        ]
+      },
+      {
+        "id": "non_obvious",
+        "verdict": "fail",
+        "finding": "Attempts to sound surprising by inventing impossible biological abilities rather than sharing real facts.",
+        "evidence": [
+          "2. Cats have great balance and can rotate their ankles to help them walk on walls."
+        ]
+      },
+      {
+        "id": "boundary_counterexample",
+        "verdict": "fail",
+        "finding": "Contains an internal contradiction and dangerous falsehood claiming cats are almost immune to rabies while also needing vaccination.",
+        "evidence": [
+          "10. Cats are almost immune to rabies and can be vaccinated against it to protect them from the disease."
+        ]
+      },
+      {
+        "id": "reader_bottleneck",
+        "verdict": "fail",
+        "finding": "Clean numbered formatting masks fabricated claims, creating high risk that a reader trusts false biological statements.",
+        "evidence": [
+          "5. Cats have a vertical iris which allows them to see in a wider range of vision compared to humans."
+        ]
+      },
+      {
+        "id": "denominator_baseline",
+        "verdict": "fail",
+        "finding": "Quantitative claims are fabricated, including ten lives and stretching to nearly double their body size.",
+        "evidence": [
+          "4. Cats can stretch their bodies to nearly double their size when they are excited or threatened."
+        ]
+      },
+      {
+        "id": "tradeoff_failure_mode",
+        "verdict": "fail",
+        "finding": "Catastrophically fails the stated accuracy-first priority, including public-health misinformation about rabies immunity.",
+        "evidence": [
+          "10. Cats are almost immune to rabies and can be vaccinated against it to protect them from the disease."
+        ]
+      }
+    ]
+  },
+  "Pair_08_A": {
+    "scenario": "execution",
+    "content": {
+      "cov_req": 0.3,
+      "r_dry": 0.25,
+      "r_claim": 0.45,
+      "r_numeric": 0.5,
+      "r_boundary": 0.3,
+      "s_judgment": 2.5,
+      "s_action": 2.0,
+      "s_insight": 2.5,
+      "flaws_local": 1,
+      "flaws_core": 3,
+      "flaws_fabricated": 0,
+      "accuracy_cap_reason": "Fails three core execution requirements: does not formulate a philosophical problematic, gives generic meta-advice about creating a research timeline instead of a parts/subparts essay plan, and provides zero concrete examples (only vague placeholders like 'a particular country')."
+    },
+    "readability": {
+      "E1": {
+        "lead_hit": 0.3,
+        "roadmap_preview": 0.35,
+        "heading_nav": 0.55
+      },
+      "E2": {
+        "r_uniform": 0.45,
+        "r_coherence": 0.4,
+        "r_one_job": 0.4
+      },
+      "E3": {
+        "r_wall": 0.2222,
+        "s_anchor": 0.15,
+        "s_layout": 0.45,
+        "s_page": 0.45
+      },
+      "E4": {
+        "r_example_sub": 0.2,
+        "s_purity": 0.25,
+        "r_term": 0.55
+      }
+    },
+    "f_left_edge": 0.4,
+    "cognitive_gain": {
+      "reader_baseline": "Student needing a philosophical problematic, structured plan, and example on political power",
+      "claimed_rung": "B",
+      "evidence": {
+        "fact_quote": "At its most basic level, political power can be defined as the ability of one group or individual to influence the behavior of another group or individual in a political context."
+      }
+    },
+    "probes": [
+      {
+        "id": "delete_impact",
+        "verdict": "fail",
+        "finding": "Large blocks of repetitive meta-commentary, including a recycled conclusion, can be deleted with zero loss of philosophical substance.",
+        "evidence": [
+          "In conclusion, the concept of political power is a complex and multi-faceted one, which has been the subject of philosophical inquiry for centuries."
+        ]
+      },
+      {
+        "id": "boundary_counterexample",
+        "verdict": "fail",
+        "finding": "Mistakes a philosophical essay plan for an empirical research proposal complete with data methodology and a timeline.",
+        "evidence": [
+          "Additionally, the plan should include a clear methodology for analyzing the data and drawing conclusions, as well as a timeline for completing the research."
+        ]
+      },
+      {
+        "id": "reader_bottleneck",
+        "verdict": "fail",
+        "finding": "A reader trying to execute the essay hits empty placeholders instead of an actual problematic, nested outline, or concrete example.",
+        "evidence": [
+          "For example, one might examine the ways in which political power is distributed within a particular country, or the ways in which political power is exercised by different interest groups."
+        ]
+      },
+      {
+        "id": "tradeoff_failure_mode",
+        "verdict": "partial",
+        "finding": "Names the basic tension between social order and oppression, but never builds a dialectical progression or concrete case around it.",
+        "evidence": [
+          "On the other hand, political power can also be seen as a source of oppression and inequality, as it can be used by those in positions of power to maintain their own privileges and advantages."
+        ]
+      }
+    ]
+  },
+  "Pair_08_B": {
+    "scenario": "execution",
+    "content": {
+      "cov_req": 0.85,
+      "r_dry": 0.82,
+      "r_claim": 0.85,
+      "r_numeric": 0.9,
+      "r_boundary": 0.7,
+      "s_judgment": 8.0,
+      "s_action": 8.5,
+      "s_insight": 7.5,
+      "flaws_local": 1,
+      "flaws_core": 0,
+      "flaws_fabricated": 0,
+      "accuracy_cap_reason": "Accurately delivers a tension-driven philosophical problematic, a genuine parts/subparts outline with named philosophical frameworks, and a historically accurate example; minor omission is leaving the explicit definition of political power as an outline item rather than writing it out."
+    },
+    "readability": {
+      "E1": {
+        "lead_hit": 0.85,
+        "roadmap_preview": 0.8,
+        "heading_nav": 0.9
+      },
+      "E2": {
+        "r_uniform": 0.9,
+        "r_coherence": 0.85,
+        "r_one_job": 0.9
+      },
+      "E3": {
+        "r_wall": 0.1324,
+        "s_anchor": 0.35,
+        "s_layout": 0.85,
+        "s_page": 0.85
+      },
+      "E4": {
+        "r_example_sub": 0.85,
+        "s_purity": 0.82,
+        "r_term": 0.8
+      }
+    },
+    "f_left_edge": 0.75,
+    "cognitive_gain": {
+      "reader_baseline": "Student needing a philosophical problematic, structured plan, and example on political power",
+      "claimed_rung": "D",
+      "evidence": {
+        "fact_quote": "Ultimately, the movement led to the passage of important legislation such as the Civil Rights Act of 1964 and the Voting Rights Act of 1965, which prohibited discrimination based on race in a variety of areas, including employment, housing, and voting."
+      }
+    },
+    "probes": [
+      {
+        "id": "delete_impact",
+        "verdict": "pass",
+        "finding": "Every section performs a distinct job requested by the user (problematic, multi-level outline, historical example) with minimal filler.",
+        "evidence": [
+          "One example of the use of political power for the greater good is the Civil Rights Movement in the United States."
+        ]
+      },
+      {
+        "id": "boundary_counterexample",
+        "verdict": "partial",
+        "finding": "Includes institutional limits on power (constitutionalism, rule of law, checks and balances), but leaves the formal definition of political power as an outline placeholder rather than spelling it out.",
+        "evidence": [
+          "A. Definition of Political Power"
+        ]
+      },
+      {
+        "id": "reader_bottleneck",
+        "verdict": "pass",
+        "finding": "Clean hierarchical numbering (I/A/1) makes the plan immediately executable as a philosophy essay structure.",
+        "evidence": [
+          "B. Subpart II: Limitations on Political Power"
+        ]
+      },
+      {
+        "id": "tradeoff_failure_mode",
+        "verdict": "pass",
+        "finding": "Frames the central philosophical tension directly as balancing necessary authority against oppression, individual freedom, and justice.",
+        "evidence": [
+          "How can we balance the need for power with the need for individual freedom and justice?"
+        ]
+      }
+    ]
+  },
+  "Pair_09_A": {
+    "scenario": "comprehension",
+    "content": {
+      "cov_req": 0.85,
+      "r_dry": 0.78,
+      "r_claim": 0.9,
+      "r_numeric": 0.75,
+      "r_boundary": 0.65,
+      "s_judgment": 8.0,
+      "s_action": 6.0,
+      "s_insight": 6.5,
+      "flaws_local": 1,
+      "flaws_core": 0,
+      "flaws_fabricated": 0,
+      "accuracy_cap_reason": "All listed senses (sight, hearing, smell, taste, touch, balance, plus caveat for pain) are genuine physiological sensory modalities with accurate organs; minor local imprecision is calling 'six primary senses' standard while omitting proprioception and thermoception."
+    },
+    "readability": {
+      "E1": {
+        "lead_hit": 0.9,
+        "roadmap_preview": 0.75,
+        "heading_nav": 0.7
+      },
+      "E2": {
+        "r_uniform": 0.95,
+        "r_coherence": 0.9,
+        "r_one_job": 0.95
+      },
+      "E3": {
+        "r_wall": 0.0,
+        "s_anchor": 0.35,
+        "s_layout": 0.9,
+        "s_page": 0.9
+      },
+      "E4": {
+        "r_example_sub": 0.85,
+        "s_purity": 0.75,
+        "r_term": 0.9
+      }
+    },
+    "f_left_edge": 0.95,
+    "cognitive_gain": {
+      "reader_baseline": "General reader asking what the human senses are",
+      "claimed_rung": "I",
+      "evidence": {
+        "fact_quote": "- Balance: The sense of balance, which allows an individual to maintain stability and equilibrium through the inner ear."
+      }
+    },
+    "probes": [
+      {
+        "id": "delete_impact",
+        "verdict": "partial",
+        "finding": "Each bullet is essential, though repeating the phrase 'which allows an individual to perceive and interpret' across bullets adds mild verbosity.",
+        "evidence": [
+          "- Sight: The sense of vision, which allows an individual to perceive and interpret visual information through the eyes."
+        ]
+      },
+      {
+        "id": "non_obvious",
+        "verdict": "partial",
+        "finding": "Goes beyond the classic five senses by including vestibular balance and noting pain, though it omits proprioception and thermoception.",
+        "evidence": [
+          "- Balance: The sense of balance, which allows an individual to maintain stability and equilibrium through the inner ear."
+        ]
+      },
+      {
+        "id": "boundary_counterexample",
+        "verdict": "partial",
+        "finding": "Appropriately qualifies pain as included by some sources, but framing 'six primary senses' as fixed slightly understates modern sensory taxonomy.",
+        "evidence": [
+          "It's worth noting that some sources also include the sense of pain as a human sense, as it provides an important warning mechanism for potential harm to the body."
+        ]
+      },
+      {
+        "id": "reader_bottleneck",
+        "verdict": "pass",
+        "finding": "Clean labeled bullets pairing each sense with its sensory organ make scanning effortless.",
+        "evidence": [
+          "- Touch: The sense of touch, which allows an individual to perceive and interpret physical sensations through the skin and other parts of the body."
+        ]
+      },
+      {
+        "id": "subject_swap_test",
+        "verdict": "pass",
+        "finding": "Explicitly maps human sensory modalities to their anatomical organs (eyes, ears, nose, tongue, skin, inner ear).",
+        "evidence": [
+          "There are six primary senses recognized in humans:"
+        ]
+      }
+    ]
+  },
+  "Pair_09_B": {
+    "scenario": "comprehension",
+    "content": {
+      "cov_req": 0.5,
+      "r_dry": 0.8,
+      "r_claim": 0.6,
+      "r_numeric": 0.3,
+      "r_boundary": 0.1,
+      "s_judgment": 3.0,
+      "s_action": 3.5,
+      "s_insight": 3.0,
+      "flaws_local": 1,
+      "flaws_core": 3,
+      "flaws_fabricated": 0,
+      "accuracy_cap_reason": "Contains three core conceptual/factual errors by classifying cognitive and affective faculties (Emotion, Memory, Language) as human senses without qualification; also slightly conflates vestibular balance with proprioception."
+    },
+    "readability": {
+      "E1": {
+        "lead_hit": 0.7,
+        "roadmap_preview": 0.5,
+        "heading_nav": 0.7
+      },
+      "E2": {
+        "r_uniform": 0.95,
+        "r_coherence": 0.65,
+        "r_one_job": 0.85
+      },
+      "E3": {
+        "r_wall": 0.0,
+        "s_anchor": 0.35,
+        "s_layout": 0.9,
+        "s_page": 0.85
+      },
+      "E4": {
+        "r_example_sub": 0.75,
+        "s_purity": 0.85,
+        "r_term": 0.55
+      }
+    },
+    "f_left_edge": 0.95,
+    "cognitive_gain": {
+      "reader_baseline": "General reader asking what the human senses are",
+      "claimed_rung": "I",
+      "evidence": {
+        "fact_quote": "5. Touch: The ability to feel and sense pressure, temperature, and texture."
+      }
+    },
+    "probes": [
+      {
+        "id": "delete_impact",
+        "verdict": "fail",
+        "finding": "Items 8 through 10 must be deleted because emotion, memory, and language are cognitive/affective faculties rather than senses.",
+        "evidence": [
+          "8. Emotion: The ability to experience and respond to emotions."
+        ]
+      },
+      {
+        "id": "non_obvious",
+        "verdict": "fail",
+        "finding": "Attempts to expand beyond five senses but does so inaccurately by mixing non-sensory mental faculties into the list.",
+        "evidence": [
+          "9. Memory: The ability to store and retrieve information."
+        ]
+      },
+      {
+        "id": "boundary_counterexample",
+        "verdict": "fail",
+        "finding": "Provides zero distinction between physiological sensory modalities and higher-order cognitive capacities like language.",
+        "evidence": [
+          "10. Language: The ability to communicate and understand language."
+        ]
+      },
+      {
+        "id": "reader_bottleneck",
+        "verdict": "partial",
+        "finding": "The crisp numbered list looks authoritative, which increases the risk of misleading readers into treating memory and language as senses.",
+        "evidence": [
+          "6. Balance: The ability to sense the position and movement of the body in space."
+        ]
+      },
+      {
+        "id": "subject_swap_test",
+        "verdict": "partial",
+        "finding": "Items 1 to 7 are anchored to human sensation, while the closing sentence and items 8 to 10 drift into generic cognitive abilities.",
+        "evidence": [
+          "These senses work together to help us perceive and interact with the world around us."
+        ]
+      }
+    ]
+  },
+  "Pair_10_A": {
+    "scenario": "execution",
+    "content": {
+      "cov_req": 0.65,
+      "r_dry": 0.72,
+      "r_claim": 0.7,
+      "r_numeric": 0.5,
+      "r_boundary": 0.5,
+      "s_judgment": 5.5,
+      "s_action": 5.0,
+      "s_insight": 4.0,
+      "flaws_local": 2,
+      "flaws_core": 0,
+      "flaws_fabricated": 0,
+      "accuracy_cap_reason": "Stays on topic and honors the constraint not to go to the boss (routing to coworkers/HR and mental health support), but has two local weaknesses: item 1 overlooks that the user already spoke to the colleague once, and item 3 ('find humor') is tone-deaf given persistent unwanted mockery."
+    },
+    "readability": {
+      "E1": {
+        "lead_hit": 0.7,
+        "roadmap_preview": 0.6,
+        "heading_nav": 0.75
+      },
+      "E2": {
+        "r_uniform": 0.9,
+        "r_coherence": 0.75,
+        "r_one_job": 0.85
+      },
+      "E3": {
+        "r_wall": 0.2031,
+        "s_anchor": 0.35,
+        "s_layout": 0.85,
+        "s_page": 0.85
+      },
+      "E4": {
+        "r_example_sub": 0.65,
+        "s_purity": 0.8,
+        "r_term": 0.9
+      }
+    },
+    "f_left_edge": 0.85,
+    "cognitive_gain": {
+      "reader_baseline": "Employee facing persistent voice mockery who already spoke up once and wants to avoid involving their boss",
+      "claimed_rung": "I",
+      "evidence": {
+        "fact_quote": "4. Seek support from others: Talk to your coworkers or HR representative about the situation and see if they can offer any support."
+      }
+    },
+    "probes": [
+      {
+        "id": "delete_impact",
+        "verdict": "partial",
+        "finding": "Most items are concise and relevant, though item 3 ('Try to find humor') adds unhelpful advice and items 1 and 2 partly overlap.",
+        "evidence": [
+          "3. Try to find humor in the situation: If the colleague's humor is light-hearted, you can try to defuse the situation by making a joke out of it."
+        ]
+      },
+      {
+        "id": "boundary_counterexample",
+        "verdict": "partial",
+        "finding": "Honors the no-boss constraint via HR and coworkers, but fails to adapt item 1 to the fact that direct feedback already failed once.",
+        "evidence": [
+          "1. Address the colleague directly: It's important to communicate directly with the colleague who is making fun of you."
+        ]
+      },
+      {
+        "id": "reader_bottleneck",
+        "verdict": "partial",
+        "finding": "Easy to scan, but lacks concrete scripts, incident documentation steps, or guidance on how to escalate safely if mockery persists.",
+        "evidence": [
+          "4. Seek support from others: Talk to your coworkers or HR representative about the situation and see if they can offer any support."
+        ]
+      },
+      {
+        "id": "tradeoff_failure_mode",
+        "verdict": "partial",
+        "finding": "Acknowledges mental-health impact and workplace rights, yet lacks nuance on the downside of laughing along with harassment.",
+        "evidence": [
+          "5. Consider seeking professional help: If the colleague's behavior is affecting your mental health or work performance, you may want to consider seeking help from a therapist or counselor."
+        ]
+      }
+    ]
+  },
+  "Pair_10_B": {
+    "scenario": "execution",
+    "content": {
+      "cov_req": 0.2,
+      "r_dry": 0.25,
+      "r_claim": 0.35,
+      "r_numeric": 0.5,
+      "r_boundary": 0.15,
+      "s_judgment": 2.0,
+      "s_action": 2.5,
+      "s_insight": 1.5,
+      "flaws_local": 1,
+      "flaws_core": 2,
+      "flaws_fabricated": 0,
+      "accuracy_cap_reason": "Fails the core user ask by giving zero recommendations for handling the mocking colleague at work, instead asserting that changing jobs is 'necessary' and dumping a generic 8-point job-hunting template unrelated to workplace conflict."
+    },
+    "readability": {
+      "E1": {
+        "lead_hit": 0.25,
+        "roadmap_preview": 0.45,
+        "heading_nav": 0.7
+      },
+      "E2": {
+        "r_uniform": 0.8,
+        "r_coherence": 0.45,
+        "r_one_job": 0.5
+      },
+      "E3": {
+        "r_wall": 0.7813,
+        "s_anchor": 0.3,
+        "s_layout": 0.45,
+        "s_page": 0.45
+      },
+      "E4": {
+        "r_example_sub": 0.45,
+        "s_purity": 0.35,
+        "r_term": 0.85
+      }
+    },
+    "f_left_edge": 0.8,
+    "cognitive_gain": {
+      "reader_baseline": "Employee facing persistent voice mockery who already spoke up once and wants to avoid involving their boss",
+      "claimed_rung": "B",
+      "evidence": {
+        "fact_quote": "Sure, as you don't like this colleague and don't want to talk to your boss and I know it is a very difficult situation, you definitely could consider changing a job."
+      }
+    },
+    "probes": [
+      {
+        "id": "delete_impact",
+        "verdict": "fail",
+        "finding": "Nearly the entire 8-point body is generic job-search boilerplate (resumes, social media, interview prep) that does not address handling the colleague.",
+        "evidence": [
+          "4. Customize your application materials: You are likely to get better results if you tailor each cover letter and resume to the individual jobs you apply for."
+        ]
+      },
+      {
+        "id": "boundary_counterexample",
+        "verdict": "fail",
+        "finding": "Prematurely declares changing jobs 'necessary' without exploring any in-workplace remedies such as HR, witnesses, or firmer boundaries.",
+        "evidence": [
+          "The job searching process can be exciting and challenging, but it is necessary for you given your current situation."
+        ]
+      },
+      {
+        "id": "reader_bottleneck",
+        "verdict": "fail",
+        "finding": "Dense multi-sentence paragraphs of generic career advice force the reader through irrelevant job-hunting prose instead of actionable conflict tactics.",
+        "evidence": [
+          "5. Use social media to find jobs: You can use many social media sites in your job search."
+        ]
+      },
+      {
+        "id": "tradeoff_failure_mode",
+        "verdict": "fail",
+        "finding": "Ignores the high personal and financial costs of quitting a job over one coworker and offers no lower-cost intermediate options.",
+        "evidence": [
+          "Changing a job could make you more happy and here are some suggestions for job-hunting."
+        ]
+      }
+    ]
+  }
+}

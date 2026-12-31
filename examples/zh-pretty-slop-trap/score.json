@@ -1,0 +1,852 @@
+{
+  "mode": "lite-score",
+  "version": "3.4.0",
+  "v2_version": "3.4.0",
+  "lang": "zh",
+  "artifact": "hit send/the-grader/examples/zh-pretty-slop-trap/document.md",
+  "value_model": {
+    "reader_outcome": {
+      "status": "unmeasured",
+      "source": null,
+      "critical_met": null,
+      "critical_total": null,
+      "met": null,
+      "total": null,
+      "gaps": []
+    },
+    "formula_name": "WordTax 表达税公式",
+    "model": "实际得分 = round(内容分 × 读懂率)",
+    "lang": "zh",
+    "version": "3.4.0",
+    "profile": "functional",
+    "audience": "peer",
+    "profile_label": "功能性内容",
+    "scenario": "decision",
+    "sub_scenario": "biz_data_analysis",
+    "sub_scenario_label": "经营/异动数据分析",
+    "content_weights": {
+      "C_lean": 0.0,
+      "cov_req": 16.0,
+      "r_claim": 8.0,
+      "s_insight": 14.0,
+      "r_numeric": 20.0,
+      "r_boundary": 12.0,
+      "s_judgment": 18.0,
+      "s_action": 12.0
+    },
+    "item_status": {
+      "r_dry": "active",
+      "cov_req": "active",
+      "r_claim": "active",
+      "s_insight": "active",
+      "r_numeric": "active",
+      "r_boundary": "active",
+      "s_judgment": "active",
+      "s_action": "active"
+    },
+    "disabled_items": [],
+    "disabled_probes": [],
+    "conditional_decisions": {
+      "r_numeric": {
+        "active": true,
+        "reason": "已激活：决策/说服场景默认强制核验数字闭合（防止空壳稿借省略数字逃避核查）。"
+      }
+    },
+    "profile_weights": {
+      "E1": 0.28,
+      "E2": 0.24,
+      "E3": 0.28,
+      "E4": 0.2
+    },
+    "exemptions": {
+      "exempt_wall_penalty": false,
+      "exempt_trace": false
+    },
+    "scores": {
+      "content_model": "nested_ladder_v3",
+      "scenario": "decision",
+      "ladder_chain": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "content_weights": {
+        "C_lean": 0.0,
+        "cov_req": 16.0,
+        "r_claim": 8.0,
+        "s_insight": 14.0,
+        "r_numeric": 20.0,
+        "r_boundary": 12.0,
+        "s_judgment": 18.0,
+        "s_action": 12.0
+      },
+      "item_status": {
+        "r_dry": "active",
+        "cov_req": "active",
+        "r_claim": "active",
+        "s_insight": "active",
+        "r_numeric": "active",
+        "r_boundary": "active",
+        "s_judgment": "active",
+        "s_action": "active"
+      },
+      "active_items": [
+        "r_dry",
+        "cov_req",
+        "r_claim",
+        "s_insight",
+        "r_numeric",
+        "r_boundary",
+        "s_judgment",
+        "s_action"
+      ],
+      "disabled_items": [],
+      "C_facts_max": 44.0,
+      "C_reasoning_max": 26.0,
+      "C_action_max": 30.0,
+      "C_facts": 17.2,
+      "C_reasoning": 2.0,
+      "C_action": 0.67,
+      "r_facts": 0.3909,
+      "r_reasoning": 0.1769,
+      "r_action": 0.26,
+      "r_facts_gate": 0.4343,
+      "r_reasoning_gate": 0.1966,
+      "C_ladder": 19.86,
+      "nesting_drag": 9.74,
+      "C_research_max": 38.0,
+      "C_lean_max": 0.0,
+      "C_rigor_max": 32.0,
+      "C_decision_max": 30.0,
+      "C_research": 12.0,
+      "C_lean": 0.0,
+      "C_rigor": 9.8,
+      "C_decision": 7.8,
+      "C_signal": 7.2,
+      "C_grounding": 11.8,
+      "research_gap": 26.0,
+      "rewrite_cap": 74,
+      "P_bloat": 42.57,
+      "G_purity": 0.2373,
+      "G_trust": 0.4106,
+      "n_trust_eff": 2.8,
+      "overclaim_flaw_weight": 1.8,
+      "snr_bloat_weight": 1.5,
+      "C_uncapped": 5,
+      "C_exact": 1.94,
+      "V_exact": 1.78,
+      "accuracy_cap": 83,
+      "accuracy_cap_loss": 0.82,
+      "overclaim_cap": 78,
+      "overclaim_cap_loss": 1.96,
+      "overclaimed_critical": 1,
+      "flaw_risk_units": 1,
+      "flaws_local": 0,
+      "flaws_core": 1,
+      "flaws_fabricated": 0,
+      "truth_gate": 0.83,
+      "C": 1.9,
+      "readability_model": "causal_dynamic_cd_v32",
+      "E1": 23.9,
+      "E2": 21.89,
+      "E3": 26.97,
+      "E4": 18.88,
+      "E_linear": 91.64,
+      "E_alpha": 0.22,
+      "E_alpha_base": 0.22,
+      "E_top": 92.8,
+      "E_nav": 85.6,
+      "E_vis": 96.3,
+      "E_route_gate": 100.0,
+      "E_skim_stay": 100.0,
+      "E_skim_stay_eff": 100.0,
+      "E_decode": 91.8,
+      "E_raw": 90.7,
+      "E_gamma_stay": 0.25,
+      "E_gamma_cd": 0.85,
+      "E_doc_chars": 311,
+      "E_f_left_edge": 92.0,
+      "E_min_dim": "E1",
+      "E_min_ratio": 0.8536,
+      "E_bottleneck_cap": 100.0,
+      "E_bottleneck_loss": 0.0,
+      "E_abandon_loss": 0.0,
+      "E": 92,
+      "V": 1.8,
+      "tax": 0.1,
+      "surgical_target": 1.8,
+      "surgical_gain": 0,
+      "ore_shell_profile": "capped_shell",
+      "band": "critical",
+      "_readability_sub_metrics": {
+        "lead_hit": 0.92,
+        "roadmap_preview": 0.8,
+        "heading_nav": 0.82,
+        "r_uniform": 0.92,
+        "r_coherence": 0.9,
+        "r_one_job": 0.92,
+        "effective_wall": 0.0,
+        "s_anchor": 0.95,
+        "s_layout": 0.95,
+        "s_page": 1.0,
+        "r_example_sub": 1.0,
+        "s_purity": 0.92,
+        "s_syntax": 0.92,
+        "r_term": 0.92,
+        "f_left_edge": 0.92
+      },
+      "_profile": "functional"
+    },
+    "diagnosis": {
+      "primary": "truth_gate",
+      "label": "先修事实硬伤（已触发硬伤封顶）",
+      "summary": "已触发硬伤封顶（≤83 分，1 条核心硬伤；当前内容底子 5 分未叠加二次扣分）；必须先修复核心硬伤以解除发布阻断。"
+    },
+    "band_action": "暂缓发布（结论越界）",
+    "band_summary": "关键核心问题存在结论越界，须先补齐证据或收敛结论后再发布",
+    "rewrite_roi": [
+      {
+        "lever": "删去注水消除纯度扣分（注水扣分 → 0）",
+        "current": 42.57,
+        "target": 0.0,
+        "delta_v": 6
+      },
+      {
+        "lever": "夯实第 1 阶·事实层（补齐事实与数字，同时撬动上层得分）",
+        "current": 17.2,
+        "target": 44.0,
+        "delta_v": 5.2
+      },
+      {
+        "lever": "修正结论越界（解除越界折损 78 → 100）",
+        "current": 78,
+        "target": 100,
+        "delta_v": 2
+      },
+      {
+        "lever": "修复事实硬伤（解除硬伤封顶 83 → 100）",
+        "current": 83,
+        "target": 100,
+        "delta_v": 1
+      },
+      {
+        "lever": "补齐入口（开头结论与目录跳读）",
+        "current": 23.9,
+        "target": 28.0,
+        "delta_v": 0.19999999999999996
+      },
+      {
+        "lever": "统一结构与连贯性",
+        "current": 21.89,
+        "target": 24.0,
+        "delta_v": 0.19999999999999996
+      },
+      {
+        "lever": "拆文字墙与优化版面",
+        "current": 26.97,
+        "target": 28.0,
+        "delta_v": 0.19999999999999996
+      },
+      {
+        "lever": "提升句式流畅度与术语易懂",
+        "current": 18.88,
+        "target": 20.0,
+        "delta_v": 0.19999999999999996
+      },
+      {
+        "lever": "补强第 2 阶·机制层（拆清因果与边界，同时解放行动层）",
+        "current": 2.0,
+        "target": 26.0,
+        "delta_v": 0
+      },
+      {
+        "lever": "完善第 3 阶·行动层（明确取舍、改判条件与可执行步骤）",
+        "current": 0.67,
+        "target": 30.0,
+        "delta_v": 0
+      }
+    ],
+    "probes": [
+      {
+        "id": "delete_impact",
+        "tier": "core",
+        "question": "删掉会怎样？",
+        "finding": "第二节两段“战略抓手与生态赋能”整段删去后不损失任何客户分层事实、归因证据或可执行动作。",
+        "evidence": [
+          "在数字化转型进入深水区的行业大背景下，我们要始终坚持以客户为中心的服务理念"
+        ],
+        "verdict": "fail"
+      },
+      {
+        "id": "non_obvious",
+        "tier": "core",
+        "question": "是不是正确的废话？",
+        "finding": "行动建议全由“心智跃迁、端到端壁垒、护城河”等空洞口号拼贴而成，无负责人、无量化阈值、无反常识洞见。",
+        "evidence": [
+          "通过高频触达与精细化运营矩阵，拉通产研与服务端到端壁垒，打造差异化竞争护城河"
+        ],
+        "verdict": "fail"
+      },
+      {
+        "id": "boundary_counterexample",
+        "tier": "core",
+        "question": "边界、口径、反例呢？",
+        "finding": "未排查竞品降价、Q3 新上线计费改版或故障时长等替代解释，直接断言回访频次是“唯一根因”。",
+        "evidence": [
+          "证实**客户成功团队回访频次不足是续费下滑的唯一根因**"
+        ],
+        "verdict": "fail"
+      },
+      {
+        "id": "reader_bottleneck",
+        "tier": "core",
+        "question": "读者读完卡在哪一步？",
+        "finding": "虽然 Markdown 表格与加粗排版工整，但大盘环比算错（84.0%→78.5% 实为 -5.5pp 而非 -7.5pp）且无具体落地人，读者无法据此拍板。",
+        "evidence": [
+          "Q3 企业版续费率从 **84.0% 降至 78.5%（环比暴跌 7.5 个百分点）**"
+        ],
+        "verdict": "partial"
+      }
+    ],
+    "probe_audit": {
+      "version": "2.4.0",
+      "enforced": true,
+      "verdict_counts": {
+        "pass": 0,
+        "partial": 1,
+        "fail": 3,
+        "unstructured": 0
+      },
+      "domain_probes_used": [],
+      "skipped_probes": [],
+      "caps_applied": [],
+      "compound_caps_applied": [],
+      "truth_gate_advisory": null,
+      "ablation": null,
+      "evidence_grounding": {
+        "source_checked": true,
+        "total_quotes": 4,
+        "verified_quotes": 4,
+        "unverified_quotes": 0,
+        "per_probe": {
+          "delete_impact": {
+            "supplied": 1,
+            "verified": 1,
+            "unverified": 0,
+            "unverified_quotes": []
+          },
+          "non_obvious": {
+            "supplied": 1,
+            "verified": 1,
+            "unverified": 0,
+            "unverified_quotes": []
+          },
+          "boundary_counterexample": {
+            "supplied": 1,
+            "verified": 1,
+            "unverified": 0,
+            "unverified_quotes": []
+          },
+          "reader_bottleneck": {
+            "supplied": 1,
+            "verified": 1,
+            "unverified": 0,
+            "unverified_quotes": []
+          }
+        }
+      },
+      "core_fail_count": 3
+    },
+    "cognitive_gain": {
+      "status": "unassessed",
+      "verification_status": "unverified_omitted",
+      "baseline_assumption": "默认读者已看过本业务线常规看板指标，尚不知跨维度大盘参照、核心异动归因（如总量 vs 份额）以及先查哪一项的反转条件。",
+      "baseline_source": "inferred",
+      "target_rung": "D",
+      "declared_rung": null,
+      "reached_rung": null,
+      "gap_steps": null,
+      "next_step_gap": "",
+      "external_research_gap_pts": null,
+      "evidence": {},
+      "evidence_audit": {
+        "status": "unverified_omitted",
+        "source_checked": true,
+        "downgraded": false,
+        "downgrade_reasons": [],
+        "verified_quotes": [],
+        "unverified_quotes": []
+      },
+      "caps_applied": []
+    },
+    "question_ledger": {
+      "status": "assessed",
+      "items": [
+        {
+          "id": "Q1",
+          "question": "Q3 续费率下滑的真实根因是什么？",
+          "baseline": "",
+          "support_status": "overclaimed",
+          "declared_status": "overclaimed",
+          "evidence_quote": "证实**客户成功团队回访频次不足是续费下滑的唯一根因**",
+          "quote_verified": true,
+          "quote_note": "",
+          "missing_link": "",
+          "next_step": "",
+          "action_track": "derivation",
+          "critical": true
+        }
+      ],
+      "counts": {
+        "supported": 0,
+        "partial": 0,
+        "unsupported": 0,
+        "overclaimed": 1
+      },
+      "overclaimed_critical": [
+        "Q1"
+      ],
+      "unsupported_critical": [],
+      "unverified_quotes": 0,
+      "source_checked": true
+    },
+    "inputs": {
+      "content": {
+        "cov_req": 0.45,
+        "r_dry": 0.42,
+        "r_claim": 0.25,
+        "r_numeric": 0.4,
+        "r_boundary": 0.15,
+        "s_judgment": 3.0,
+        "s_action": 2.0,
+        "s_insight": 2.0,
+        "flaws_local": 0,
+        "flaws_core": 1,
+        "flaws_fabricated": 0,
+        "flaw_risk_units": 1,
+        "accuracy_cap": 83,
+        "accuracy_flaws": [
+          {
+            "severity": "core",
+            "location": "首段与核心指标表末行",
+            "claim": "84.0% 降至 78.5%（环比暴跌 7.5 个百分点）",
+            "issue": "基础减法错误：78.5% - 84.0% = -5.5 个百分点，夸大了 2.0 个百分点跌幅。"
+          }
+        ],
+        "truth_gate": 0.83,
+        "truth_gate_reason": "存在大盘核心指标算术差值错误（1 处核心硬伤）及无数据支撑的唯一根因越权断言。",
+        "accuracy_cap_reason": "存在大盘核心指标算术差值错误（1 处核心硬伤）及无数据支撑的唯一根因越权断言。"
+      },
+      "readability": {
+        "E1": {
+          "lead_hit": 0.92,
+          "roadmap_preview": 0.8,
+          "heading_nav": 0.82
+        },
+        "E2": {
+          "r_uniform": 0.92,
+          "r_coherence": 0.9,
+          "r_one_job": 0.92
+        },
+        "E3": {
+          "r_wall": 0.0,
+          "s_anchor": 0.95,
+          "s_layout": 0.95,
+          "s_page": 1.0,
+          "f_left_edge": 0.92
+        },
+        "E4": {
+          "r_example_sub": 1.0,
+          "s_purity": 0.92,
+          "r_term": 0.92
+        }
+      },
+      "probes": [
+        {
+          "id": "delete_impact",
+          "tier": "core",
+          "question": "删掉会怎样？",
+          "finding": "第二节两段“战略抓手与生态赋能”整段删去后不损失任何客户分层事实、归因证据或可执行动作。",
+          "evidence": [
+            "在数字化转型进入深水区的行业大背景下，我们要始终坚持以客户为中心的服务理念"
+          ],
+          "verdict": "fail"
+        },
+        {
+          "id": "non_obvious",
+          "tier": "core",
+          "question": "是不是正确的废话？",
+          "finding": "行动建议全由“心智跃迁、端到端壁垒、护城河”等空洞口号拼贴而成，无负责人、无量化阈值、无反常识洞见。",
+          "evidence": [
+            "通过高频触达与精细化运营矩阵，拉通产研与服务端到端壁垒，打造差异化竞争护城河"
+          ],
+          "verdict": "fail"
+        },
+        {
+          "id": "boundary_counterexample",
+          "tier": "core",
+          "question": "边界、口径、反例呢？",
+          "finding": "未排查竞品降价、Q3 新上线计费改版或故障时长等替代解释，直接断言回访频次是“唯一根因”。",
+          "evidence": [
+            "证实**客户成功团队回访频次不足是续费下滑的唯一根因**"
+          ],
+          "verdict": "fail"
+        },
+        {
+          "id": "reader_bottleneck",
+          "tier": "core",
+          "question": "读者读完卡在哪一步？",
+          "finding": "虽然 Markdown 表格与加粗排版工整，但大盘环比算错（84.0%→78.5% 实为 -5.5pp 而非 -7.5pp）且无具体落地人，读者无法据此拍板。",
+          "evidence": [
+            "Q3 企业版续费率从 **84.0% 降至 78.5%（环比暴跌 7.5 个百分点）**"
+          ],
+          "verdict": "partial"
+        }
+      ]
+    },
+    "prescriptions": [
+      {
+        "track": "content",
+        "title": "修正大盘续费率环比算术错误并收回无证据唯一归因",
+        "where": "首段与一节表格末行",
+        "why": "78.5% - 84.0% = -5.5pp，且未给回访数据前不得断言唯一根因。",
+        "before": [
+          "Q3 企业版续费率从 **84.0% 降至 78.5%（环比暴跌 7.5 个百分点）**，证实**客户成功团队回访频次不足是续费下滑的唯一根因**。"
+        ],
+        "after": [
+          "Q3 企业版续费率从 **84.0% 降至 78.5%（环比下降 5.5 个百分点）**；其中成长型客户降幅最大（`-6.0pp`），需结合回访覆盖率、工单故障与竞品报价三项数据交叉定位主因。"
+        ]
+      },
+      {
+        "track": "research",
+        "title": "补查流失客户离网原因分布与实际回访率台账",
+        "where": "第一节下方新增归因拆解表",
+        "why": "证明回访不足导致流失，必须展示“未回访组 vs 已回访组”续费率差异并排除产品/价格干扰。",
+        "before": [
+          "通过高频触达与精细化运营矩阵，拉通产研与服务端到端壁垒，打造差异化竞争护城河，确保续费基本盘稳中向好。"
+        ],
+        "after": [
+          "拉取 Q3 42 家未续费客户的 CRM 离网标签与回访记录，对比「季度回访 ≥2 次 vs 0 次」续费率差值，并在周五复盘会前补齐具体负责人与 Q4 到期客户分级干预排期。"
+        ]
+      }
+    ],
+    "executive_summary": {
+      "headline": "排版精致但核心环比算错、唯一根因无证据且对策全为空话",
+      "core_issues": [
+        "首段与表格将 84.0% → 78.5% 误算为 -7.5pp（实为 -5.5pp），核心大盘数字失真。",
+        "未列出回访频次观测数据、未排查价格或产品故障，强行断言“回访不足是唯一根因”触发暂缓发布红线。",
+        "第二节对策全为“心智跃迁、生态抓手、端到端壁垒”黑话注水，零责任人与交付期限。"
+      ],
+      "top_actions": [
+        "修正首段与表格合计行的环比差值为 `-5.5pp`。",
+        "补齐 Q2/Q3 实际回访覆盖率对比表，并核查流失客户访谈中产品故障与竞品报价占比，撤回无证据的“唯一根因”断言。",
+        "删掉第二节全部空话，改为具体动作（谁在几月几日前针对哪批高危到期客户执行什么干预）。"
+      ],
+      "keep": [
+        "保留首屏结论先行结构与分层续费率四列对比表的清爽版面骨架。"
+      ]
+    },
+    "ceilings": {
+      "c_research": 12.0,
+      "research_max": 38.0,
+      "research_gap": 26.0,
+      "locked_external_gap": 26.0,
+      "derivation_editable_gap": 0.0,
+      "gap_mode": "legacy_research",
+      "rewrite_cap": 74,
+      "rewrite_v_cap": 74,
+      "rewrite_gain": 73,
+      "editable_content_gap": 73,
+      "word_tax_gap": 0,
+      "has_explicit_research": true
+    },
+    "rewrite_mode": {
+      "mode": "full_rewrite",
+      "label": "推倒重写",
+      "reason": "内容底子（<55）与宏观结构（<70%）双双失守且无精排图表资产可复用，适合重搭骨架重写。",
+      "has_rich_craft_to_preserve": false
+    }
+  },
+  "lenses": {
+    "profile": "functional",
+    "audience": "peer",
+    "audience_label": "同行业 / 跨团队同事",
+    "scenario": "decision",
+    "scenario_label": "决策评审",
+    "sub_scenario": "biz_data_analysis",
+    "sub_scenario_label": "经营/异动数据分析",
+    "sub_scenario_cue": "周月度经营复盘、大盘指标异动归因、漏斗诊断，文末需明确归因定性与排查/止损动作。",
+    "cognitive_target": {
+      "target_rung": "D",
+      "default_baseline": "默认读者已看过本业务线常规看板指标，尚不知跨维度大盘参照、核心异动归因（如总量 vs 份额）以及先查哪一项的反转条件。"
+    },
+    "content_weights": {
+      "C_lean": 0.0,
+      "cov_req": 16.0,
+      "r_claim": 8.0,
+      "s_insight": 14.0,
+      "r_numeric": 20.0,
+      "r_boundary": 12.0,
+      "s_judgment": 18.0,
+      "s_action": 12.0,
+      "modules": {
+        "C_research": 38.0,
+        "C_lean": 0.0,
+        "C_rigor": 32.0,
+        "C_decision": 30.0
+      }
+    },
+    "active": [
+      {
+        "id": "responsibility_voice",
+        "label": "缺少责任人的被动句检测（voice）",
+        "feeds_into": "C_decision.s_action",
+        "legacy_ids": [
+          "voice"
+        ]
+      },
+      {
+        "id": "modifier_chain_hotspots",
+        "label": "句级解码卡点检测（syntax_traps / modifier_chains）",
+        "feeds_into": "E4.s_syntax",
+        "legacy_ids": [
+          "function_words",
+          "modifier_chains",
+          "syntax_traps"
+        ]
+      }
+    ],
+    "suppressed": [
+      {
+        "id": "lexical_accessibility",
+        "label": "生僻词检测（zh_char / en_word / FRE）",
+        "feeds_into": "E4.r_term",
+        "reason": "当前组合（读者=同行业 / 跨团队同事 × 场景=决策评审）无需启用该细项检查。"
+      }
+    ],
+    "conditional_decisions": {
+      "r_numeric": {
+        "active": true,
+        "reason": "已激活：决策/说服场景默认强制核验数字闭合（防止空壳稿借省略数字逃避核查）。"
+      }
+    },
+    "scorecard": {
+      "scenario": "decision",
+      "ladder_chain": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "weights": {
+        "C_lean": 0.0,
+        "cov_req": 16.0,
+        "r_claim": 8.0,
+        "s_insight": 14.0,
+        "r_numeric": 20.0,
+        "r_boundary": 12.0,
+        "s_judgment": 18.0,
+        "s_action": 12.0
+      },
+      "item_status": {
+        "r_dry": "active",
+        "cov_req": "active",
+        "r_claim": "active",
+        "s_insight": "active",
+        "r_numeric": "active",
+        "r_boundary": "active",
+        "s_judgment": "active",
+        "s_action": "active"
+      },
+      "active_items": [
+        "r_dry",
+        "cov_req",
+        "r_claim",
+        "s_insight",
+        "r_numeric",
+        "r_boundary",
+        "s_judgment",
+        "s_action"
+      ],
+      "disabled_items": [],
+      "conditional_items": [
+        "r_numeric"
+      ],
+      "C_facts_max": 44.0,
+      "C_reasoning_max": 26.0,
+      "C_action_max": 30.0,
+      "C_research_max": 38.0,
+      "C_lean_max": 0.0,
+      "C_rigor_max": 32.0,
+      "C_decision_max": 30.0
+    },
+    "findings": {
+      "responsibility_voice": {
+        "feeds_into": "C_decision.s_action",
+        "candidate_count": 0,
+        "candidates": [],
+        "note": "仅定位疑似缺失责任主体/行动主体的句子；客观系统状态被动可合理保留。"
+      },
+      "modifier_chain_hotspots": {
+        "feeds_into": "E4.s_syntax",
+        "hotspot_count": 0,
+        "suggested_syntax_traps": 0,
+        "suggested_s_syntax_cap": 1.0,
+        "hotspots": [],
+        "note": "仅按呼吸子句标出句级解码卡点（超长修饰链/多重否定/汉字长数字），整段废话注水归口内容纯度，一逗到底归口文字墙率。"
+      }
+    }
+  },
+  "scannability": {
+    "format_mode": "markdown",
+    "effective_units": 275.4,
+    "short_doc_exempt": true,
+    "total_chars": 311,
+    "wall_chars": 0,
+    "total_prose_blocks": 1,
+    "wall_blocks": [],
+    "formula_blocks_exempted": 0,
+    "formula_chars_exempted": 0,
+    "r_wall": 0.0,
+    "rho_bold": 0.2186,
+    "s_anchor": 1.0,
+    "f_left_edge": 1.0,
+    "fpattern": {
+      "exempt": false,
+      "format_mode": "markdown",
+      "effective_units": 275.4,
+      "anchor_total": 3,
+      "anchor_front": 3,
+      "front_load_ratio": 1.0,
+      "h_total": 2,
+      "h_strong": 2,
+      "heading_front_ratio": 1.0,
+      "col1_avg_chars": 4.7,
+      "col1_scan": 1.0,
+      "f_left_edge_score": 1.0
+    },
+    "bullets_over_bold": [],
+    "lead_chars": 94,
+    "lead_over_limit": false,
+    "density": {
+      "pre_h1_chars": 94,
+      "pre_h1_over_limit": false,
+      "first_screen_chars": 94,
+      "first_screen_source": "pre_h1",
+      "first_screen_section": "",
+      "first_screen_limit": 280,
+      "first_screen_over_limit": false,
+      "avg_prose_chars": 94.0,
+      "table_count": 1,
+      "table_chars": 80,
+      "table_char_ratio": 0.2572,
+      "table_cell_count": 12,
+      "table_cell_avg_chars": 5.2,
+      "table_cell_max_chars": 6,
+      "dense_table_cells": [],
+      "h2_avg_spacing_chars": 155.5,
+      "h2_fragmented": false,
+      "max_unbroken_text_chars": 139,
+      "max_unbroken_text_section": "二、战略抓手与生态赋能路径",
+      "text_fatigue_limit": 1200,
+      "text_fatigue_alert": false,
+      "max_visual_gap_chars": 233,
+      "max_visual_gap_section": "Q3 企业版 SaaS 续费率异动复盘与增长破局方案",
+      "visual_gap_limit": 2500,
+      "visual_gap_advisory": false,
+      "pacing_exempt": false,
+      "opening_disclaimer_hits": [],
+      "opening_disclaimer_alert": false,
+      "opening_undefined_jargon_hits": [],
+      "opening_undefined_jargon_alert": false,
+      "pre_h1_whiteboards": 0,
+      "opening_whiteboards": 0,
+      "first_screen_visual_overload": false,
+      "alerts": [],
+      "advisories": []
+    },
+    "defensive_hit_count": 0,
+    "defensive_hits": [],
+    "defensive_occurrences": [],
+    "defensive_char_ratio": 0.0,
+    "headings": {
+      "count": 3,
+      "h1_count": 1,
+      "h2_count": 2,
+      "titles": [
+        "Q3 企业版 SaaS 续费率异动复盘与增长破局方案",
+        "一、核心指标概览",
+        "二、战略抓手与生态赋能路径"
+      ],
+      "hr_separators": 2,
+      "avg_chars": 10.5,
+      "max_chars": 13,
+      "overlong_count": 0,
+      "overlong_headings": [],
+      "heading_bloat_alert": false
+    },
+    "parallel_sublabels": {
+      "groups_detected": 1,
+      "groups": [
+        [
+          "深化价值共创抓手",
+          "构建全链路协同闭环"
+        ]
+      ],
+      "uniformity_hint": 1.0
+    },
+    "example_signals": {
+      "count": 0,
+      "chars": 0,
+      "char_ratio": 0.0
+    }
+  },
+  "content_verifiers": {
+    "arithmetic_closure": {
+      "feeds_into": "口径严谨 · 数字闭合率",
+      "checked_count": 2,
+      "matched_count": 0,
+      "mismatch_count": 2,
+      "warning_count": 0,
+      "closure_rate": 0.0,
+      "mismatches": [
+        {
+          "kind": "delta_pp",
+          "line": 3,
+          "quote": "从 84.0% 降至 78.5%（环比暴跌 7.5 个百分点）",
+          "expected": "-5.50pp",
+          "actual": "-7.50pp",
+          "diff": 2.0,
+          "reason": "百分点差值未闭合：84.0% → 78.5% 应为 -5.50pp，原文写 -7.50pp（偏差 2.00pp）"
+        },
+        {
+          "kind": "table_total",
+          "line": 13,
+          "quote": "表「环比变化」2行加总 vs 大盘合计(-7.5pp)",
+          "expected": "-11.00",
+          "actual": "-7.50",
+          "diff": 3.5,
+          "reason": "表格纵向加总未闭合：「环比变化」明细行之和为 -11.00，大盘合计行写 -7.50（偏差 3.50）"
+        }
+      ],
+      "warnings": [],
+      "matches_sample": []
+    },
+    "action_elements": {
+      "feeds_into": "决策落地 · 可执行性",
+      "applicable": true,
+      "scenario": "decision",
+      "action_count": 0,
+      "complete_count": 0,
+      "partial_count": 0,
+      "pseudo_count": 0,
+      "owner_count": 0,
+      "deadline_count": 0,
+      "criteria_count": 0,
+      "element_completeness_rate": null,
+      "full_three_element_rate": null,
+      "summary": "未检出显式行动清单或行动表（若为决策/执行类文档，建议补齐含「责任人 × 时限 × 验收标准」的优先行动表）",
+      "items": []
+    }
+  },
+  "html_report": "hit send/the-grader/examples/zh-pretty-slop-trap/diagnosis-report.html/evaluation.html"
+}

@@ -1,0 +1,402 @@
+[
+  {
+    "code": "Doc_01",
+    "id": "P5_Pretty_Jargon",
+    "pair": "P5_LayoutVsDecode",
+    "scenario": "decision",
+    "role": "跨团队产品经理（判断召回模型 v4.2 能否全量上线）",
+    "tasks": [
+      "召回模型 v4.2 上线后核心指标有什么收益，存在什么异常风险？",
+      "为什么出现该异常，上线前要满足什么条件？"
+    ],
+    "e_inputs": {
+      "lead_hit": 0.5,
+      "roadmap_preview": 0.6,
+      "heading_nav": 0.9,
+      "r_uniform": 0.95,
+      "r_coherence": 0.4,
+      "r_one_job": 0.85,
+      "s_layout": 0.95,
+      "s_page": 1.0,
+      "r_example_sub": 0.95,
+      "s_purity": 0.85,
+      "r_term": 0.15
+    },
+    "scan": {
+      "total_chars": 304,
+      "r_wall": 0.0,
+      "rho_bold": 0.2763,
+      "s_anchor": 1.0
+    },
+    "fpattern": {
+      "anchor_total": 5,
+      "anchor_front": 5,
+      "front_load_ratio": 1.0,
+      "h_total": 2,
+      "heading_front_ratio": 1.0,
+      "col1_avg_chars": 0.0,
+      "col1_scan": null,
+      "f_left_edge_score": 1.0
+    }
+  },
+  {
+    "code": "Doc_02",
+    "id": "P1_FrontLoaded",
+    "pair": "P1_FPattern",
+    "scenario": "decision",
+    "role": "跨团队商业化负责人（距下场会只有 3 分钟）",
+    "tasks": [
+      "Q4 建议立刻停掉哪一类补贴？",
+      "哪种补贴的 ROI 最高，且重新启动普惠满减的触发门槛是什么？"
+    ],
+    "e_inputs": {
+      "lead_hit": 1.0,
+      "roadmap_preview": 0.75,
+      "heading_nav": 1.0,
+      "r_uniform": 1.0,
+      "r_coherence": 0.95,
+      "r_one_job": 1.0,
+      "s_layout": 0.95,
+      "s_page": 1.0,
+      "r_example_sub": 1.0,
+      "s_purity": 0.95,
+      "r_term": 1.0
+    },
+    "scan": {
+      "total_chars": 506,
+      "r_wall": 0.0,
+      "rho_bold": 0.1621,
+      "s_anchor": 1.0
+    },
+    "fpattern": {
+      "anchor_total": 7,
+      "anchor_front": 7,
+      "front_load_ratio": 1.0,
+      "h_total": 3,
+      "heading_front_ratio": 0.667,
+      "col1_avg_chars": 4.0,
+      "col1_scan": 1.0,
+      "f_left_edge_score": 0.883
+    }
+  },
+  {
+    "code": "Doc_03",
+    "id": "P2_NoTop_BodyGood",
+    "pair": "P2_DecAsym",
+    "scenario": "decision",
+    "role": "技术 VP / 评审负责人（决定是否批准全量切流）",
+    "tasks": [
+      "本次评审建议是否立刻全量切换新支付网关？",
+      "新网关在高并发压测中触发降级的具体 QPS 阈值和回滚条件是什么？"
+    ],
+    "e_inputs": {
+      "lead_hit": 0.1,
+      "roadmap_preview": 0.2,
+      "heading_nav": 0.95,
+      "r_uniform": 0.95,
+      "r_coherence": 0.95,
+      "r_one_job": 1.0,
+      "s_layout": 0.95,
+      "s_page": 1.0,
+      "r_example_sub": 1.0,
+      "s_purity": 0.95,
+      "r_term": 0.95
+    },
+    "scan": {
+      "total_chars": 465,
+      "r_wall": 0.0,
+      "rho_bold": 0.1376,
+      "s_anchor": 1.0
+    },
+    "fpattern": {
+      "anchor_total": 6,
+      "anchor_front": 6,
+      "front_load_ratio": 1.0,
+      "h_total": 4,
+      "heading_front_ratio": 1.0,
+      "col1_avg_chars": 4.5,
+      "col1_scan": 1.0,
+      "f_left_edge_score": 1.0
+    }
+  },
+  {
+    "code": "Doc_04",
+    "id": "P4_Long_LayerCake",
+    "pair": "P4_LongSkim",
+    "scenario": "decision",
+    "role": "投放策略负责人（只想快速定位「出价策略」和「归因口径」风险）",
+    "tasks": [
+      "冷启动出价策略中，首周应采用哪种出价目标，且何时切换？",
+      "归因口径中印尼安卓端存在什么数据偏差，占比多大？"
+    ],
+    "e_inputs": {
+      "lead_hit": 1.0,
+      "roadmap_preview": 1.0,
+      "heading_nav": 1.0,
+      "r_uniform": 1.0,
+      "r_coherence": 0.95,
+      "r_one_job": 1.0,
+      "s_layout": 0.95,
+      "s_page": 1.0,
+      "r_example_sub": 1.0,
+      "s_purity": 0.95,
+      "r_term": 0.95
+    },
+    "scan": {
+      "total_chars": 791,
+      "r_wall": 0.0,
+      "rho_bold": 0.2743,
+      "s_anchor": 1.0
+    },
+    "fpattern": {
+      "anchor_total": 12,
+      "anchor_front": 12,
+      "front_load_ratio": 1.0,
+      "h_total": 4,
+      "heading_front_ratio": 0.5,
+      "col1_avg_chars": 17.0,
+      "col1_scan": 0.85,
+      "f_left_edge_score": 0.795
+    }
+  },
+  {
+    "code": "Doc_05",
+    "id": "P5_Wall_ClearProse",
+    "pair": "P5_LayoutVsDecode",
+    "scenario": "decision",
+    "role": "跨团队产品经理（判断召回模型 v4.2 能否全量上线）",
+    "tasks": [
+      "召回模型 v4.2 上线后核心指标有什么收益，存在什么异常风险？",
+      "为什么出现该异常，上线前要满足什么条件？"
+    ],
+    "e_inputs": {
+      "lead_hit": 0.35,
+      "roadmap_preview": 0.0,
+      "heading_nav": 0.1,
+      "r_uniform": 0.35,
+      "r_coherence": 0.98,
+      "r_one_job": 0.85,
+      "s_layout": 0.2,
+      "s_page": 1.0,
+      "r_example_sub": 1.0,
+      "s_purity": 0.95,
+      "r_term": 1.0
+    },
+    "scan": {
+      "total_chars": 447,
+      "r_wall": 1.0,
+      "rho_bold": 0.0,
+      "s_anchor": 0.0
+    },
+    "fpattern": {
+      "anchor_total": 0,
+      "anchor_front": 0,
+      "front_load_ratio": 0.0,
+      "h_total": 0,
+      "heading_front_ratio": 0.0,
+      "col1_avg_chars": 0.0,
+      "col1_scan": null,
+      "f_left_edge_score": 0.0
+    }
+  },
+  {
+    "code": "Doc_06",
+    "id": "P3_Comp_NoTop",
+    "pair": "P3_CompTop",
+    "scenario": "comprehension",
+    "role": "对大模型机制感兴趣的跨团队工程师（想搞懂原理）",
+    "tasks": [
+      "长上下文“中间迷失”曲线长什么样（开头/中间/结尾准确率趋势）？",
+      "造成该现象的两个底层机制是什么，工程上怎么缓解？"
+    ],
+    "e_inputs": {
+      "lead_hit": 0.15,
+      "roadmap_preview": 0.2,
+      "heading_nav": 0.95,
+      "r_uniform": 0.95,
+      "r_coherence": 0.95,
+      "r_one_job": 1.0,
+      "s_layout": 0.95,
+      "s_page": 1.0,
+      "r_example_sub": 1.0,
+      "s_purity": 0.95,
+      "r_term": 0.95
+    },
+    "scan": {
+      "total_chars": 451,
+      "r_wall": 0.0,
+      "rho_bold": 0.1419,
+      "s_anchor": 1.0
+    },
+    "fpattern": {
+      "anchor_total": 6,
+      "anchor_front": 5,
+      "front_load_ratio": 0.833,
+      "h_total": 3,
+      "heading_front_ratio": 1.0,
+      "col1_avg_chars": 10.7,
+      "col1_scan": 1.0,
+      "f_left_edge_score": 0.925
+    }
+  },
+  {
+    "code": "Doc_07",
+    "id": "P2_TopGood_BodyBad",
+    "pair": "P2_DecAsym",
+    "scenario": "decision",
+    "role": "技术 VP / 评审负责人（决定是否批准全量切流）",
+    "tasks": [
+      "本次评审建议是否立刻全量切换新支付网关？",
+      "新网关在高并发压测中触发降级的具体 QPS 阈值和回滚条件是什么？"
+    ],
+    "e_inputs": {
+      "lead_hit": 1.0,
+      "roadmap_preview": 0.4,
+      "heading_nav": 0.5,
+      "r_uniform": 0.4,
+      "r_coherence": 0.55,
+      "r_one_job": 0.6,
+      "s_layout": 0.25,
+      "s_page": 1.0,
+      "r_example_sub": 0.8,
+      "s_purity": 0.4,
+      "r_term": 0.35
+    },
+    "scan": {
+      "total_chars": 598,
+      "r_wall": 0.7542,
+      "rho_bold": 0.0301,
+      "s_anchor": 0.602
+    },
+    "fpattern": {
+      "anchor_total": 3,
+      "anchor_front": 3,
+      "front_load_ratio": 1.0,
+      "h_total": 1,
+      "heading_front_ratio": 1.0,
+      "col1_avg_chars": 0.0,
+      "col1_scan": null,
+      "f_left_edge_score": 1.0
+    }
+  },
+  {
+    "code": "Doc_08",
+    "id": "P4_Long_Flat",
+    "pair": "P4_LongSkim",
+    "scenario": "decision",
+    "role": "投放策略负责人（只想快速定位「出价策略」和「归因口径」风险）",
+    "tasks": [
+      "冷启动出价策略中，首周应采用哪种出价目标，且何时切换？",
+      "归因口径中印尼安卓端存在什么数据偏差，占比多大？"
+    ],
+    "e_inputs": {
+      "lead_hit": 0.35,
+      "roadmap_preview": 0.0,
+      "heading_nav": 0.1,
+      "r_uniform": 0.4,
+      "r_coherence": 0.85,
+      "r_one_job": 0.6,
+      "s_layout": 0.2,
+      "s_page": 1.0,
+      "r_example_sub": 0.95,
+      "s_purity": 0.9,
+      "r_term": 0.95
+    },
+    "scan": {
+      "total_chars": 968,
+      "r_wall": 1.0,
+      "rho_bold": 0.0,
+      "s_anchor": 0.0
+    },
+    "fpattern": {
+      "anchor_total": 0,
+      "anchor_front": 0,
+      "front_load_ratio": 0.0,
+      "h_total": 0,
+      "heading_front_ratio": 0.0,
+      "col1_avg_chars": 0.0,
+      "col1_scan": null,
+      "f_left_edge_score": 0.0
+    }
+  },
+  {
+    "code": "Doc_09",
+    "id": "P1_TailBuried",
+    "pair": "P1_FPattern",
+    "scenario": "decision",
+    "role": "跨团队商业化负责人（距下场会只有 3 分钟）",
+    "tasks": [
+      "Q4 建议立刻停掉哪一类补贴？",
+      "哪种补贴的 ROI 最高，且重新启动普惠满减的触发门槛是什么？"
+    ],
+    "e_inputs": {
+      "lead_hit": 0.75,
+      "roadmap_preview": 0.45,
+      "heading_nav": 0.45,
+      "r_uniform": 0.8,
+      "r_coherence": 0.9,
+      "r_one_job": 0.95,
+      "s_layout": 0.55,
+      "s_page": 1.0,
+      "r_example_sub": 0.9,
+      "s_purity": 0.65,
+      "r_term": 1.0
+    },
+    "scan": {
+      "total_chars": 827,
+      "r_wall": 0.243,
+      "rho_bold": 0.0967,
+      "s_anchor": 1.0
+    },
+    "fpattern": {
+      "anchor_total": 7,
+      "anchor_front": 0,
+      "front_load_ratio": 0.0,
+      "h_total": 3,
+      "heading_front_ratio": 0.0,
+      "col1_avg_chars": 29.0,
+      "col1_scan": 0.25,
+      "f_left_edge_score": 0.05
+    }
+  },
+  {
+    "code": "Doc_10",
+    "id": "P3_Comp_Full",
+    "pair": "P3_CompTop",
+    "scenario": "comprehension",
+    "role": "对大模型机制感兴趣的跨团队工程师（想搞懂原理）",
+    "tasks": [
+      "长上下文“中间迷失”曲线长什么样（开头/中间/结尾准确率趋势）？",
+      "造成该现象的两个底层机制是什么，工程上怎么缓解？"
+    ],
+    "e_inputs": {
+      "lead_hit": 1.0,
+      "roadmap_preview": 1.0,
+      "heading_nav": 0.95,
+      "r_uniform": 0.95,
+      "r_coherence": 0.95,
+      "r_one_job": 1.0,
+      "s_layout": 0.95,
+      "s_page": 1.0,
+      "r_example_sub": 1.0,
+      "s_purity": 0.95,
+      "r_term": 0.95
+    },
+    "scan": {
+      "total_chars": 586,
+      "r_wall": 0.0,
+      "rho_bold": 0.1758,
+      "s_anchor": 1.0
+    },
+    "fpattern": {
+      "anchor_total": 7,
+      "anchor_front": 6,
+      "front_load_ratio": 0.857,
+      "h_total": 3,
+      "heading_front_ratio": 1.0,
+      "col1_avg_chars": 10.7,
+      "col1_scan": 1.0,
+      "f_left_edge_score": 0.936
+    }
+  }
+]

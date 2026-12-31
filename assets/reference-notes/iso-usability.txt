@@ -1,0 +1,8 @@
+ISO 9241-11:2018 — Usability: Definitions and concepts
+原始标准信息：https://www.iso.org/standard/63500.html
+已读原标准预览：https://preview.sist.si/sist-preview/63500/33c267a5a7564f298f02bbd65721a181/ISO-9241-11-2018.pdf
+核对时间：2026-11-02T09:52:50Z；第二版2018-03；SIST公开预览，非全文。
+位置：Introduction（印刷页vi）；Scope（印刷页1）；3.1.1（印刷页2）。
+短引：explains that usability is an outcome of use
+方法概括：针对指定用户、目标和使用情境，从有效性、效率和满意度理解可用性。评价关注使用产生的结果，而非单看产品属性。
+范围：概念依据；文档试读是本项目的应用。30秒、评分档位、AI独立会话和检查轮次不是本标准规定。

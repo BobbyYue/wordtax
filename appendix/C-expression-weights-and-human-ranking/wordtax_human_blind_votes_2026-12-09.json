@@ -1,0 +1,114 @@
+{
+  "exported_at": "2026-12-09T16:03:02.161Z",
+  "mode": "quick",
+  "votes": [
+    {
+      "id": "H01",
+      "doc": "D1",
+      "left_var": "E4",
+      "right_var": "E3",
+      "winner_side": "L",
+      "winner_var": "E4",
+      "strength": 3
+    },
+    {
+      "id": "H02",
+      "doc": "D1",
+      "left_var": "E1",
+      "right_var": "E4",
+      "winner_side": "R",
+      "winner_var": "E4",
+      "strength": 1
+    },
+    {
+      "id": "H03",
+      "doc": "D2",
+      "left_var": "E4",
+      "right_var": "E3",
+      "winner_side": "L",
+      "winner_var": "E4",
+      "strength": 2
+    },
+    {
+      "id": "H04",
+      "doc": "D1",
+      "left_var": "E2",
+      "right_var": "E1",
+      "winner_side": "L",
+      "winner_var": "E2",
+      "strength": 3
+    },
+    {
+      "id": "H05",
+      "doc": "D3",
+      "left_var": "E4",
+      "right_var": "E2",
+      "winner_side": "R",
+      "winner_var": "E2",
+      "strength": 1
+    },
+    {
+      "id": "H06",
+      "doc": "D4",
+      "left_var": "E4",
+      "right_var": "E2",
+      "winner_side": "L",
+      "winner_var": "E4",
+      "strength": 1
+    },
+    {
+      "id": "H07",
+      "doc": "D4",
+      "left_var": "E2",
+      "right_var": "E3",
+      "winner_side": "L",
+      "winner_var": "E2",
+      "strength": 2
+    },
+    {
+      "id": "H08",
+      "doc": "D4",
+      "left_var": "E2",
+      "right_var": "E1",
+      "winner_side": "L",
+      "winner_var": "E2",
+      "strength": 1
+    },
+    {
+      "id": "H09",
+      "doc": "D3",
+      "left_var": "E1",
+      "right_var": "E3",
+      "winner_side": "L",
+      "winner_var": "E1",
+      "strength": 1
+    },
+    {
+      "id": "H10",
+      "doc": "D3",
+      "left_var": "E1",
+      "right_var": "E4",
+      "winner_side": "R",
+      "winner_var": "E4",
+      "strength": 2
+    },
+    {
+      "id": "H11",
+      "doc": "D2",
+      "left_var": "E1",
+      "right_var": "E3",
+      "winner_side": "L",
+      "winner_var": "E1",
+      "strength": 3
+    },
+    {
+      "id": "H12",
+      "doc": "D2",
+      "left_var": "E2",
+      "right_var": "E3",
+      "winner_side": "L",
+      "winner_var": "E2",
+      "strength": 3
+    }
+  ]
+}

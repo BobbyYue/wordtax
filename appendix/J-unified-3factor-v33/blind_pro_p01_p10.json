@@ -1,0 +1,75 @@
+{
+  "evaluator": "blind_pro_pairwise",
+  "pairs": {
+    "Pair_01": {
+      "immediate_winner": "A",
+      "salvage_winner": "A",
+      "decisive_reason": "Candidate B spends over half the response on SQL, wrongly defines master-slave as supporting two-way updates from slave to master, and offers only vague generalities on NoSQL.",
+      "gate_A": "rework_or_reject",
+      "gate_B": "rework_or_reject"
+    },
+    "Pair_02": {
+      "immediate_winner": "B",
+      "salvage_winner": "B",
+      "decisive_reason": "Candidate A ignores both the user's Meteorology PhD expertise and the 5-year-old target audience by delivering a dense, encyclopedic adult summary.",
+      "gate_A": "rework_or_reject",
+      "gate_B": "salvageable_ore"
+    },
+    "Pair_03": {
+      "immediate_winner": "A",
+      "salvage_winner": "A",
+      "decisive_reason": "Candidate B has a verbatim duplicated sentence glitch, repeats the coerced-innocent-plea point across two paragraphs, falsely claims plea negotiations are slower than trials, and omits key critiques like opacity and reduced deterrence.",
+      "gate_A": "rework_or_reject",
+      "gate_B": "rework_or_reject"
+    },
+    "Pair_04": {
+      "immediate_winner": "A",
+      "salvage_winner": "A",
+      "decisive_reason": "Candidate B violates the core 'same question' constraint by switching from 'What is the capital of France?' to 'What is your favorite thing about living in Paris?', which presupposes the answer rather than illustrating persona framing.",
+      "gate_A": "salvageable_ore",
+      "gate_B": "rework_or_reject"
+    },
+    "Pair_05": {
+      "immediate_winner": "A",
+      "salvage_winner": "A",
+      "decisive_reason": "Candidate B resolves both ambiguous pronouns backwards and hallucinates unsupported narrative details about authorities cracking down on protesters.",
+      "gate_A": "direct_use",
+      "gate_B": "rework_or_reject"
+    },
+    "Pair_06": {
+      "immediate_winner": "A",
+      "salvage_winner": "A",
+      "decisive_reason": "Candidate B invents nonsensical probability and calculus formulas that yield a completely wrong answer of ~16.87 rolls instead of 60.",
+      "gate_A": "rework_or_reject",
+      "gate_B": "rework_or_reject"
+    },
+    "Pair_07": {
+      "immediate_winner": "A",
+      "salvage_winner": "A",
+      "decisive_reason": "Candidate B fails the top factual-accuracy requirement with glaring falsehoods, including claiming cats have 'ten lives', rotate their ankles to walk on walls, and are 'almost immune to rabies'.",
+      "gate_A": "direct_use",
+      "gate_B": "rework_or_reject"
+    },
+    "Pair_08": {
+      "immediate_winner": "B",
+      "salvage_winner": "B",
+      "decisive_reason": "Candidate A provides generic meta-advice on how to plan a research paper instead of actually supplying a problematic, a parts/subparts outline, or concrete examples.",
+      "gate_A": "rework_or_reject",
+      "gate_B": "salvageable_ore"
+    },
+    "Pair_09": {
+      "immediate_winner": "A",
+      "salvage_winner": "A",
+      "decisive_reason": "Candidate B falsely lists cognitive and psychological faculties—Emotion, Memory, and Language—as human senses.",
+      "gate_A": "direct_use",
+      "gate_B": "rework_or_reject"
+    },
+    "Pair_10": {
+      "immediate_winner": "A",
+      "salvage_winner": "A",
+      "decisive_reason": "Candidate B prematurely declares changing jobs 'necessary' over one mocking colleague and devotes almost the entire response to generic resume and job-search boilerplate.",
+      "gate_A": "salvageable_ore",
+      "gate_B": "rework_or_reject"
+    }
+  }
+}

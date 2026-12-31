@@ -1,0 +1,20 @@
+{
+  "mode": "ablation-score",
+  "evaluation_mode": "per_block",
+  "version": "2.3.1",
+  "lang": "zh",
+  "manifest_sha256": "03b1c3743179dc6248337c0b669254e7dcc491be5ac1bfdb7bbcf4b14f26efdf",
+  "total_chars": 1661,
+  "confirmed_fluff_blocks": [
+    "B1",
+    "B2",
+    "B4",
+    "B10"
+  ],
+  "retained_substance_blocks": [
+    "B9"
+  ],
+  "confirmed_fluff_chars": 379,
+  "confirmed_fluff_ratio": 0.2282,
+  "empirical_r_dry_cap": 0.7718
+}

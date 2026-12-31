@@ -1,0 +1,88 @@
+{
+  "pairs": {
+    "Pair_11": {
+      "winner": "A",
+      "confidence": "high",
+      "action_A": "direct_use",
+      "action_B": "reject",
+      "reason": "A integrates all three attributes into fluent product copy, whereas B mislabels every feature as '类型', drops '显瘦' from the summary, and repeats the exact same phrase three times."
+    },
+    "Pair_12": {
+      "winner": "B",
+      "confidence": "high",
+      "action_A": "rework",
+      "action_B": "minor_edit",
+      "reason": "B accurately notes that adding a user to the docker group introduces potential security risks, whereas A falsely claims it improves system security over sudo and misexplains the -a flag."
+    },
+    "Pair_13": {
+      "winner": "A",
+      "confidence": "high",
+      "action_A": "minor_edit",
+      "action_B": "reject",
+      "reason": "A honestly states it has not read the paper and avoids fabricating details, whereas B falsely claims to have read it and hallucinates multilingual coverage and POS/NER/translation tasks."
+    },
+    "Pair_14": {
+      "winner": "A",
+      "confidence": "high",
+      "action_A": "rework",
+      "action_B": "reject",
+      "reason": "A evaluates all eight English sentences and catches the inversion and preposition issues in items 5 and 8 despite missing other errors, whereas B invents Chinese-word edits, skips items 7-8, and truncates with garbled characters."
+    },
+    "Pair_15": {
+      "winner": "B",
+      "confidence": "high",
+      "action_A": "reject",
+      "action_B": "rework",
+      "reason": "B provides a complete structured comparison with real curvature units (1000R) and port/price estimates despite claiming the flat G70NC is curved, whereas A invents '9500:1' curvature ratios, contains a 'porte' typo, and truncates mid-sentence."
+    },
+    "Pair_16": {
+      "winner": "A",
+      "confidence": "high",
+      "action_A": "minor_edit",
+      "action_B": "reject",
+      "reason": "A accurately annotates Stata commands like summarize, row drops, panel lags, and statsby before truncating only the last two lines, whereas B misinterprets su as sum, drop in 1/2 as columns, and truncates much earlier."
+    },
+    "Pair_17": {
+      "winner": "A",
+      "confidence": "high",
+      "action_A": "rework",
+      "action_B": "reject",
+      "reason": "A stays physically consistent and addresses basic considerations and a design workflow despite being generic, whereas B duplicates items a-h verbatim as i-p, mixes contradictory PV-electric and heat-exchanger physics, and omits considerations."
+    },
+    "Pair_18": {
+      "winner": "B",
+      "confidence": "high",
+      "action_A": "reject",
+      "action_B": "minor_edit",
+      "reason": "B offers five distinct real artworks with tangible kid-friendly activities tied to each piece's motif, whereas A repeats Dalí's painting three times (including fake 'Persistence of Time'), hallucinates a futuristic city, and defaults to generic VR."
+    },
+    "Pair_19": {
+      "winner": "A",
+      "confidence": "high",
+      "action_A": "rework",
+      "action_B": "reject",
+      "reason": "A attempts the full request with a passable definition despite four generic political examples, whereas B conflates the base rate fallacy with the availability heuristic and refuses the examples with an unwarranted safety lecture."
+    },
+    "Pair_20": {
+      "winner": "B",
+      "confidence": "high",
+      "action_A": "reject",
+      "action_B": "minor_edit",
+      "reason": "B correctly explains energy-flow direction, the ΔH criterion, and real-world examples (aside from one erroneous ΔS paragraph), whereas A uses energy amount as the criterion and falsely classifies exercise as endothermic heat absorption."
+    },
+    "Pair_21": {
+      "winner": "A",
+      "confidence": "medium",
+      "action_A": "rework",
+      "action_B": "reject",
+      "reason": "Despite garbled force and energy-conservation reasoning, A gives the consistent circular-orbit comparison (radius and period increase via Kepler's third law), whereas B states radius decreases and then contradicts its own inverse-square distance premise to claim gravity and period stay unchanged."
+    },
+    "Pair_22": {
+      "winner": "B",
+      "confidence": "high",
+      "action_A": "reject",
+      "action_B": "rework",
+      "reason": "B gives accurate definitions and directional fiscal impacts despite omitting monetary mechanics and repeating an infrastructure sentence, whereas A states backwards economics including tax hikes boosting GDP, rate hikes increasing borrowing and inflation, and GDP excluding government."
+    }
+  }
+}

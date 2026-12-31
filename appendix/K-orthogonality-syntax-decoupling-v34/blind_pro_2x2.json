@@ -1,0 +1,42 @@
+{
+  "Doc_01": {
+    "overall_value": 23,
+    "content_density": 37,
+    "sentence_clarity": 14
+  },
+  "Doc_02": {
+    "overall_value": 44,
+    "content_density": 88,
+    "sentence_clarity": 20
+  },
+  "Doc_03": {
+    "overall_value": 71,
+    "content_density": 44,
+    "sentence_clarity": 90
+  },
+  "Doc_04": {
+    "overall_value": 92,
+    "content_density": 96,
+    "sentence_clarity": 95
+  },
+  "Doc_05": {
+    "overall_value": 42,
+    "content_density": 87,
+    "sentence_clarity": 18
+  },
+  "Doc_06": {
+    "overall_value": 91,
+    "content_density": 96,
+    "sentence_clarity": 94
+  },
+  "Doc_07": {
+    "overall_value": 24,
+    "content_density": 38,
+    "sentence_clarity": 16
+  },
+  "Doc_08": {
+    "overall_value": 70,
+    "content_density": 43,
+    "sentence_clarity": 89
+  }
+}

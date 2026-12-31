@@ -1,0 +1,864 @@
+{
+  "mode": "lite-score",
+  "version": "3.4.0",
+  "v2_version": "3.4.0",
+  "lang": "zh",
+  "artifact": "hit send/the-grader/examples/zh-warehouse-decision/draft.md",
+  "value_model": {
+    "reader_outcome": {
+      "status": "unmeasured",
+      "source": null,
+      "critical_met": null,
+      "critical_total": null,
+      "met": null,
+      "total": null,
+      "gaps": []
+    },
+    "formula_name": "WordTax 表达税公式",
+    "model": "实际得分 = round(内容分 × 读懂率)",
+    "lang": "zh",
+    "version": "3.4.0",
+    "profile": "functional",
+    "audience": "peer",
+    "profile_label": "功能性内容",
+    "scenario": "decision",
+    "sub_scenario": "proposal_prd",
+    "sub_scenario_label": "立项 PRD / 一页纸方向稿 / Roadmap",
+    "content_weights": {
+      "C_lean": 0.0,
+      "cov_req": 16.0,
+      "r_claim": 8.0,
+      "s_insight": 14.0,
+      "r_numeric": 20.0,
+      "r_boundary": 12.0,
+      "s_judgment": 18.0,
+      "s_action": 12.0
+    },
+    "item_status": {
+      "r_dry": "active",
+      "cov_req": "active",
+      "r_claim": "active",
+      "s_insight": "active",
+      "r_numeric": "active",
+      "r_boundary": "active",
+      "s_judgment": "active",
+      "s_action": "active"
+    },
+    "disabled_items": [],
+    "disabled_probes": [],
+    "conditional_decisions": {
+      "r_numeric": {
+        "active": true,
+        "reason": "已激活：决策/说服场景默认强制核验数字闭合（防止空壳稿借省略数字逃避核查）。"
+      }
+    },
+    "profile_weights": {
+      "E1": 0.28,
+      "E2": 0.24,
+      "E3": 0.28,
+      "E4": 0.2
+    },
+    "exemptions": {
+      "exempt_wall_penalty": false,
+      "exempt_trace": false
+    },
+    "scores": {
+      "content_model": "nested_ladder_v3",
+      "scenario": "decision",
+      "ladder_chain": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "content_weights": {
+        "C_lean": 0.0,
+        "cov_req": 16.0,
+        "r_claim": 8.0,
+        "s_insight": 14.0,
+        "r_numeric": 20.0,
+        "r_boundary": 12.0,
+        "s_judgment": 18.0,
+        "s_action": 12.0
+      },
+      "item_status": {
+        "r_dry": "active",
+        "cov_req": "active",
+        "r_claim": "active",
+        "s_insight": "active",
+        "r_numeric": "active",
+        "r_boundary": "active",
+        "s_judgment": "active",
+        "s_action": "active"
+      },
+      "active_items": [
+        "r_dry",
+        "cov_req",
+        "r_claim",
+        "s_insight",
+        "r_numeric",
+        "r_boundary",
+        "s_judgment",
+        "s_action"
+      ],
+      "disabled_items": [],
+      "C_facts_max": 44.0,
+      "C_reasoning_max": 26.0,
+      "C_action_max": 30.0,
+      "C_facts": 42.08,
+      "C_reasoning": 24.0,
+      "C_action": 21.3,
+      "r_facts": 0.9564,
+      "r_reasoning": 0.9231,
+      "r_action": 0.71,
+      "r_facts_gate": 1.0,
+      "r_reasoning_gate": 1.0,
+      "C_ladder": 87.38,
+      "nesting_drag": 0.0,
+      "C_research_max": 38.0,
+      "C_lean_max": 0.0,
+      "C_rigor_max": 32.0,
+      "C_decision_max": 30.0,
+      "C_research": 35.48,
+      "C_lean": 0.0,
+      "C_rigor": 30.6,
+      "C_decision": 21.3,
+      "C_signal": 15.36,
+      "C_grounding": 38.12,
+      "research_gap": 2.52,
+      "rewrite_cap": 97,
+      "P_bloat": 0.0,
+      "G_purity": 1.0,
+      "G_trust": 1.0,
+      "n_trust_eff": 0.0,
+      "overclaim_flaw_weight": 1.8,
+      "snr_bloat_weight": 1.5,
+      "C_uncapped": 87,
+      "C_exact": 87.38,
+      "V_exact": 39.07,
+      "accuracy_cap": 100,
+      "accuracy_cap_loss": 0.0,
+      "overclaim_cap": 100,
+      "overclaim_cap_loss": 0.0,
+      "overclaimed_critical": 0,
+      "flaw_risk_units": 0,
+      "flaws_local": 0,
+      "flaws_core": 0,
+      "flaws_fabricated": 0,
+      "truth_gate": 1.0,
+      "C": 87,
+      "readability_model": "causal_dynamic_cd_v32",
+      "E1": 5.04,
+      "E2": 13.01,
+      "E3": 4.93,
+      "E4": 14.32,
+      "E_linear": 37.3,
+      "E_alpha": 0.22,
+      "E_alpha_base": 0.22,
+      "E_top": 18.8,
+      "E_nav": 16.0,
+      "E_vis": 16.3,
+      "E_route_gate": 20.5,
+      "E_skim_stay": 44.4,
+      "E_skim_stay_eff": 76.9,
+      "E_decode": 60.0,
+      "E_raw": 38.8,
+      "E_gamma_stay": 0.32,
+      "E_gamma_cd": 0.85,
+      "E_doc_chars": 603,
+      "E_f_left_edge": 10.0,
+      "E_min_dim": "E3",
+      "E_min_ratio": 0.176,
+      "E_bottleneck_cap": 20.51,
+      "E_bottleneck_loss": 79.49,
+      "E_abandon_loss": 23.1,
+      "E": 45,
+      "V": 39,
+      "tax": 48,
+      "surgical_target": 80,
+      "surgical_gain": 41.0,
+      "ore_shell_profile": "high_potential_ore",
+      "band": "critical",
+      "_readability_sub_metrics": {
+        "lead_hit": 0.15,
+        "roadmap_preview": 0.2,
+        "heading_nav": 0.2,
+        "r_uniform": 0.5,
+        "r_coherence": 0.68,
+        "r_one_job": 0.35,
+        "effective_wall": 1.0,
+        "s_anchor": 0.0,
+        "s_layout": 0.3,
+        "s_page": 0.65,
+        "r_example_sub": 1.0,
+        "s_purity": 0.35,
+        "s_syntax": 0.35,
+        "r_term": 0.92,
+        "f_left_edge": 0.1
+      },
+      "_profile": "functional"
+    },
+    "diagnosis": {
+      "primary": "expression",
+      "label": "干货够，但太难读：先降表达税",
+      "summary": "底稿干货扎实（内容分 87），但读懂率仅 45%，白白交了 48 分表达税——别盲目加内容，优先砍冗长、拆长段、理入口。"
+    },
+    "band_action": "根本性返工",
+    "band_summary": "核心结论失效、严重注水或读不通，须推倒重来",
+    "rewrite_roi": [
+      {
+        "lever": "提升句式流畅度与术语易懂",
+        "current": 14.32,
+        "target": 20.0,
+        "delta_v": 12
+      },
+      {
+        "lever": "补齐入口（开头结论与目录跳读）",
+        "current": 5.04,
+        "target": 28.0,
+        "delta_v": 8
+      },
+      {
+        "lever": "拆文字墙与优化版面",
+        "current": 4.93,
+        "target": 28.0,
+        "delta_v": 8
+      },
+      {
+        "lever": "完善第 3 阶·行动层（明确取舍、改判条件与可执行步骤）",
+        "current": 21.3,
+        "target": 30.0,
+        "delta_v": 4
+      },
+      {
+        "lever": "夯实第 1 阶·事实层（补齐事实与数字，同时撬动上层得分）",
+        "current": 42.08,
+        "target": 44.0,
+        "delta_v": 1
+      },
+      {
+        "lever": "补强第 2 阶·机制层（拆清因果与边界，同时解放行动层）",
+        "current": 24.0,
+        "target": 26.0,
+        "delta_v": 1
+      },
+      {
+        "lever": "统一结构与连贯性",
+        "current": 13.01,
+        "target": 24.0,
+        "delta_v": 0
+      }
+    ],
+    "probes": [
+      {
+        "id": "delete_impact",
+        "tier": "core",
+        "question": "删掉会怎样？",
+        "finding": "全文句句带财务测算与敏感性边界，删去任一成本或爬坡约束均会改变选型结论。",
+        "evidence": [
+          "自建仓盈亏平衡点卡在年单量64万单，一旦明年跨境关税上调导致美区订单跌幅超过22%，自建仓单均成本就会反超到4.39美元"
+        ],
+        "verdict": "pass"
+      },
+      {
+        "id": "non_obvious",
+        "tier": "core",
+        "question": "是不是正确的废话？",
+        "finding": "跳出“自建单均更便宜就立刻自建”的直觉，算清64万单盈亏平衡线与4个月招工爬坡错过黑五的隐性约束。",
+        "evidence": [
+          "招满18名熟手仓管至少要四个月爬坡期，根本赶不上今年黑五备货窗口"
+        ],
+        "verdict": "pass"
+      },
+      {
+        "id": "boundary_counterexample",
+        "tier": "core",
+        "question": "边界、口径、反例呢？",
+        "finding": "明确给出反转触发线：明年Q2年化单量站稳95万单以上再转自建，订单跌超22%自建反亏。",
+        "evidence": [
+          "等明年Q2实际年化单量站稳95万单以上再启动自建仓选址"
+        ],
+        "verdict": "pass"
+      },
+      {
+        "id": "reader_bottleneck",
+        "tier": "core",
+        "question": "读者读完卡在哪一步？",
+        "finding": "全文600余字一逗到底无分段、无标题、核心建议埋在最后110字，且夹杂45字长定语与双重否定，决策者首屏15秒内找不到拍板结论。",
+        "evidence": [
+          "就目前洛杉矶合作三方仓在十到十二月旺季期间所暴露出的爆仓积压与单均操作费连续上调的运行态势而言",
+          "并非不能不警惕单量回落的反噬风险"
+        ],
+        "verdict": "fail"
+      }
+    ],
+    "probe_audit": {
+      "version": "2.4.0",
+      "enforced": true,
+      "verdict_counts": {
+        "pass": 3,
+        "partial": 0,
+        "fail": 1,
+        "unstructured": 0
+      },
+      "domain_probes_used": [],
+      "skipped_probes": [],
+      "caps_applied": [
+        {
+          "probe_id": "reader_bottleneck",
+          "verdict": "fail",
+          "target": "content.s_action",
+          "raw_value": 9.2,
+          "capped_value": 6.5,
+          "reason": "「读者读完卡在哪一步？」未通过（存在明显行动或理解卡点），可执行性上限 ≤ 6.5 / 10"
+        }
+      ],
+      "compound_caps_applied": [],
+      "truth_gate_advisory": null,
+      "ablation": null,
+      "evidence_grounding": {
+        "source_checked": true,
+        "total_quotes": 5,
+        "verified_quotes": 5,
+        "unverified_quotes": 0,
+        "per_probe": {
+          "delete_impact": {
+            "supplied": 1,
+            "verified": 1,
+            "unverified": 0,
+            "unverified_quotes": []
+          },
+          "non_obvious": {
+            "supplied": 1,
+            "verified": 1,
+            "unverified": 0,
+            "unverified_quotes": []
+          },
+          "boundary_counterexample": {
+            "supplied": 1,
+            "verified": 1,
+            "unverified": 0,
+            "unverified_quotes": []
+          },
+          "reader_bottleneck": {
+            "supplied": 2,
+            "verified": 2,
+            "unverified": 0,
+            "unverified_quotes": []
+          }
+        }
+      },
+      "core_fail_count": 1
+    },
+    "cognitive_gain": {
+      "status": "unassessed",
+      "verification_status": "unverified_omitted",
+      "baseline_assumption": "默认读者已知当前业务背景与核心表象指标，尚不知背后的真实机制、替代解释以及改主意的边界条件。",
+      "baseline_source": "inferred",
+      "target_rung": "D",
+      "declared_rung": null,
+      "reached_rung": null,
+      "gap_steps": null,
+      "next_step_gap": "",
+      "external_research_gap_pts": null,
+      "evidence": {},
+      "evidence_audit": {
+        "status": "unverified_omitted",
+        "source_checked": true,
+        "downgraded": false,
+        "downgrade_reasons": [],
+        "verified_quotes": [],
+        "unverified_quotes": []
+      },
+      "caps_applied": [
+        {
+          "field": "s_judgment",
+          "before": 9.2,
+          "cap": 7.5,
+          "after": 7.5,
+          "reached_rung": null,
+          "target_rung": "D",
+          "reason": "未提供认知跃迁与取证记录（阶梯未核验），判断清晰度保守封顶 9.2 → 7.5（补齐取证记录或显式声明起点未知后解除）"
+        }
+      ]
+    },
+    "question_ledger": {
+      "status": "assessed",
+      "items": [
+        {
+          "id": "Q1",
+          "question": "美西仓明年应续约三方仓、立即自建还是签半托管保底仓？",
+          "baseline": "",
+          "support_status": "supported",
+          "declared_status": "supported",
+          "evidence_quote": "先和当地头部仓源签两年期半托管保底库容协议把单均锁在3.68美元",
+          "quote_verified": true,
+          "quote_note": "",
+          "missing_link": "",
+          "next_step": "",
+          "action_track": "keep",
+          "critical": true
+        }
+      ],
+      "counts": {
+        "supported": 1,
+        "partial": 0,
+        "unsupported": 0,
+        "overclaimed": 0
+      },
+      "overclaimed_critical": [],
+      "unsupported_critical": [],
+      "unverified_quotes": 0,
+      "source_checked": true
+    },
+    "inputs": {
+      "content": {
+        "cov_req": 0.96,
+        "r_dry": 0.95,
+        "r_claim": 0.94,
+        "r_numeric": 0.96,
+        "r_boundary": 0.95,
+        "s_judgment": 7.5,
+        "s_action": 6.5,
+        "s_insight": 9.0,
+        "flaws_local": 0,
+        "flaws_core": 0,
+        "flaws_fabricated": 0,
+        "flaw_risk_units": 0,
+        "accuracy_cap": 100,
+        "accuracy_flaws": [],
+        "truth_gate": 1.0,
+        "truth_gate_reason": "成本摊销、盈亏平衡点与责任人闭环自洽，无事实硬伤。",
+        "accuracy_cap_reason": "成本摊销、盈亏平衡点与责任人闭环自洽，无事实硬伤。"
+      },
+      "readability": {
+        "E1": {
+          "lead_hit": 0.15,
+          "roadmap_preview": 0.2,
+          "heading_nav": 0.2
+        },
+        "E2": {
+          "r_uniform": 0.5,
+          "r_coherence": 0.68,
+          "r_one_job": 0.35
+        },
+        "E3": {
+          "r_wall": 1.0,
+          "s_anchor": 0.0,
+          "s_layout": 0.3,
+          "s_page": 0.65,
+          "f_left_edge": 0.1
+        },
+        "E4": {
+          "r_example_sub": 1.0,
+          "s_purity": 0.35,
+          "r_term": 0.92
+        }
+      },
+      "probes": [
+        {
+          "id": "delete_impact",
+          "tier": "core",
+          "question": "删掉会怎样？",
+          "finding": "全文句句带财务测算与敏感性边界，删去任一成本或爬坡约束均会改变选型结论。",
+          "evidence": [
+            "自建仓盈亏平衡点卡在年单量64万单，一旦明年跨境关税上调导致美区订单跌幅超过22%，自建仓单均成本就会反超到4.39美元"
+          ],
+          "verdict": "pass"
+        },
+        {
+          "id": "non_obvious",
+          "tier": "core",
+          "question": "是不是正确的废话？",
+          "finding": "跳出“自建单均更便宜就立刻自建”的直觉，算清64万单盈亏平衡线与4个月招工爬坡错过黑五的隐性约束。",
+          "evidence": [
+            "招满18名熟手仓管至少要四个月爬坡期，根本赶不上今年黑五备货窗口"
+          ],
+          "verdict": "pass"
+        },
+        {
+          "id": "boundary_counterexample",
+          "tier": "core",
+          "question": "边界、口径、反例呢？",
+          "finding": "明确给出反转触发线：明年Q2年化单量站稳95万单以上再转自建，订单跌超22%自建反亏。",
+          "evidence": [
+            "等明年Q2实际年化单量站稳95万单以上再启动自建仓选址"
+          ],
+          "verdict": "pass"
+        },
+        {
+          "id": "reader_bottleneck",
+          "tier": "core",
+          "question": "读者读完卡在哪一步？",
+          "finding": "全文600余字一逗到底无分段、无标题、核心建议埋在最后110字，且夹杂45字长定语与双重否定，决策者首屏15秒内找不到拍板结论。",
+          "evidence": [
+            "就目前洛杉矶合作三方仓在十到十二月旺季期间所暴露出的爆仓积压与单均操作费连续上调的运行态势而言",
+            "并非不能不警惕单量回落的反噬风险"
+          ],
+          "verdict": "fail"
+        }
+      ]
+    },
+    "prescriptions": [
+      {
+        "track": "expression",
+        "title": "前置拍板结论与反转触发条件",
+        "where": "全文首段",
+        "why": "决策评审首屏需在10秒内交代选哪个方案、谁在何时前落地、什么条件下改主意。",
+        "before": [
+          "关于美西履约仓明年合约怎么签的事我把近十二个月的物流台账和财务赔付明细全部拉通算了一遍……所以综合算下来今年最稳妥的拍板动作是先和当地头部仓源签两年期半托管保底库容协议"
+        ],
+        "after": [
+          "**拍板建议**：暂缓全资自建，先签**两年期半托管保底仓**（单均锁死 `$3.68`，旺季 48h 上网率 `<92%` 双倍免租赔付），由**张伟于 10 月 18 日前**完成法务终审与签约；待明年 Q2 年化单量站稳 **95 万单**后再启动自建选址。"
+        ]
+      },
+      {
+        "track": "expression",
+        "title": "将600字逗号字墙拆为三方案对照表 + 风险边界清单",
+        "where": "正文主体",
+        "why": "多方案财务与时效指标并排入表，可消除读者在字墙里来回心算的眼动损耗。",
+        "before": [
+          "单均操作费已经涨到3.82美元……在当前年单量82万单的基数下折算单均履约成本是3.61美元，加上省下的超时赔付全年净省59.0万美元"
+        ],
+        "after": [
+          "用「现三方仓 / 全资自建仓 / 半托管保底仓」对比表并排展示单均成本、旺季保障、年净省金额与黑五前就绪周期，下方用2条短列表单列64万单盈亏平衡线与18人团队爬坡约束。"
+        ]
+      },
+      {
+        "track": "expression",
+        "title": "消除长定语包裹与双重否定绕弯句",
+        "where": "原因与敏感性分析句",
+        "why": "拆短超过32字的状语套定语分句并改双重否定为主动直陈，可直接解除句法解码瓶颈。",
+        "before": [
+          "就目前洛杉矶合作三方仓在十到十二月旺季期间所暴露出的爆仓积压与单均操作费连续上调的运行态势而言",
+          "并非不能不警惕单量回落的反噬风险"
+        ],
+        "after": [
+          "洛杉矶现三方仓单均操作费已涨至 `$3.82`，且 10–12 月旺季严重爆仓",
+          "必须警惕订单回落对固定租金的反噬风险"
+        ]
+      }
+    ],
+    "executive_summary": {
+      "headline": "测算与风控极扎实，但被600字一逗到底字墙埋没",
+      "core_issues": [
+        "拍板结论（签两年半托管保底仓）藏在全文末尾，管理层扫读首屏无法获知决策方向。",
+        "三套方案的成本、盈亏平衡点与爬坡周期全部糊在同一自然段内，缺少横向对比表。",
+        "存在45字长定语嵌套与“并非不能不警惕”双重否定绕弯分句。"
+      ],
+      "top_actions": [
+        "将“推荐签两年半托管保底仓 + 10月18日签约 + 95万单转自建触发线”提至首段前3行。",
+        "把现三方仓、全资自建仓、半托管保底仓拆成4列对比表，一眼看清成本与抗跌边界。",
+        "拆开长定语并把双重否定改为直陈句“必须警惕订单回落风险”。"
+      ],
+      "keep": [
+        "保留82万单基数、64万单盈亏平衡线与关税跌量22%反亏的完整财务推演。",
+        "保留驻美团队4个月招工爬坡赶不上黑五的落地执行约束。"
+      ]
+    },
+    "ceilings": {
+      "c_research": 35.48,
+      "research_max": 38.0,
+      "research_gap": 2.5,
+      "locked_external_gap": 2.5,
+      "derivation_editable_gap": 0.0,
+      "gap_mode": "legacy_research",
+      "rewrite_cap": 97,
+      "rewrite_v_cap": 97,
+      "rewrite_gain": 58,
+      "editable_content_gap": 10,
+      "word_tax_gap": 48,
+      "has_explicit_research": false
+    },
+    "rewrite_mode": {
+      "mode": "hybrid_section_refactor",
+      "label": "保好重构差（分段手术）",
+      "reason": "文档存在明显质量分层或含精排表格/图表资产；应原样移植高质量段落与表格 XML，只重构逻辑断裂或拼盘严重的局部章节。",
+      "has_rich_craft_to_preserve": false
+    }
+  },
+  "lenses": {
+    "profile": "functional",
+    "audience": "peer",
+    "audience_label": "同行业 / 跨团队同事",
+    "scenario": "decision",
+    "scenario_label": "决策评审",
+    "sub_scenario": "proposal_prd",
+    "sub_scenario_label": "立项 PRD / 一页纸方向稿 / Roadmap",
+    "sub_scenario_cue": "给老板或业务方评审方向：回答为什么做、预期收益、优先级取舍与立项范围。",
+    "cognitive_target": {
+      "target_rung": "D",
+      "default_baseline": "默认读者已知当前业务背景与核心表象指标，尚不知背后的真实机制、替代解释以及改主意的边界条件。"
+    },
+    "content_weights": {
+      "C_lean": 0.0,
+      "cov_req": 16.0,
+      "r_claim": 8.0,
+      "s_insight": 14.0,
+      "r_numeric": 20.0,
+      "r_boundary": 12.0,
+      "s_judgment": 18.0,
+      "s_action": 12.0,
+      "modules": {
+        "C_research": 38.0,
+        "C_lean": 0.0,
+        "C_rigor": 32.0,
+        "C_decision": 30.0
+      }
+    },
+    "active": [
+      {
+        "id": "responsibility_voice",
+        "label": "缺少责任人的被动句检测（voice）",
+        "feeds_into": "C_decision.s_action",
+        "legacy_ids": [
+          "voice"
+        ]
+      },
+      {
+        "id": "modifier_chain_hotspots",
+        "label": "句级解码卡点检测（syntax_traps / modifier_chains）",
+        "feeds_into": "E4.s_syntax",
+        "legacy_ids": [
+          "function_words",
+          "modifier_chains",
+          "syntax_traps"
+        ]
+      }
+    ],
+    "suppressed": [
+      {
+        "id": "lexical_accessibility",
+        "label": "生僻词检测（zh_char / en_word / FRE）",
+        "feeds_into": "E4.r_term",
+        "reason": "当前组合（读者=同行业 / 跨团队同事 × 场景=决策评审）无需启用该细项检查。"
+      }
+    ],
+    "conditional_decisions": {
+      "r_numeric": {
+        "active": true,
+        "reason": "已激活：决策/说服场景默认强制核验数字闭合（防止空壳稿借省略数字逃避核查）。"
+      }
+    },
+    "scorecard": {
+      "scenario": "decision",
+      "ladder_chain": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "weights": {
+        "C_lean": 0.0,
+        "cov_req": 16.0,
+        "r_claim": 8.0,
+        "s_insight": 14.0,
+        "r_numeric": 20.0,
+        "r_boundary": 12.0,
+        "s_judgment": 18.0,
+        "s_action": 12.0
+      },
+      "item_status": {
+        "r_dry": "active",
+        "cov_req": "active",
+        "r_claim": "active",
+        "s_insight": "active",
+        "r_numeric": "active",
+        "r_boundary": "active",
+        "s_judgment": "active",
+        "s_action": "active"
+      },
+      "active_items": [
+        "r_dry",
+        "cov_req",
+        "r_claim",
+        "s_insight",
+        "r_numeric",
+        "r_boundary",
+        "s_judgment",
+        "s_action"
+      ],
+      "disabled_items": [],
+      "conditional_items": [
+        "r_numeric"
+      ],
+      "C_facts_max": 44.0,
+      "C_reasoning_max": 26.0,
+      "C_action_max": 30.0,
+      "C_research_max": 38.0,
+      "C_lean_max": 0.0,
+      "C_rigor_max": 32.0,
+      "C_decision_max": 30.0
+    },
+    "findings": {
+      "responsibility_voice": {
+        "feeds_into": "C_decision.s_action",
+        "candidate_count": 0,
+        "candidates": [],
+        "note": "仅定位疑似缺失责任主体/行动主体的句子；客观系统状态被动可合理保留。"
+      },
+      "modifier_chain_hotspots": {
+        "feeds_into": "E4.s_syntax",
+        "hotspot_count": 2,
+        "suggested_syntax_traps": 2,
+        "suggested_s_syntax_cap": 0.6,
+        "hotspots": [
+          {
+            "reasons": [
+              "单呼吸子句过长（47 字无断句）"
+            ],
+            "sentence": "关于美西履约仓明年合约怎么签的事我把近十二个月的物流台账和财务赔付明细全部拉通算了一遍，就目前洛杉矶合作三方仓在十到十二月旺季期间所暴露出的爆仓积压与单均操作费连续上调的运行态势而言，单均操作费已经涨…"
+          },
+          {
+            "reasons": [
+              "单呼吸子句过长（67 字无断句）",
+              "含多重否定绕弯（并非不能不）"
+            ],
+            "sentence": "如果我们直接转成在安大略市自建一个12万平方英尺的独立仓，按照当地工业地产每平尺月租1.48美元以及货架和WMS系统一次性资本开支135万美元分五年摊销的口径测算，每年固定成本要背240.1万美元，在…"
+          }
+        ],
+        "note": "仅按呼吸子句标出句级解码卡点（超长修饰链/多重否定/汉字长数字），整段废话注水归口内容纯度，一逗到底归口文字墙率。"
+      }
+    }
+  },
+  "scannability": {
+    "format_mode": "plain_text",
+    "effective_units": 503.2,
+    "short_doc_exempt": false,
+    "total_chars": 603,
+    "wall_chars": 603,
+    "total_prose_blocks": 1,
+    "wall_blocks": [
+      {
+        "kind": "prose",
+        "chars": 603,
+        "lines": 1,
+        "preview": "关于美西履约仓明年合约怎么签的事我把近十二个月的物流台账和财务赔付明细全部拉通算了一遍，就目前洛杉矶合作三方仓在十到十二月旺季期间所暴露出的爆仓…"
+      }
+    ],
+    "formula_blocks_exempted": 0,
+    "formula_chars_exempted": 0,
+    "r_wall": 1.0,
+    "rho_bold": 0.0,
+    "s_anchor": 0.5623,
+    "f_left_edge": 0.562,
+    "fpattern": {
+      "exempt": false,
+      "format_mode": "plain_text",
+      "effective_units": 503.2,
+      "anchor_total": 0,
+      "anchor_front": 0,
+      "front_load_ratio": 0.562,
+      "h_total": 0,
+      "h_strong": 0,
+      "heading_front_ratio": 0.562,
+      "col1_avg_chars": 0.0,
+      "col1_scan": null,
+      "f_left_edge_score": 0.562
+    },
+    "bullets_over_bold": [],
+    "lead_chars": 603,
+    "lead_over_limit": true,
+    "density": {
+      "pre_h1_chars": 603,
+      "pre_h1_over_limit": true,
+      "first_screen_chars": 603,
+      "first_screen_source": "pre_h1",
+      "first_screen_section": "",
+      "first_screen_limit": 280,
+      "first_screen_over_limit": true,
+      "avg_prose_chars": 603.0,
+      "table_count": 0,
+      "table_chars": 0,
+      "table_char_ratio": 0.0,
+      "table_cell_count": 0,
+      "table_cell_avg_chars": 0.0,
+      "table_cell_max_chars": 0,
+      "dense_table_cells": [],
+      "h2_avg_spacing_chars": null,
+      "h2_fragmented": false,
+      "max_unbroken_text_chars": 603,
+      "max_unbroken_text_section": "(开篇)",
+      "text_fatigue_limit": 1200,
+      "text_fatigue_alert": false,
+      "max_visual_gap_chars": 603,
+      "max_visual_gap_section": "(开篇)",
+      "visual_gap_limit": 2500,
+      "visual_gap_advisory": false,
+      "pacing_exempt": false,
+      "opening_disclaimer_hits": [],
+      "opening_disclaimer_alert": false,
+      "opening_undefined_jargon_hits": [],
+      "opening_undefined_jargon_alert": false,
+      "pre_h1_whiteboards": 0,
+      "opening_whiteboards": 0,
+      "first_screen_visual_overload": false,
+      "alerts": [
+        "首屏太满：进入首个正文章节前已有 603 字（建议 ≤280 字）"
+      ],
+      "advisories": []
+    },
+    "defensive_hit_count": 1,
+    "defensive_hits": [
+      "并非"
+    ],
+    "defensive_occurrences": [
+      {
+        "phrase": "并非",
+        "start": 331,
+        "end": 333
+      }
+    ],
+    "defensive_char_ratio": 0.0033,
+    "headings": {
+      "count": 0,
+      "h1_count": 0,
+      "h2_count": 0,
+      "titles": [],
+      "hr_separators": 0,
+      "avg_chars": 0.0,
+      "max_chars": 0,
+      "overlong_count": 0,
+      "overlong_headings": [],
+      "heading_bloat_alert": false
+    },
+    "parallel_sublabels": {
+      "groups_detected": 0,
+      "groups": [],
+      "uniformity_hint": null
+    },
+    "example_signals": {
+      "count": 0,
+      "chars": 0,
+      "char_ratio": 0.0
+    }
+  },
+  "content_verifiers": {
+    "arithmetic_closure": {
+      "feeds_into": "口径严谨 · 数字闭合率",
+      "checked_count": 0,
+      "matched_count": 0,
+      "mismatch_count": 0,
+      "warning_count": 0,
+      "closure_rate": null,
+      "mismatches": [],
+      "warnings": [],
+      "matches_sample": []
+    },
+    "action_elements": {
+      "feeds_into": "决策落地 · 可执行性",
+      "applicable": true,
+      "scenario": "decision",
+      "action_count": 0,
+      "complete_count": 0,
+      "partial_count": 0,
+      "pseudo_count": 0,
+      "owner_count": 0,
+      "deadline_count": 0,
+      "criteria_count": 0,
+      "element_completeness_rate": null,
+      "full_three_element_rate": null,
+      "summary": "未检出显式行动清单或行动表（若为决策/执行类文档，建议补齐含「责任人 × 时限 × 验收标准」的优先行动表）",
+      "items": []
+    }
+  },
+  "html_report": "hit send/the-grader/examples/zh-warehouse-decision/draft-diagnosis.html/evaluation.html"
+}

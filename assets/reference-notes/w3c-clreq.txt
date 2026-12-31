@@ -1,0 +1,3 @@
+W3C Chinese Layout Task Force, Requirements for Chinese Text Layout.
+Public document: https://www.w3.org/TR/clreq/
+The sections on punctuation and mixed Chinese and Western text describe glyph form, placement, spacing, and regional differences. Use this reference for applicable layout questions, not as a substitute for the full text of GB/T 15834-2011 or as evidence that a particular source page rendered correctly.

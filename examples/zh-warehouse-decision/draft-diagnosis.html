@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="generator" content="WordTax v3.4.0 Standard Template">
+  <title>美西履约仓签约方案 · 初稿表达税诊断（高矿差壳）</title>
+  <style>
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: #f5f7f8; color: #161e22;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  font-size: 14px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.wt-shell {
+  /* Unified low-saturation semantic palette (1 color = 1 global meaning, 90% calm neutral surfaces):
+     - Content track: Steel Indigo (--wt-content)
+     - Expression track: Muted Teal (--wt-expr)
+     - Good / Gain / After: Sage Green (--wt-ok)
+     - Caution / Medium: Warm Ochre (--wt-warn)
+     - Loss / Severe / Error: Terracotta Red (--wt-err) */
+  --wt-bg: #f6f7f8; --wt-surface: #ffffff; --wt-soft: #f3f5f7;
+  --wt-border: #dde3e7; --wt-border-sub: #eaedf0;
+  --wt-ink: #161e22; --wt-ink-2: #2f3b42; --wt-muted: #5d6b73;
+  --wt-primary: #1d6b48; --wt-primary-fg: #ffffff; --wt-primary-soft: #f2f9f5;
+  --wt-content: #25517a; --wt-content-bg: #f2f6fa; --wt-content-bd: #bfd2e4;
+  --wt-expr: #1d6368; --wt-expr-bg: #f1f8f8; --wt-expr-bd: #b7d6d8;
+  --wt-ok: #1d6b48; --wt-ok-bg: #f2f9f5; --wt-ok-bd: #b4d6c4;
+  --wt-blue: #25517a; --wt-blue-bg: #f2f6fa; --wt-blue-bd: #bfd2e4;
+  --wt-warn: #9a5c14; --wt-warn-bg: #fcf7ee; --wt-warn-bd: #e5cca0;
+  --wt-err: #b53830; --wt-err-bg: #fcf4f4; --wt-err-bd: #e5bbb8;
+  max-width: 1080px; margin: 0 auto; padding: 22px 18px 44px;
+  background: var(--wt-bg); color: var(--wt-ink);
+}
+.wt-stack-lg > * + * { margin-top: 18px; }
+.wt-stack-md > * + * { margin-top: 14px; }
+.wt-stack-sm > * + * { margin-top: 10px; }
+.wt-stack-xs > * + * { margin-top: 6px; }
+h1 { margin: 6px 0 0; font-size: 22px; line-height: 1.32; font-weight: 800; color: var(--wt-ink); letter-spacing: -0.01em; }
+h2 { margin: 0; font-size: 15px; line-height: 1.4; font-weight: 700; color: var(--wt-ink); }
+h3 { margin: 0; font-size: 14px; line-height: 1.4; font-weight: 700; color: var(--wt-ink); }
+p { margin: 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; background: var(--wt-soft); padding: 1px 5px; border-radius: 4px; color: var(--wt-ink); }
+.wt-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.wt-flex-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.wt-flex-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.wt-grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.wt-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+.wt-pill {
+  display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; border: 1px solid var(--wt-border);
+  background: var(--wt-soft); color: var(--wt-ink-2); white-space: normal; line-height: 1.35;
+  max-width: 100%; overflow-wrap: anywhere;
+}
+.wt-pill-ok { border-color: var(--wt-ok-bd); background: var(--wt-ok-bg); color: var(--wt-ok); }
+.wt-pill-content { border-color: var(--wt-content-bd); background: var(--wt-content-bg); color: var(--wt-content); }
+.wt-pill-expr { border-color: var(--wt-expr-bd); background: var(--wt-expr-bg); color: var(--wt-expr); }
+.wt-pill-blue { border-color: var(--wt-content-bd); background: var(--wt-content-bg); color: var(--wt-content); }
+.wt-pill-warn { border-color: var(--wt-warn-bd); background: var(--wt-warn-bg); color: var(--wt-warn); }
+.wt-pill-err { border-color: var(--wt-err-bd); background: var(--wt-err-bg); color: var(--wt-err); }
+.v2-badge { display: inline-flex; align-items: center; margin: 2px 6px 2px 0; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--wt-soft); border: 1px solid var(--wt-border); color: var(--wt-ink); }
+.wt-card { background: var(--wt-surface); border: 1px solid var(--wt-border); border-radius: 12px; padding: 16px; }
+.wt-card-flush { background: var(--wt-surface); border: 1px solid var(--wt-border); border-radius: 12px; overflow: hidden; }
+.wt-card-hd { padding: 12px 16px; border-bottom: 1px solid var(--wt-border-sub); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.wt-banner { border-radius: 12px; padding: 15px 17px; border: 1px solid var(--wt-border); border-left: 4px solid var(--wt-content); background: var(--wt-surface); }
+.wt-banner-ok { border-left-color: var(--wt-ok); }
+.wt-banner-expr { border-left-color: var(--wt-expr); }
+.wt-banner-content { border-left-color: var(--wt-content); }
+.wt-banner-blue { border-left-color: var(--wt-expr); }
+.wt-banner-warn { border-left-color: var(--wt-warn); }
+.wt-banner-err { border-left-color: var(--wt-err); }
+.wt-kicker { font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; color: var(--wt-muted); }
+.wt-banner-hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.wt-banner-title { margin-top: 5px; font-size: 17px; font-weight: 800; color: var(--wt-ink); line-height: 1.4; }
+.wt-banner-lead { margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--wt-ink); line-height: 1.5; }
+.wt-banner-body { margin-top: 3px; font-size: 12.5px; color: var(--wt-muted); line-height: 1.5; }
+.wt-sum-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 12px; margin-top: 12px; }
+.wt-sum-box { background: var(--wt-soft); border: 1px solid var(--wt-border-sub); border-radius: 10px; padding: 12px 13px; }
+.wt-sum-hd { font-size: 12px; font-weight: 700; color: var(--wt-ink); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--wt-border); }
+.wt-sum-items { display: flex; flex-direction: column; gap: 8px; }
+.wt-sum-item { padding: 9px 11px; border-radius: 8px; background: var(--wt-surface); border: 1px solid var(--wt-border-sub); }
+.wt-sum-item-hd { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; line-height: 1.45; color: var(--wt-ink); }
+.wt-sum-idx { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 999px; background: #334155; color: #fff; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+.wt-sum-idx-err { background: #334155; }
+.wt-sum-jump { color: var(--wt-ink); font-weight: 700; text-decoration: none; cursor: pointer; }
+.wt-sum-jump:hover { color: var(--wt-primary); text-decoration: underline; }
+.wt-sum-sub { margin: 4px 0 0; padding-left: 16px; font-size: 12px; color: var(--wt-ink-2); line-height: 1.5; }
+.wt-sum-sub li + li { margin-top: 3px; }
+.wt-sum-sub-p { margin: 4px 0 0; font-size: 12px; color: var(--wt-ink-2); line-height: 1.5; }
+.wt-sum-keep { margin-top: 10px; padding: 9px 12px; border-radius: 8px; background: var(--wt-soft); border: 1px solid var(--wt-border-sub); border-left: 3px solid var(--wt-ok); font-size: 12.5px; color: var(--wt-ink-2); line-height: 1.5; }
+.wt-sum-keep-ul { margin: 4px 0 0; padding-left: 17px; font-size: 12px; color: var(--wt-ink-2); line-height: 1.5; }
+.wt-sum-keep-ul li + li { margin-top: 3px; }
+.wt-details { margin-top: 8px; }
+.wt-details summary { cursor: pointer; font-size: 12px; font-weight: 600; color: var(--wt-primary); user-select: none; }
+.wt-ldg-line + .wt-ldg-line { margin-top: 3px; padding-top: 3px; border-top: 1px dashed var(--wt-border-sub); color: var(--wt-muted); }
+.wt-rx-card.wt-rx-flash { box-shadow: 0 0 0 2px var(--wt-primary); }
+.wt-kpi { background: var(--wt-surface); border: 1px solid var(--wt-border); border-radius: 12px; padding: 13px 15px; }
+.wt-kpi-tax { border-color: var(--wt-border); background: var(--wt-surface); }
+.wt-kpi-tax-ok { border-color: var(--wt-border); background: var(--wt-surface); }
+.wt-kpi-label { font-size: 12px; color: var(--wt-muted); font-weight: 600; }
+.wt-kpi-row { display: flex; align-items: baseline; gap: 7px; margin-top: 4px; }
+.wt-kpi-num { font-size: 28px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--wt-ink); }
+.wt-kpi-sub { margin-top: 5px; font-size: 12px; color: var(--wt-muted); font-variant-numeric: tabular-nums; line-height: 1.45; }
+.wt-ok { color: var(--wt-ok); } .wt-content { color: var(--wt-content); } .wt-expr { color: var(--wt-expr); } .wt-blue { color: var(--wt-blue); } .wt-warn { color: var(--wt-warn); } .wt-err { color: var(--wt-err); } .wt-muted { color: var(--wt-muted); } .wt-ink2 { color: var(--wt-ink-2); }
+.wt-bold { font-weight: 700; } .wt-xs { font-size: 12px; } .wt-sm { font-size: 13px; }
+.wt-tabs {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 10px 0 11px; margin-top: 12px;
+  background: var(--wt-bg); border-bottom: 1px solid var(--wt-border);
+}
+.wt-tab-btn, .wt-flt-btn {
+  appearance: none; border: 1px solid var(--wt-border); background: var(--wt-surface); color: var(--wt-ink);
+  border-radius: 8px; padding: 7px 13px; font-size: 12.5px; font-weight: 600; font-family: inherit; cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.wt-flt-btn { padding: 5px 10px; font-size: 12px; font-weight: 500; }
+.wt-tab-btn:hover, .wt-flt-btn:hover { border-color: var(--wt-ink); color: var(--wt-ink); }
+.wt-tab-btn[aria-selected="true"], .wt-flt-btn[aria-pressed="true"] {
+  background: var(--wt-ink); color: #ffffff; border-color: var(--wt-ink);
+}
+.wt-panel[hidden] { display: none; }
+.wt-guardrail {
+  display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
+  padding: 10px 14px; border-radius: 10px; border: 1px solid var(--wt-border); background: var(--wt-surface); font-size: 12.5px; color: var(--wt-ink-2);
+}
+.wt-rx-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; border-radius: 10px; border: 1px solid var(--wt-border); background: var(--wt-surface);
+}
+.wt-rx-card {
+  background: var(--wt-surface); border: 1px solid var(--wt-border); border-radius: 12px; overflow: hidden;
+}
+.wt-rx-hd {
+  padding: 11px 16px; background: var(--wt-soft); border-bottom: 1px solid var(--wt-border-sub);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; cursor: pointer;
+}
+.wt-rx-card.wt-collapsed .wt-rx-hd { border-bottom: 0; }
+.wt-rx-card.wt-collapsed .wt-rx-body { display: none; }
+.wt-rx-hd-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.wt-rx-hd-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.wt-rx-title { font-size: 14px; font-weight: 700; color: var(--wt-ink); line-height: 1.4; }
+.wt-rx-loc { font-size: 12px; color: var(--wt-muted); line-height: 1.4; }
+.wt-rx-hd-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.wt-rx-chev { font-size: 12px; color: var(--wt-muted); width: 18px; text-align: center; transition: transform 0.15s ease; }
+.wt-rx-card.wt-collapsed .wt-rx-chev { transform: rotate(-90deg); }
+.wt-rx-body {
+  display: flex; flex-direction: column; gap: 10px; padding: 13px 15px 15px;
+}
+.wt-rx-why-bar {
+  display: flex; align-items: baseline; gap: 8px; padding: 8px 12px; border-radius: 8px;
+  background: var(--wt-soft); border: 1px solid var(--wt-border-sub); font-size: 12.5px; line-height: 1.55; color: var(--wt-ink-2);
+}
+.wt-rx-why-tag { font-size: 11.5px; font-weight: 700; color: var(--wt-muted); white-space: nowrap; flex-shrink: 0; }
+.wt-rx-why-txt { flex: 1; min-width: 0; }
+.wt-rx-pairs { display: flex; flex-direction: column; gap: 8px; }
+.wt-rx-pair-hd {
+  display: grid; grid-template-columns: 1fr 22px 1fr; gap: 8px; padding: 0 2px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.01em;
+}
+.wt-rx-pair-row {
+  display: grid; grid-template-columns: 1fr 22px 1fr; gap: 8px; align-items: stretch;
+}
+.wt-rx-arrow {
+  display: flex; align-items: center; justify-content: center;
+  color: #94a3b8; font-size: 14px; font-weight: 700; user-select: none;
+}
+.wt-rx-cell {
+  display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 8px;
+  border: 1px solid var(--wt-border-sub); background: var(--wt-soft); font-size: 13px; line-height: 1.58; color: var(--wt-ink-2);
+}
+.wt-rx-cell-txt { flex: 1; min-width: 0; }
+.wt-rx-cell-txt strong { color: var(--wt-ink); }
+.wt-rx-num {
+  display: inline-flex; align-items: center; justify-content: center; width: 19px; height: 19px;
+  border-radius: 999px; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+}
+.wt-rx-num-err { background: var(--wt-err-bg); color: var(--wt-err); border: 1px solid var(--wt-err-bd); }
+.wt-rx-num-ok { background: var(--wt-ok-bg); color: var(--wt-ok); border: 1px solid var(--wt-ok-bd); }
+.wt-rx-top {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px;
+}
+.wt-rx-box {
+  padding: 10px 13px; border-radius: 8px; border: 1px solid var(--wt-border-sub); background: var(--wt-soft);
+  font-size: 13px; line-height: 1.6;
+}
+.wt-rx-before { background: var(--wt-soft); border-color: var(--wt-border-sub); border-left: 3px solid var(--wt-err); }
+.wt-rx-why { background: var(--wt-soft); border-color: var(--wt-border-sub); }
+.wt-rx-after { background: #f5fbf8; border-color: var(--wt-ok-bd); border-left: 3px solid var(--wt-ok); }
+.wt-rx-lbl { font-size: 11.5px; font-weight: 700; letter-spacing: 0.01em; margin-bottom: 5px; }
+.wt-rx-mob-lbl { display: none; font-size: 11px; font-weight: 700; margin-bottom: 4px; }
+@media (max-width: 720px) {
+  .wt-rx-pair-hd { display: none; }
+  .wt-rx-pair-row { grid-template-columns: 1fr; gap: 4px; }
+  .wt-rx-arrow { transform: rotate(90deg); height: 18px; }
+  .wt-rx-mob-lbl { display: block; }
+}
+.wt-rx-lead { margin: 0 0 5px; font-weight: 600; color: var(--wt-ink); }
+.wt-rx-p { margin: 0; color: var(--wt-ink-2); }
+ul.wt-rx-ul, ol.wt-rx-ol { margin: 2px 0 0; padding-left: 18px; color: var(--wt-ink-2); }
+ul.wt-rx-ul li + li, ol.wt-rx-ol li + li { margin-top: 4px; }
+ul.wt-rx-ul li strong, ol.wt-rx-ol li strong { color: var(--wt-ink); }
+.wt-bar-hd { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; margin-bottom: 4px; }
+.wt-bar-track { position: relative; height: 8px; border-radius: 999px; background: #e3e8ec; overflow: hidden; }
+.wt-bar-fill { height: 100%; border-radius: 999px; background: var(--wt-ok); }
+.wt-bar-fill-warn { background: #c97a16; }
+.wt-bar-fill-err { background: var(--wt-err); }
+.wt-bar-fill-base { background: #64748b; }
+.wt-mini-bar { display: inline-flex; align-items: center; gap: 8px; min-width: 110px; }
+.wt-mini-track { flex: 1; height: 7px; border-radius: 999px; background: #e3e8ec; overflow: hidden; min-width: 56px; }
+.wt-tbl-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+thead th { padding: 9px 12px; font-weight: 700; color: var(--wt-muted); background: var(--wt-soft); border-bottom: 1px solid var(--wt-border); white-space: nowrap; }
+tbody td { padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--wt-border-sub); color: var(--wt-ink-2); line-height: 1.55; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: #f8fafb; }
+.wt-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wt-nowrap { white-space: nowrap; }
+.wt-key-sub { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; color: var(--wt-muted); margin-top: 2px; }
+.wt-val-pill { display: inline-block; min-width: 48px; text-align: center; padding: 2px 8px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.wt-val-ok { background: var(--wt-ok-bg); color: var(--wt-ok); border: 1px solid var(--wt-ok-bd); }
+.wt-val-warn { background: var(--wt-warn-bg); color: var(--wt-warn); border: 1px solid var(--wt-warn-bd); }
+.wt-val-err { background: var(--wt-err-bg); color: var(--wt-err); border: 1px solid var(--wt-err-bd); }
+.wt-fstep {
+  padding: 10px 12px; border-radius: 8px; border: 1px solid var(--wt-border-sub); background: var(--wt-soft);
+  font-size: 12.5px; line-height: 1.5;
+}
+.wt-fstep-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+.wt-fstep-sub { margin-top: 5px; font-size: 11.5px; color: var(--wt-muted); font-variant-numeric: tabular-nums; }
+.wt-fstep-hi { border-color: var(--wt-ok-bd); background: var(--wt-ok-bg); color: var(--wt-ink); }
+.wt-subbox { padding: 10px 13px; border-radius: 8px; border: 1px solid var(--wt-border-sub); background: var(--wt-soft); }
+.wt-subbox-warn { background: var(--wt-warn-bg); border-color: var(--wt-warn-bd); }
+.wt-subbox-info { background: var(--wt-expr-bg); border-color: var(--wt-expr-bd); border-left: 3px solid var(--wt-expr); }
+.wt-card-content { border-top: 3px solid var(--wt-content); }
+.wt-card-expr { border-top: 3px solid var(--wt-expr); }
+.wt-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 11.5px; color: var(--wt-muted); }
+.wt-lg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 999px; margin-right: 4px; vertical-align: middle; }
+.wt-ceiling-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 8px;
+  background: var(--wt-soft); border: 1px solid var(--wt-border-sub); font-size: 12.5px; color: var(--wt-ink-2);
+}
+.wt-ceiling-step { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.wt-ceiling-arrow { color: #94a3b8; font-weight: 700; }
+.wt-ladder-card {
+  padding: 11px 14px; border-radius: 10px; background: var(--wt-card); border: 1px solid var(--wt-border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.wt-ladder-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.wt-rung {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; border: 1px solid var(--wt-border); background: var(--wt-soft); color: var(--wt-muted);
+}
+.wt-rung-done { background: #edf7f2; border-color: var(--wt-ok-bd); color: var(--wt-ok); }
+.wt-rung-cur { background: #1e293b; border-color: #1e293b; color: #ffffff; }
+.wt-rung-tgt { border-style: dashed; border-color: #25517a; color: #25517a; background: #f0f6fb; }
+.wt-spot-card {
+  padding: 12px 15px; border-radius: 10px; border: 1px solid var(--wt-border); background: var(--wt-card);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.wt-spot-blocked { border-color: var(--wt-err-bd); border-left: 4px solid var(--wt-err); background: #fff9f9; }
+.wt-spot-ok { border-color: var(--wt-ok-bd); border-left: 4px solid var(--wt-ok); background: #f6fcf9; }
+.wt-spot-row {
+  padding: 8px 10px; border-radius: 7px; border: 1px solid var(--wt-border-sub); background: #ffffff;
+  font-size: 12.5px; line-height: 1.55; color: var(--wt-ink-2);
+}
+.wt-research-note {
+  padding: 9px 13px; border-radius: 8px; background: var(--wt-warn-bg);
+  border: 1px solid var(--wt-warn-bd); border-left: 3px solid var(--wt-warn);
+  font-size: 12.5px; color: var(--wt-ink-2); line-height: 1.55;
+}
+.wt-lens-item { padding: 11px 13px; border-radius: 8px; border: 1px solid var(--wt-border-sub); background: var(--wt-soft); display: flex; flex-direction: column; gap: 6px; }
+ul.wt-list, ol.wt-list { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--wt-ink-2); line-height: 1.58; }
+ul.wt-list li + li, ol.wt-list li + li { margin-top: 5px; }
+.wt-lg-hatch {
+  display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: middle;
+  background: repeating-linear-gradient(45deg, #ebe5de 0 2px, #b08968 2px 4px); border: 1px solid #b08968;
+}
+.wt-svg { display: block; width: 100%; height: auto; background: #ffffff; border-radius: 8px; }
+.wt-svg-base { fill: #e6ebf0; } .wt-svg-milestone { fill: #64748b; } .wt-svg-cap { fill: #25517a; }
+.wt-svg-rgap { fill: url(#wt-rgap-hatch); stroke: #b08968; stroke-width: 1; }
+.wt-svg-loss-hi { fill: #b53830; } .wt-svg-loss-md { fill: #d46b5e; } .wt-svg-loss-lo { fill: #e8bab3; } .wt-svg-gate { fill: #991b1b; }
+.wt-svg-v-ok { fill: #1d6b48; } .wt-svg-v-ink { fill: #1e293b; }
+.wt-svg-grid { stroke: #e4e9ed; stroke-width: 1; stroke-dasharray: 4,4; }
+.wt-svg-drop { stroke: #cdd6dc; stroke-width: 1; stroke-dasharray: 2,2; }
+.wt-svg-sep { stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 3,3; }
+.wt-svg-axis { stroke: #94a3b8; stroke-width: 1.2; }
+.wt-svg-t { fill: #161e22; font-size: 11.5px; font-weight: 700; font-family: inherit; }
+.wt-svg-t-cap { fill: #25517a; font-size: 11.5px; font-weight: 800; font-family: inherit; }
+.wt-svg-t-sub { fill: #475569; font-size: 11.5px; font-weight: 600; font-family: inherit; }
+.wt-svg-t-lo { fill: #64748b; font-size: 11.5px; font-weight: 500; font-family: inherit; }
+.wt-svg-sub { fill: #5d6b73; font-size: 11px; font-family: inherit; }
+.wt-svg-rgap-txt { fill: #8c5a32; font-size: 11.5px; font-weight: 700; font-family: inherit; }
+.wt-svg-loss-hi-txt { fill: #b53830; font-size: 11.5px; font-weight: 700; font-family: inherit; }
+.wt-svg-loss-md-txt { fill: #b5483d; font-size: 11.5px; font-weight: 700; font-family: inherit; }
+.wt-svg-loss-lo-txt { fill: #9b645c; font-size: 11.5px; font-weight: 600; font-family: inherit; }
+.wt-svg-err { fill: #991b1b; font-size: 11.5px; font-weight: 700; font-family: inherit; }
+.wt-svg-ok { fill: #1d6b48; font-size: 11.5px; font-weight: 700; font-family: inherit; }
+.wt-svg-ink { fill: #1e293b; font-size: 11.5px; font-weight: 800; font-family: inherit; }
+.wt-foot {
+  padding-top: 12px; border-top: 1px solid var(--wt-border-sub);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--wt-muted);
+}
+@media print { .wt-tabs, .wt-flt-btn, .wt-rx-toolbar, .wt-rx-chev { display: none; } .wt-panel[hidden] { display: block !important; } .wt-rx-card.wt-collapsed .wt-rx-body { display: flex !important; } }
+
+.wt-opening{padding:12px 16px;border:1px solid #c5dfd4;border-radius:10px;background:#f4faf7;color:#17211e;overflow-wrap:anywhere}
+.wt-opening h2,.wt-opening p{margin:0}.wt-opening h2{font-size:16px}
+.wt-opening-item{display:grid;gap:3px;margin-top:8px;padding-top:8px;border-top:1px solid #d5e7df}
+.wt-opening-loc{font-size:12px;color:#3c5d51}.wt-opening a{color:#176246;text-underline-offset:2px;justify-self:start;font-size:13px}
+</style>
+</head>
+<body>
+  <div class="wt-shell wt-stack-lg">
+    <header id="judgment" class="wt-stack-md">
+      <div class="wt-flex-between">
+        <div>
+          <div class="wt-flex-wrap"><span class="wt-pill">WordTax v3.4.0</span><span class="wt-pill">功能性内容</span><span class="wt-pill">同行业 / 跨团队同事 × 决策评审 · 立项 PRD / 一页纸方向稿 / Roadmap</span><span id="reader-outcome" class="wt-pill">Lite 静态预估 · 未盲读</span></div>
+          <h1>美西履约仓签约方案 · 初稿表达税诊断（高矿差壳）</h1>
+        </div>
+        <div class="wt-flex-wrap">
+          <span class="wt-pill wt-pill-err">根本性返工</span>
+          <span class="wt-pill wt-pill-warn">认知阶梯未核验</span>
+          
+          <span class="wt-pill wt-pill-warn">建议改稿模式：保好重构差（分段手术）</span>
+          <span class="wt-pill wt-mono">千字得分 64.68</span>
+        </div>
+      </div>
+
+      <div class="wt-banner wt-banner-expr">
+        <div class="wt-kicker">评阅摘要</div>
+        <div class="wt-banner-title wt-expr">干货够，但太难读：先降表达税</div><p class="wt-banner-lead">测算与风控极扎实，但被600字一逗到底字墙埋没</p>
+        
+        <div class="wt-sum-grid"><div class="wt-sum-box"><div class="wt-sum-hd"><span>具体问题是什么（按严重度）</span></div><div class="wt-sum-items"><div class="wt-sum-item"><div class="wt-sum-item-hd"><span class="wt-sum-idx wt-sum-idx-err">1</span><strong>拍板结论（签两年半托管保底仓）藏在全文末尾，管理层扫读首屏无法获知决策方向。</strong></div></div><div class="wt-sum-item"><div class="wt-sum-item-hd"><span class="wt-sum-idx wt-sum-idx-err">2</span><strong>三套方案的成本、盈亏平衡点与爬坡周期全部糊在同一自然段内，缺少横向对比表。</strong></div></div><div class="wt-sum-item"><div class="wt-sum-item-hd"><span class="wt-sum-idx wt-sum-idx-err">3</span><strong>存在45字长定语嵌套与“并非不能不警惕”双重否定绕弯分句。</strong></div></div></div></div><div class="wt-sum-box"><div class="wt-sum-hd"><span>最先怎么改（按预计提分，点击直达）</span></div><div class="wt-sum-items"><div class="wt-sum-item"><div class="wt-sum-item-hd"><span class="wt-sum-idx">1</span><strong>将“推荐签两年半托管保底仓 + 10月18日签约 + 95万单转自建触发线”提至首段前3行。</strong></div></div><div class="wt-sum-item"><div class="wt-sum-item-hd"><span class="wt-sum-idx">2</span><strong>把现三方仓、全资自建仓、半托管保底仓拆成4列对比表，一眼看清成本与抗跌边界。</strong></div></div><div class="wt-sum-item"><div class="wt-sum-item-hd"><span class="wt-sum-idx">3</span><strong>拆开长定语并把双重否定改为直陈句“必须警惕订单回落风险”。</strong></div></div></div></div></div><div class="wt-sum-keep"><strong class="wt-ok">值得保留（改稿别误删）</strong><ul class="wt-sum-keep-ul"><li>保留82万单基数、64万单盈亏平衡线与关税跌量22%反亏的完整财务推演。</li><li>保留驻美团队4个月招工爬坡赶不上黑五的落地执行约束。</li></ul></div>
+      </div>
+
+      
+
+      <div class="wt-grid-4">
+        <div class="wt-kpi">
+          <div class="wt-kpi-label">实际得分</div>
+          <div class="wt-kpi-row"><span class="wt-kpi-num wt-err">39</span><span class="wt-xs wt-muted">/ 100</span></div>
+          <div class="wt-kpi-sub">内容分 87 × 读懂率 45% · 改稿上限 97 · 手术可达 <strong style="color:var(--wt-ok)">80 (+41)</strong></div>
+        </div>
+        <div class="wt-kpi">
+          <div class="wt-kpi-label">内容分（满分 100）</div>
+          <div class="wt-kpi-row"><span class="wt-kpi-num">87</span><span class="wt-xs wt-muted">/ 100</span></div>
+          <div class="wt-kpi-sub">事实层 42.1/44 · 机制层 24.0/26 · 行动层 21.3/30</div>
+        </div>
+        <div class="wt-kpi">
+          <div class="wt-kpi-label">读懂率（满分 100%）</div>
+          <div class="wt-kpi-row"><span class="wt-kpi-num">45%</span></div>
+          <div class="wt-kpi-sub">入口 5.0/28% · 结构 13.0/24% · 版面 4.9/28% · 文字 14.3/20%</div>
+        </div>
+        <div class="wt-kpi wt-kpi-tax">
+          <div class="wt-kpi-label">表达税（内容分 − 实际得分）</div>
+          <div class="wt-kpi-row"><span class="wt-kpi-num wt-err">−48</span><span class="wt-xs wt-muted">分</span></div>
+          <div class="wt-kpi-sub">纯度 100%（无注水） · 可信度 100%（无硬伤越界）</div>
+        </div>
+      </div>
+
+      <div id="cognitive-ladder" class="wt-ladder-card"><div class="wt-flex-between"><strong class="wt-sm">认知跃迁阶梯（从读者起点到决策闭环）</strong><span class="wt-xs wt-muted">核定到达「未核验」 · 目标「决策层」</span></div><div class="wt-ladder-steps"><span class="wt-rung">认知起点</span><span class="wt-ceiling-arrow">→</span><span class="wt-rung">事实层</span><span class="wt-ceiling-arrow">→</span><span class="wt-rung">归因层</span><span class="wt-ceiling-arrow">→</span><span class="wt-rung wt-rung-tgt">决策层 · 目标</span></div><div class="wt-xs wt-warn wt-bold">未提供认知跃迁与取证记录：已按策略 B 施加保守封顶；请补齐原文取证或显式声明起点未知。</div><div class="wt-xs wt-muted"><strong>读者起点（默认假设）：</strong>默认读者已知当前业务背景与核心表象指标，尚不知背后的真实机制、替代解释以及改主意的边界条件。</div><div class="wt-flex-wrap"><span class="wt-pill wt-pill-warn">未提供认知跃迁与取证记录（阶梯未核验），判断清晰度保守封顶 9.2 → 7.5（补齐取证记录或显式声明起点未知后解除）</span></div></div>
+
+      <div class="wt-card wt-stack-xs">
+        <div class="wt-flex-between">
+          <h2>全链路失分瀑布图 · 100 → 研究价值缺口（改稿上限）→ 内容打磨 → 表达税 → 实际得分</h2>
+          <span class="wt-xs wt-muted">100 → 研究缺口 −3 → 改稿上限 97 → 可改内容 −10 → 表达税 −48 → 到手 39</span>
+        </div>
+        <div class="wt-ceiling-bar"><span class="wt-ceiling-step"><span class="wt-pill wt-pill-warn">研究价值 35.5 / 38 分</span><span>（缺口 −2.5，图中斜纹锁死上限）</span></span><span class="wt-ceiling-arrow">→</span><span class="wt-ceiling-step"><span class="wt-pill" style="background:#25517a;color:#fff;border-color:#25517a">当前改稿上限 97 / 100 分</span><span>（不动研究、仅靠改稿最多从 39 提至 97，可赚 +58）</span></span></div>
+        <svg viewBox="0 0 800 362" class="wt-svg" role="img" aria-label="100 分到实际得分全链路失分瀑布图"><defs><pattern id="wt-rgap-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ebe5de"/><line x1="0" y1="0" x2="0" y2="6" stroke="#b08968" stroke-width="2.2"/></pattern></defs><g class="wt-svg-grid"><line x1="194.0" y1="8" x2="194.0" y2="340"/><line x1="324.0" y1="8" x2="324.0" y2="340"/><line x1="454.0" y1="8" x2="454.0" y2="340"/><line x1="584.0" y1="8" x2="584.0" y2="340"/><line x1="714.0" y1="8" x2="714.0" y2="340"/></g><line x1="194.0" y1="340" x2="714.0" y2="340" class="wt-svg-axis"/><line x1="12" y1="64" x2="788" y2="64" class="wt-svg-sep"/><line x1="12" y1="172" x2="788" y2="172" class="wt-svg-sep"/><line x1="714.0" y1="32" x2="714.0" y2="42" class="wt-svg-drop"/><line x1="698.4" y1="59" x2="698.4" y2="69" class="wt-svg-drop"/><line x1="698.4" y1="86" x2="698.4" y2="96" class="wt-svg-drop"/><line x1="690.6" y1="113" x2="690.6" y2="123" class="wt-svg-drop"/><line x1="682.3" y1="140" x2="682.3" y2="150" class="wt-svg-drop"/><line x1="646.4" y1="167" x2="646.4" y2="177" class="wt-svg-drop"/><line x1="646.4" y1="194" x2="646.4" y2="204" class="wt-svg-drop"/><line x1="554.9" y1="221" x2="554.9" y2="231" class="wt-svg-drop"/><line x1="511.2" y1="248" x2="511.2" y2="258" class="wt-svg-drop"/><line x1="419.2" y1="275" x2="419.2" y2="285" class="wt-svg-drop"/><line x1="396.8" y1="302" x2="396.8" y2="312" class="wt-svg-drop"/><text x="12" y="27" class="wt-svg-t-sub">理论上限（零损耗）</text><rect x="194.0" y="15" width="520.0" height="17" rx="3.5" class="wt-svg-base"/><text x="722.0" y="27" class="wt-svg-sub">100</text><text x="12" y="54" class="wt-svg-rgap-txt">− 研究价值缺口（需补研究）</text><rect x="698.4" y="42" width="15.6" height="17" rx="3.5" class="wt-svg-rgap"/><text x="722.0" y="54" class="wt-svg-rgap-txt">−3</text><text x="12" y="81" class="wt-svg-t-cap">当前改稿上限（不动研究）</text><rect x="194.0" y="69" width="504.4" height="17" rx="3.5" class="wt-svg-cap"/><text x="706.4" y="81" class="wt-svg-t-cap">97</text><text x="12" y="108" class="wt-svg-t-lo">− 事实层缺口</text><rect x="690.6" y="96" width="7.8" height="17" rx="3.5" class="wt-svg-loss-lo"/><text x="706.4" y="108" class="wt-svg-loss-lo-txt">−1.5</text><text x="12" y="135" class="wt-svg-t-lo">− 机制层缺口</text><rect x="682.3" y="123" width="8.3" height="17" rx="3.5" class="wt-svg-loss-lo"/><text x="698.6" y="135" class="wt-svg-loss-lo-txt">−1.6</text><text x="12" y="162" class="wt-svg-t-sub">− 行动层缺口</text><rect x="646.4" y="150" width="35.9" height="17" rx="3.5" class="wt-svg-loss-md"/><text x="690.3" y="162" class="wt-svg-loss-md-txt">−6.9</text><text x="12" y="189" class="wt-svg-t">内容分（税前小计）</text><rect x="194.0" y="177" width="452.4" height="17" rx="3.5" class="wt-svg-milestone"/><text x="654.4" y="189" class="wt-svg-t-sub">87</text><text x="12" y="216" class="wt-svg-t">− 扣入口税</text><rect x="554.9" y="204" width="91.5" height="17" rx="3.5" class="wt-svg-loss-hi"/><text x="654.4" y="216" class="wt-svg-loss-hi-txt">−17.6</text><text x="12" y="243" class="wt-svg-t">− 扣结构税</text><rect x="511.2" y="231" width="43.7" height="17" rx="3.5" class="wt-svg-loss-hi"/><text x="562.9" y="243" class="wt-svg-loss-hi-txt">−8.4</text><text x="12" y="270" class="wt-svg-t">− 扣版面税</text><rect x="419.2" y="258" width="92.0" height="17" rx="3.5" class="wt-svg-loss-hi"/><text x="519.2" y="270" class="wt-svg-loss-hi-txt">−17.7</text><text x="12" y="297" class="wt-svg-t-sub">− 扣文字税</text><rect x="396.8" y="285" width="22.4" height="17" rx="3.5" class="wt-svg-loss-md"/><text x="427.2" y="297" class="wt-svg-loss-md-txt">−4.3</text><text x="12" y="324" class="wt-svg-t">实际得分</text><rect x="194.0" y="312" width="202.8" height="17" rx="3.5" class="wt-svg-v-ink"/><text x="404.8" y="324" class="wt-svg-ink">39 / 100</text><g class="wt-svg-sub" text-anchor="middle"><text x="194.0" y="356">0</text><text x="324.0" y="356">25</text><text x="454.0" y="356">50</text><text x="584.0" y="356">75</text><text x="714.0" y="356">100</text></g></svg>
+        <div class="wt-legend">
+          <span><i class="wt-lg-hatch"></i>研究缺口 · 锁死上限（斜纹）</span>
+          <span><i class="wt-lg-dot" style="background:#25517a"></i>当前改稿上限（钢蓝）</span>
+          <span><i class="wt-lg-dot" style="background:#b53830"></i><i class="wt-lg-dot" style="background:#d46b5e"></i><i class="wt-lg-dot" style="background:#e8bab3"></i>可改失分轻重（深红 ≥7 / 柔红 4–6.9 / 浅粉 <4）</span>
+          <span><i class="wt-lg-dot" style="background:#1e293b"></i><i class="wt-lg-dot" style="background:#1d6b48"></i>实际得分（<85 深墨 / ≥85 森绿）</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="wt-tabs" role="tablist" aria-label="报告模块">
+      <button type="button" role="tab" aria-selected="true" data-tab="action" class="wt-tab-btn">1. 改稿处方单 (3)</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="audit" class="wt-tab-btn">2. 算分推导与 22 项账本</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="probes" class="wt-tab-btn">3. 适用探针与版面体检</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="scope" class="wt-tab-btn">4. 路由上下文与未测边界</button>
+    </nav>
+
+    <section id="panel-action" class="wt-panel wt-stack-md">
+      <section id="question-ledger" class="wt-card-flush"><div class="wt-card-hd"><h3>核心问题 × 证据支撑表（逐题定位缺口与归属）</h3><div class="wt-flex-wrap"><span class="wt-pill wt-pill-ok">已支撑 1</span></div></div><div class="wt-tbl-wrap"><table><thead><tr><th>读者要回答的核心问题</th><th>现稿支持到哪里</th><th>下一步（推导 / 调研 / 表达）</th></tr></thead><tbody><tr><td><div><span class="wt-pill" style="margin-right:4px">关键</span><strong>美西仓明年应续约三方仓、立即自建还是签半托管保底仓？</strong></div></td><td><span class="wt-pill wt-pill-ok">已支撑</span><div class="wt-xs" style="margin-top:4px">“先和当地头部仓源签两年期半托管保底库容协议把单均锁在3.68美元” ✓</div></td><td><span class="wt-pill wt-pill">保留即可</span></td></tr></tbody></table></div></section><div class="wt-card wt-stack-xs"><div class="wt-flex-between"><h3>建议改稿策略路由</h3><span class="wt-pill wt-pill-warn">建议改稿模式：保好重构差（分段手术）</span></div><p class="wt-xs wt-muted">文档存在明显质量分层或含精排表格/图表资产；应原样移植高质量段落与表格 XML，只重构逻辑断裂或拼盘严重的局部章节。</p></div><div class="wt-guardrail"><strong>改稿两条底线</strong><span>① 字数预算 ≤ 105%（加一减一，防止越改越胖）</span><span>② 保留原稿有效语义标色与空行留白</span></div><div class="wt-rx-toolbar"><div class="wt-flex-wrap" role="group" aria-label="筛选改稿建议"><button type="button" class="wt-flt-btn wt-rx-flt" data-rx="all" aria-pressed="true">全部 (3)</button><button type="button" class="wt-flt-btn wt-rx-flt" data-rx="expression" aria-pressed="false">只看降表达税 (3)</button></div><button type="button" class="wt-flt-btn" id="wt-rx-toggle-all" data-collapsed="false">折叠为清单视图</button></div><div class="wt-stack-sm wt-rx-group" id="rx-expression" data-rx-group="expression"><div class="wt-flex-between"><h2>二、降表达税修改建议（提读懂率 · 改稿可赚）</h2><span class="wt-pill wt-pill-expr">3 条</span></div><div class="wt-rx-card" id="rx-card-1" data-track="expression"><div class="wt-rx-hd" role="button" tabindex="0" aria-expanded="true"><div class="wt-rx-hd-main"><div class="wt-rx-hd-row"><span class="wt-pill wt-pill-expr">降表达税 · E1</span><span class="wt-rx-title">前置拍板结论与反转触发条件</span></div></div><div class="wt-rx-hd-right"><span class="wt-rx-chev" aria-hidden="true">▾</span></div></div><div class="wt-rx-body"><div class="wt-rx-why-bar"><span class="wt-rx-why-tag">为什么交了表达税（读者体感）</span><div class="wt-rx-why-txt">决策评审首屏需在10秒内交代选哪个方案、谁在何时前落地、什么条件下改主意。</div></div><div class="wt-rx-pairs"><div class="wt-rx-pair-hd"><span class="wt-err">原文病灶（改前）</span><span></span><span class="wt-ok">可直接照抄的改后示范</span></div><div class="wt-rx-pair-row"><div class="wt-rx-box wt-rx-before"><div class="wt-rx-mob-lbl wt-err">原文病灶（改前）</div><p class="wt-rx-p">关于美西履约仓明年合约怎么签的事我把近十二个月的物流台账和财务赔付明细全部拉通算了一遍……所以综合算下来今年最稳妥的拍板动作是先和当地头部仓源签两年期半托管保底库容协议</p></div><div class="wt-rx-arrow" aria-hidden="true">→</div><div class="wt-rx-box wt-rx-after"><div class="wt-rx-mob-lbl wt-ok">可直接照抄的改后示范</div><ul class="wt-rx-ul"><li><strong>**拍板建议**</strong>：暂缓全资自建，先签**两年期半托管保底仓**（单均锁死 `$3.68`，旺季 48h 上网率 `&lt;92%` 双倍免租赔付），由**张伟于 10 月 18 日前**完成法务终审与签约</li><li>待明年 Q2 年化单量站稳 **95 万单**后再启动自建选址。</li></ul></div></div></div></div></div><div class="wt-rx-card" id="rx-card-2" data-track="expression"><div class="wt-rx-hd" role="button" tabindex="0" aria-expanded="true"><div class="wt-rx-hd-main"><div class="wt-rx-hd-row"><span class="wt-pill wt-pill-expr">降表达税 · E2</span><span class="wt-rx-title">将600字逗号字墙拆为三方案对照表 + 风险边界清单</span></div></div><div class="wt-rx-hd-right"><span class="wt-rx-chev" aria-hidden="true">▾</span></div></div><div class="wt-rx-body"><div class="wt-rx-why-bar"><span class="wt-rx-why-tag">为什么交了表达税（读者体感）</span><div class="wt-rx-why-txt">多方案财务与时效指标并排入表，可消除读者在字墙里来回心算的眼动损耗。</div></div><div class="wt-rx-pairs"><div class="wt-rx-pair-hd"><span class="wt-err">原文病灶（改前）</span><span></span><span class="wt-ok">可直接照抄的改后示范</span></div><div class="wt-rx-pair-row"><div class="wt-rx-box wt-rx-before"><div class="wt-rx-mob-lbl wt-err">原文病灶（改前）</div><p class="wt-rx-p">单均操作费已经涨到3.82美元……在当前年单量82万单的基数下折算单均履约成本是3.61美元，加上省下的超时赔付全年净省59.0万美元</p></div><div class="wt-rx-arrow" aria-hidden="true">→</div><div class="wt-rx-box wt-rx-after"><div class="wt-rx-mob-lbl wt-ok">可直接照抄的改后示范</div><p class="wt-rx-p">用「现三方仓 / 全资自建仓 / 半托管保底仓」对比表并排展示单均成本、旺季保障、年净省金额与黑五前就绪周期，下方用2条短列表单列64万单盈亏平衡线与18人团队爬坡约束。</p></div></div></div></div></div><div class="wt-rx-card" id="rx-card-3" data-track="expression"><div class="wt-rx-hd" role="button" tabindex="0" aria-expanded="true"><div class="wt-rx-hd-main"><div class="wt-rx-hd-row"><span class="wt-pill wt-pill-expr">降表达税 · E3</span><span class="wt-rx-title">消除长定语包裹与双重否定绕弯句</span></div></div><div class="wt-rx-hd-right"><span class="wt-rx-chev" aria-hidden="true">▾</span></div></div><div class="wt-rx-body"><div class="wt-rx-why-bar"><span class="wt-rx-why-tag">为什么交了表达税（读者体感）</span><div class="wt-rx-why-txt">拆短超过32字的状语套定语分句并改双重否定为主动直陈，可直接解除句法解码瓶颈。</div></div><div class="wt-rx-pairs"><div class="wt-rx-pair-hd"><span class="wt-err">原文病灶（改前）</span><span></span><span class="wt-ok">可直接照抄的改后示范</span></div><div class="wt-rx-pair-row"><div class="wt-rx-cell wt-rx-before"><span class="wt-rx-num wt-rx-num-err">1</span><div class="wt-rx-cell-txt"><div class="wt-rx-mob-lbl wt-err">原文病灶（改前）</div>就目前洛杉矶合作三方仓在十到十二月旺季期间所暴露出的爆仓积压与单均操作费连续上调的运行态势而言</div></div><div class="wt-rx-arrow" aria-hidden="true">→</div><div class="wt-rx-cell wt-rx-after"><span class="wt-rx-num wt-rx-num-ok">1</span><div class="wt-rx-cell-txt"><div class="wt-rx-mob-lbl wt-ok">可直接照抄的改后示范</div>洛杉矶现三方仓单均操作费已涨至 `$3.82`，且 10–12 月旺季严重爆仓</div></div></div><div class="wt-rx-pair-row"><div class="wt-rx-cell wt-rx-before"><span class="wt-rx-num wt-rx-num-err">2</span><div class="wt-rx-cell-txt"><div class="wt-rx-mob-lbl wt-err">原文病灶（改前）</div>并非不能不警惕单量回落的反噬风险</div></div><div class="wt-rx-arrow" aria-hidden="true">→</div><div class="wt-rx-cell wt-rx-after"><span class="wt-rx-num wt-rx-num-ok">2</span><div class="wt-rx-cell-txt"><div class="wt-rx-mob-lbl wt-ok">可直接照抄的改后示范</div>必须警惕订单回落对固定租金的反噬风险</div></div></div></div></div></div></div><section id="roi" class="wt-card-flush"><div class="wt-card-hd"><h3>改稿提分优先级（按预计提分降序）</h3><span class="wt-xs wt-muted">每项展示单独补齐至上限时的预计提分</span></div><div class="wt-tbl-wrap"><table><thead><tr><th>顺位</th><th>改稿方向</th><th>当前完成度</th><th class="wt-num">当前 / 上限</th><th class="wt-num">预计提分</th></tr></thead><tbody><tr><td class="wt-mono wt-bold">P1</td><td class="wt-bold" style="color:var(--wt-ink)">提升句式流畅度与术语易懂</td><td><div class="wt-mini-bar"><div class="wt-mini-track"><div class="wt-bar-fill wt-bar-fill-warn" style="width:71.6%"></div></div><span class="wt-mono wt-xs wt-muted">72%</span></div></td><td class="wt-num wt-mono wt-muted">14.3 / 20</td><td class="wt-num wt-mono wt-bold wt-ok">+12</td></tr><tr><td class="wt-mono wt-bold">P2</td><td class="wt-bold" style="color:var(--wt-ink)">补齐入口（开头结论与目录跳读）</td><td><div class="wt-mini-bar"><div class="wt-mini-track"><div class="wt-bar-fill wt-bar-fill-err" style="width:18.0%"></div></div><span class="wt-mono wt-xs wt-muted">18%</span></div></td><td class="wt-num wt-mono wt-muted">5.0 / 28</td><td class="wt-num wt-mono wt-bold wt-ok">+8</td></tr><tr><td class="wt-mono wt-bold">P3</td><td class="wt-bold" style="color:var(--wt-ink)">拆文字墙与优化版面</td><td><div class="wt-mini-bar"><div class="wt-mini-track"><div class="wt-bar-fill wt-bar-fill-err" style="width:17.6%"></div></div><span class="wt-mono wt-xs wt-muted">18%</span></div></td><td class="wt-num wt-mono wt-muted">4.9 / 28</td><td class="wt-num wt-mono wt-bold wt-ok">+8</td></tr><tr><td class="wt-mono wt-bold">P4</td><td class="wt-bold" style="color:var(--wt-ink)">完善第 3 阶·行动层（明确取舍、改判条件与可执行步骤）</td><td><div class="wt-mini-bar"><div class="wt-mini-track"><div class="wt-bar-fill wt-bar-fill-warn" style="width:71.0%"></div></div><span class="wt-mono wt-xs wt-muted">71%</span></div></td><td class="wt-num wt-mono wt-muted">21.3 / 30</td><td class="wt-num wt-mono wt-bold wt-ok">+4</td></tr><tr><td class="wt-mono wt-bold">P5</td><td class="wt-bold" style="color:var(--wt-ink)">夯实第 1 阶·事实层（补齐事实与数字，同时撬动上层得分）</td><td><div class="wt-mini-bar"><div class="wt-mini-track"><div class="wt-bar-fill" style="width:95.6%"></div></div><span class="wt-mono wt-xs wt-muted">96%</span></div></td><td class="wt-num wt-mono wt-muted">42.1 / 44</td><td class="wt-num wt-mono wt-bold wt-ok">+1</td></tr><tr><td class="wt-mono wt-bold">P6</td><td class="wt-bold" style="color:var(--wt-ink)">补强第 2 阶·机制层（拆清因果与边界，同时解放行动层）</td><td><div class="wt-mini-bar"><div class="wt-mini-track"><div class="wt-bar-fill" style="width:92.3%"></div></div><span class="wt-mono wt-xs wt-muted">92%</span></div></td><td class="wt-num wt-mono wt-muted">24.0 / 26</td><td class="wt-num wt-mono wt-bold wt-ok">+1</td></tr><tr><td class="wt-mono wt-bold">P7</td><td class="wt-bold" style="color:var(--wt-ink)">统一结构与连贯性</td><td><div class="wt-mini-bar"><div class="wt-mini-track"><div class="wt-bar-fill wt-bar-fill-err" style="width:54.2%"></div></div><span class="wt-mono wt-xs wt-muted">54%</span></div></td><td class="wt-num wt-mono wt-muted">13.0 / 24</td><td class="wt-num wt-mono wt-bold wt-ok">+0</td></tr></tbody></table></div></section>
+    </section>
+
+    <section id="panel-audit" class="wt-panel wt-stack-md" hidden>
+      <div class="wt-grid-2">
+        <div class="wt-card wt-card-content wt-stack-xs">
+          <h2>内容分逐步推导（满分 100）</h2>
+          <div class="wt-fstep"><div class="wt-fstep-hd"><strong>① 第 1 阶 · 事实层（信息增量与可靠）</strong><span class="wt-mono wt-bold">42.08 分 <span class="wt-muted" style="font-weight:400">/ 44 分</span></span></div><div class="wt-bar-track"><div class="wt-bar-fill" style="width:95.6%"></div></div><div class="wt-fstep-sub">必答覆盖 0.96×16 + 出处支持 0.94×8 + 数字闭合 0.96×20 · 底座放行系数 100%（≥90% 满额放行）</div></div><div class="wt-fstep"><div class="wt-fstep-hd"><strong>② 第 2 阶 · 机制层（推理增量与边界）</strong><span class="wt-mono wt-bold">24 分 <span class="wt-muted" style="font-weight:400">/ 26 分</span></span></div><div class="wt-bar-track"><div class="wt-bar-fill" style="width:92.3%"></div></div><div class="wt-fstep-sub">机制深度 9.0×1.4 + 推理边界 0.95×12 · 乘底座 100% · 传导至行动层 100%</div></div><div class="wt-fstep"><div class="wt-fstep-hd"><strong>③ 第 3 阶 · 行动层（取舍与执行落地）</strong><span class="wt-mono wt-bold">21.3 分 <span class="wt-muted" style="font-weight:400">/ 30 分</span></span></div><div class="wt-bar-track"><div class="wt-bar-fill wt-bar-fill-warn" style="width:71.0%"></div></div><div class="wt-fstep-sub">判断取舍 7.5×1.8 + 可执行性 6.5×1.2 · 乘下层传导 100%</div></div><div class="wt-fstep"><div class="wt-fstep-hd"><strong>④ 信噪比纯度与可信度衰减（v3.3 三因子）</strong><span class="wt-mono">纯度留存 ×100%（干货 95%，噪声 0）· 可信度 ×100%（0 条核心硬伤）</span></div></div><div class="wt-fstep wt-fstep-hi"><div class="wt-fstep-hd"><strong>⑤ 内容分汇总</strong><span class="wt-mono wt-bold">87 / 100</span></div><div class="wt-fstep-sub">三阶底座 87.4 × 纯度 100% × 可信度 100% = 87</div></div>
+        </div>
+        <div class="wt-card wt-card-expr wt-stack-xs">
+          <h2>读懂率与实际得分逐步推导</h2>
+          <div class="wt-fstep"><div class="wt-fstep-hd"><strong>① 入口</strong><span class="wt-mono wt-bold">5.04% <span class="wt-muted" style="font-weight:400">/ 28%</span></span></div><div class="wt-bar-track"><div class="wt-bar-fill wt-bar-fill-err" style="width:18.0%"></div></div><div class="wt-fstep-sub">开头结论 0.15×40% + 结构导览 0.20×32% + 目录跳读 0.20×28%</div></div><div class="wt-fstep"><div class="wt-fstep-hd"><strong>② 结构</strong><span class="wt-mono wt-bold">13.01% <span class="wt-muted" style="font-weight:400">/ 24%</span></span></div><div class="wt-bar-track"><div class="wt-bar-fill wt-bar-fill-err" style="width:54.2%"></div></div><div class="wt-fstep-sub">格式统一 0.50×40% + 逻辑连贯 0.68×40% + 一节一事 0.35×20%</div></div><div class="wt-fstep"><div class="wt-fstep-hd"><strong>③ 版面</strong><span class="wt-mono wt-bold">4.93% <span class="wt-muted" style="font-weight:400">/ 28%</span></span></div><div class="wt-bar-track"><div class="wt-bar-fill wt-bar-fill-err" style="width:17.6%"></div></div><div class="wt-fstep-sub">无文字墙 0.00×36% + 视觉锚点 0.00×24% + 版面密度 0.30×24% + 图表实页 0.65×16%</div></div><div class="wt-fstep"><div class="wt-fstep-hd"><strong>④ 文字</strong><span class="wt-mono wt-bold">14.32% <span class="wt-muted" style="font-weight:400">/ 20%</span></span></div><div class="wt-bar-track"><div class="wt-bar-fill wt-bar-fill-warn" style="width:71.6%"></div></div><div class="wt-fstep-sub">例子从属 1.00×30% + 句式流畅度 0.35×40% + 术语易懂 0.92×30%</div></div><div class="wt-fstep wt-fstep-hi"><div class="wt-fstep-hd"><strong>⑤ 总账汇总</strong><span class="wt-mono wt-bold">实际得分 39 · 表达税 −48</span></div><div class="wt-fstep-sub">首屏直达 18.8%（占 22%）+ 跳读留存 44.4%^0.32=76.9%（寻路 16% / 视觉 16.3% · 左缘前置 10%）× 节内解码 60% → (38.8%)^0.85 ≈ 45% · 内容分 87 × 读懂率 45% ≈ 39</div></div>
+        </div>
+      </div>
+      <div class="wt-card-flush">
+        <div class="wt-card-hd">
+          <div>
+            <h3>全部 22 项底层指标：口径、真实来源与依据</h3>
+            <p class="wt-xs wt-muted" style="margin-top:2px">透明分层：2 项纯脚本直出 · 7 项脚本信号+折算 · 13 项纯语义评定</p>
+          </div>
+          <div class="wt-flex-wrap" role="group" aria-label="按来源或瓶颈筛选">
+            <button type="button" class="wt-flt-btn wt-ldg-flt" data-src="all" aria-pressed="true">全部 (22)</button>
+            <button type="button" class="wt-flt-btn wt-ldg-flt" data-src="bottleneck" aria-pressed="false">仅看重度低分 (9)</button>
+            <button type="button" class="wt-flt-btn wt-ldg-flt" data-src="auto" aria-pressed="false">纯脚本直出 (2)</button>
+            <button type="button" class="wt-flt-btn wt-ldg-flt" data-src="hybrid" aria-pressed="false">脚本信号+折算 (7)</button>
+            <button type="button" class="wt-flt-btn wt-ldg-flt" data-src="semantic" aria-pressed="false">纯语义评定 (13)</button>
+          </div>
+        </div>
+        <div class="wt-tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>维度 / 指标</th>
+                <th>口径与权重</th>
+                <th class="wt-num">取值</th>
+                <th>来源</th>
+                <th>统计说明与给分依据</th>
+              </tr>
+            </thead>
+            <tbody id="wt-ledger-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-probes" class="wt-panel wt-stack-md" hidden>
+      
+      <section id="probes" class="wt-stack-sm">
+        <h2>可证伪对抗探针（通用 4 问 + 场景垂类）</h2>
+        <div class="wt-card wt-stack-xs" style="border-left:4px solid #b53830;background:#fdf6f5"><h3>探针硬封顶已触发（共 1 项：单项封顶 1 + 联动重罚 0）</h3><ul class="wt-list wt-sm"><li><strong>读者读完卡在哪一步？</strong>（未通过）→ <strong>可执行性（满分 10）</strong>：9.2 → <strong>6.5</strong> · 「读者读完卡在哪一步？」未通过（存在明显行动或理解卡点），可执行性上限 ≤ 6.5 / 10</li></ul></div>
+        <div class="wt-grid-2"><div class="wt-card wt-stack-xs"><div class="wt-flex-between"><h3>删掉会怎样？</h3><div><span class="wt-pill wt-pill-ok" style="margin-right:6px">通过</span><span class="wt-pill">干货纯度</span></div></div><div class="wt-sm"><p class="wt-rx-p">全文句句带财务测算与敏感性边界，删去任一成本或爬坡约束均会改变选型结论。</p></div><ul class="wt-list wt-xs" style="margin-top:6px"><li><code>自建仓盈亏平衡点卡在年单量64万单，一旦明年跨境关税上调导致美区订单跌幅超过22%，自建仓单均成本就会反超到4.39美元</code></li></ul></div><div class="wt-card wt-stack-xs"><div class="wt-flex-between"><h3>是不是正确的废话？</h3><div><span class="wt-pill wt-pill-ok" style="margin-right:6px">通过</span><span class="wt-pill">洞见增量</span></div></div><div class="wt-sm"><p class="wt-rx-p">跳出“自建单均更便宜就立刻自建”的直觉，算清64万单盈亏平衡线与4个月招工爬坡错过黑五的隐性约束。</p></div><ul class="wt-list wt-xs" style="margin-top:6px"><li><code>招满18名熟手仓管至少要四个月爬坡期，根本赶不上今年黑五备货窗口</code></li></ul></div><div class="wt-card wt-stack-xs"><div class="wt-flex-between"><h3>边界、口径、反例呢？</h3><div><span class="wt-pill wt-pill-ok" style="margin-right:6px">通过</span><span class="wt-pill">依据与边界</span></div></div><div class="wt-sm"><p class="wt-rx-p"><strong>明确给出反转触发线</strong>：明年Q2年化单量站稳95万单以上再转自建，订单跌超22%自建反亏。</p></div><ul class="wt-list wt-xs" style="margin-top:6px"><li><code>等明年Q2实际年化单量站稳95万单以上再启动自建仓选址</code></li></ul></div><div class="wt-card wt-stack-xs"><div class="wt-flex-between"><h3>读者读完卡在哪一步？</h3><div><span class="wt-pill wt-pill-bad" style="margin-right:6px">未通过</span><span class="wt-pill">读者断点</span></div></div><div class="wt-sm"><p class="wt-rx-p">全文600余字一逗到底无分段、无标题、核心建议埋在最后110字，且夹杂45字长定语与双重否定，决策者首屏15秒内找不到拍板结论。</p></div><ul class="wt-list wt-xs" style="margin-top:6px"><li><code>就目前洛杉矶合作三方仓在十到十二月旺季期间所暴露出的爆仓积压与单均操作费连续上调的运行态势而言</code></li><li><code>并非不能不警惕单量回落的反噬风险</code></li></ul></div></div>
+        
+      </section>
+      <section id="scannability" class="wt-card wt-stack-sm"><div class="wt-flex-between"><h2>静态阅读负担与视觉换气体检</h2><span class="wt-pill wt-pill-warn">1 条告警</span></div><div class="wt-grid-4"><div class="wt-kpi"><div class="wt-kpi-label">文字墙率</div><div class="wt-kpi-row"><span class="wt-kpi-num wt-err" style="font-size:22px">100.0%</span></div><div class="wt-kpi-sub">603 / 603 字</div></div><div class="wt-kpi"><div class="wt-kpi-label">最长连续纯文本</div><div class="wt-kpi-row"><span class="wt-kpi-num wt-ok" style="font-size:22px">603</span></div><div class="wt-kpi-sub">阈值 ≤ 1,200 字</div></div><div class="wt-kpi"><div class="wt-kpi-label">视觉锚点（加粗密度）</div><div class="wt-kpi-row"><span class="wt-kpi-num wt-warn" style="font-size:22px">0.0%</span></div><div class="wt-kpi-sub">健康区间 5%–28%</div></div><div class="wt-kpi"><div class="wt-kpi-label">首屏 / 开篇导语</div><div class="wt-kpi-row"><span class="wt-kpi-num wt-err" style="font-size:22px">603</span></div><div class="wt-kpi-sub">首章前导语 ≤ 280 字 · 首段 603 字</div></div><div class="wt-kpi"><div class="wt-kpi-label">表格均格字数</div><div class="wt-kpi-row"><span class="wt-kpi-num wt-ok" style="font-size:22px">0.0</span></div><div class="wt-kpi-sub">0 张表 · 阈值 ≤ 20 字</div></div></div><div class="wt-subbox wt-subbox-warn"><div class="wt-rx-lbl wt-warn">版面密度告警</div><ul class="wt-list"><li>首屏太满：进入首个正文章节前已有 603 字（建议 ≤280 字）</li></ul></div><div class="wt-subbox"><div class="wt-rx-lbl wt-muted">命中文字墙明细 (1)</div><ul class="wt-list"><li><span class="wt-pill wt-pill-warn" style="margin-right:6px">超长段落 · 603 字</span>关于美西履约仓明年合约怎么签的事我把近十二个月的物流台账和财务赔付明细全部拉通算了一遍，就目前洛杉矶合作三方仓在十到十二月旺季期间所暴露出的爆仓…</li></ul></div></section>
+      
+    </section>
+
+    <section id="panel-scope" class="wt-panel wt-stack-md" hidden>
+      <div class="wt-card"><section id="lenses" class="wt-stack-sm"><h2>场景 × 读者细项检查路由</h2><div class="wt-flex-wrap"><span class="wt-pill">文体：功能性内容</span><span class="wt-pill">目标读者：同行业 / 跨团队同事</span><span class="wt-pill">大场景：决策评审</span><span class="wt-pill wt-pill-blue">小场景：立项 PRD / 一页纸方向稿 / Roadmap</span></div><p class="wt-xs wt-muted"><strong>生效场景评分卡（满分 100 · 自动归一）：</strong>研究价值 <strong>38</strong> · 内容凝练 <strong>0</strong> · 严谨自洽 <strong>32</strong> · 决策落地 <strong>30</strong></p><ul class="wt-list wt-xs"><li><strong>条件项 · 数字闭合率</strong>：已激活：决策/说服场景默认强制核验数字闭合（防止空壳稿借省略数字逃避核查）。</li></ul><div class="wt-flex-wrap"><span class="wt-xs wt-bold wt-muted">已激活检查：</span> <span class="wt-pill">缺少责任人的被动句检测（voice） → 用处 · 可执行性</span><span class="wt-pill">句级解码卡点检测（syntax_traps / modifier_chains） → 文字 · 句式流畅度</span></div><ul class="wt-list"><li><strong>已跳过 · 生僻词检测（zh_char / en_word / FRE）</strong>：当前组合（读者=同行业 / 跨团队同事 × 场景=决策评审）无需启用该细项检查。</li></ul><div class="wt-stack-xs"><article class="wt-lens-item"><div class="wt-flex-between"><h3>缺少责任人的被动句检测</h3><span class="wt-pill wt-pill-ok">命中 0 句 · 通过</span></div><p class="wt-xs wt-muted">未检出缺少明确执行主语的被动行动句。</p></article><article class="wt-lens-item"><div class="wt-flex-between"><h3>句子绕弯检测</h3><span class="wt-pill wt-pill-warn">命中 2 句 · 建议精简</span></div><ul class="wt-list"><li><code>单呼吸子句过长（47 字无断句）</code> 关于美西履约仓明年合约怎么签的事我把近十二个月的物流台账和财务赔付明细全部拉通算了一遍，就目前洛杉矶合作三方仓在十到十二月旺季期间所暴露出的爆仓积压与单均操作费连续上调的运行态势而言，单均操作费已经涨…</li><li><code>单呼吸子句过长（67 字无断句）；含多重否定绕弯（并非不能不）</code> 如果我们直接转成在安大略市自建一个12万平方英尺的独立仓，按照当地工业地产每平尺月租1.48美元以及货架和WMS系统一次性资本开支135万美元分五年摊销的口径测算，每年固定成本要背240.1万美元，在…</li></ul></article></div></section></div>
+      <div class="wt-card wt-stack-xs"><h2>评估范围与未测边界（诚实披露）</h2><ul class="wt-list"><li><strong>Lite 静态预估边界</strong>：读懂率按稿面特征静态估算，未进行独立盲读验收；正式对外交付如需真实阅读结果兜底，请切换 Strict 双盲模式。</li><li>本次为 AI 辅助诊断预评，不代替真人阅读实验或跨系统事实核查。</li><li>未授权抓取的外部链接与桌面/移动端真实折行几何不在本次静态扫描范围内。</li></ul></div>
+    </section>
+
+    <footer class="wt-foot">
+      <span>WordTax（表达税）诊断报告 · 可直接打印或导出 PDF 分享</span>
+      <span>离线自包含单文件</span>
+    </footer>
+  </div>
+
+  <script>
+    const wtLedger = [{"layer": "C", "group": "第1阶·事实层", "name": "必答覆盖率", "key": "cov_req", "spec": "[0,1] · 占第 1 阶事实层 16/44 分", "val": "0.96", "health": "ok", "src": "semantic", "srcLabel": "纯语义评定", "note": "对照核心必答问题清单评定实质覆盖比例。", "noteHtml": "<div class=\"wt-ldg-line\">对照核心必答问题清单评定实质覆盖比例。<\/div>"}, {"layer": "C", "group": "第1阶·事实层", "name": "出处支持率", "key": "r_claim", "spec": "[0,1] · 占第 1 阶事实层 8/44 分（统一含来源可溯）", "val": "0.94", "health": "ok", "src": "semantic", "srcLabel": "纯语义评定", "note": "外部关键事实主张绑定可读来源、链接与口径归属的程度（原出处可溯已合并至此，消除重复扣分）。", "noteHtml": "<div class=\"wt-ldg-line\">外部关键事实主张绑定可读来源、链接与口径归属的程度（原出处可溯已合并至此，消除重复扣分）。<\/div>"}, {"layer": "C", "group": "第1阶·事实层", "name": "数字闭合率", "key": "r_numeric", "spec": "[0,1] · 占第 1 阶事实层 20/44 分", "val": "0.96", "health": "ok", "src": "semantic", "srcLabel": "纯语义评定", "note": "正文、表格与图表数字口径对齐及算术闭合程度。", "noteHtml": "<div class=\"wt-ldg-line\">正文、表格与图表数字口径对齐及算术闭合程度。<\/div>"}, {"layer": "C", "group": "第2阶·机制层", "name": "机制与启发深度", "key": "s_insight", "spec": "[0,10] · ×1.4（占第 2 阶机制层 14/26 分）", "val": "9.0", "health": "ok", "src": "semantic", "srcLabel": "纯语义评定", "note": "基于“是不是正确的废话？”评定因果拆解、机制深度与超越常识的增量认知。", "noteHtml": "<div class=\"wt-ldg-line\">基于“是不是正确的废话？”评定因果拆解、机制深度与超越常识的增量认知。<\/div>"}, {"layer": "C", "group": "第2阶·机制层", "name": "边界诚实度", "key": "r_boundary", "spec": "[0,1] · 占第2阶·机制层 12/26 分", "val": "0.95", "health": "ok", "src": "semantic", "srcLabel": "纯语义评定", "note": "适用门槛、前提条件、局限与反例交代诚实度。", "noteHtml": "<div class=\"wt-ldg-line\">适用门槛、前提条件、局限与反例交代诚实度。<\/div>"}, {"layer": "C", "group": "第3阶·行动层", "name": "判断清晰度", "key": "s_judgment", "spec": "[0,10] · ×1.8（占第 3 阶行动层 18/30 分）", "val": "7.5", "health": "warn", "src": "semantic", "srcLabel": "纯语义评定", "note": "是否给出明确结论、取舍与改判条件，不和稀泥。", "noteHtml": "<div class=\"wt-ldg-line\">是否给出明确结论、取舍与改判条件，不和稀泥。<\/div>"}, {"layer": "C", "group": "第3阶·行动层", "name": "可执行性", "key": "s_action", "spec": "[0,10] · ×1.2（占第 3 阶行动层 12/30 分）", "val": "6.5", "health": "warn", "src": "hybrid", "srcLabel": "脚本信号+折算", "note": "结合无主被动句检查与“读者卡在哪一步”探针核查行动断点。", "noteHtml": "<div class=\"wt-ldg-line\">结合无主被动句检查与“读者卡在哪一步”探针核查行动断点。<\/div>"}, {"layer": "C", "group": "横切·纯度闸门", "name": "干货占比", "key": "r_dry", "spec": "[0,1] · 横切纯度闸门（注水 ≤10% 免罚，35% 扣 16 分，上限 −41）", "val": "0.95", "health": "ok", "src": "semantic", "srcLabel": "纯语义评定", "note": "基于“删掉会怎样？”估算去掉注水后的有效内容占比。", "noteHtml": "<div class=\"wt-ldg-line\">基于“删掉会怎样？”估算去掉注水后的有效内容占比。<\/div>"}, {"layer": "C", "group": "横切·真伪闸门", "name": "核心硬伤封顶", "key": "truth_gate", "spec": "仅计核心硬伤 5 步比例加速（100/83/58/37/22/0 · 伪造归零）", "val": "≤100", "health": "ok", "src": "semantic", "srcLabel": "纯语义评定", "note": "成本摊销、盈亏平衡点与责任人闭环自洽，无事实硬伤。", "noteHtml": "<div class=\"wt-ldg-line\">成本摊销、盈亏平衡点与责任人闭环自洽，无事实硬伤。<\/div>"}, {"layer": "E1", "group": "表达·入口", "name": "开头结论", "key": "lead_hit", "spec": "[0,1] · 占入口 40%", "val": "0.15", "health": "err", "src": "semantic", "srcLabel": "纯语义评定", "note": "首段 603 字；核查开篇是否快速交代核心结论。", "noteHtml": "<div class=\"wt-ldg-line\">首段 603 字<\/div><div class=\"wt-ldg-line\">核查开篇是否快速交代核心结论。<\/div>"}, {"layer": "E1", "group": "表达·入口", "name": "结构导览", "key": "roadmap_preview", "spec": "[0,1] · 占入口 32%", "val": "0.20", "health": "err", "src": "semantic", "srcLabel": "纯语义评定", "note": "开篇是否预告全文板块顺序与跳读入口。", "noteHtml": "<div class=\"wt-ldg-line\">开篇是否预告全文板块顺序与跳读入口。<\/div>"}, {"layer": "E1", "group": "表达·入口", "name": "目录跳读", "key": "heading_nav", "spec": "[0,1] · 占入口 28%", "val": "0.20", "health": "err", "src": "hybrid", "srcLabel": "脚本信号+折算", "note": "脚本统计 H1=0, H2=0；核查目录跳读性。", "noteHtml": "<div class=\"wt-ldg-line\">脚本统计 H1=0, H2=0<\/div><div class=\"wt-ldg-line\">核查目录跳读性。<\/div>"}, {"layer": "E2", "group": "表达·结构", "name": "格式统一", "key": "r_uniform", "spec": "[0,1] · 占结构 40%", "val": "0.50", "health": "err", "src": "hybrid", "srcLabel": "脚本信号+折算", "note": "结合并列子标签扫描与章节/表格/步骤格式统一核验。", "noteHtml": "<div class=\"wt-ldg-line\">结合并列子标签扫描与章节/表格/步骤格式统一核验。<\/div>"}, {"layer": "E2", "group": "表达·结构", "name": "逻辑连贯", "key": "r_coherence", "spec": "[0,1] · 占结构 40%", "val": "0.68", "health": "warn", "src": "semantic", "srcLabel": "纯语义评定", "note": "推进顺序、因果衔接、前后自洽与指代清晰（跨章重复统一归干货占比，不在此重复扣分）。", "noteHtml": "<div class=\"wt-ldg-line\">推进顺序、因果衔接、前后自洽与指代清晰（跨章重复统一归干货占比，不在此重复扣分）。<\/div>"}, {"layer": "E2", "group": "表达·结构", "name": "一节一事", "key": "r_one_job", "spec": "[0,1] · 占结构 20%", "val": "0.35", "health": "err", "src": "semantic", "srcLabel": "纯语义评定", "note": "每节是否聚焦单一主题，避免单章塞入过多不相关话题。", "noteHtml": "<div class=\"wt-ldg-line\">每节是否聚焦单一主题，避免单章塞入过多不相关话题。<\/div>"}, {"layer": "E3", "group": "表达·版面", "name": "文字墙率", "key": "r_wall", "spec": "[0,1] · 以 (1−文字墙率) 占版面 36%", "val": "1.00", "health": "err", "src": "auto", "srcLabel": "纯脚本直出", "note": "脚本去噪实测文字墙率 100.0%（越低越好，0% 满分）。", "noteHtml": "<div class=\"wt-ldg-line\">脚本去噪实测文字墙率 100.0%（越低越好，0% 满分）。<\/div>"}, {"layer": "E3", "group": "表达·版面", "name": "视觉锚点", "key": "s_anchor", "spec": "[0,1] · 占版面 24%", "val": "0.00", "health": "err", "src": "auto", "srcLabel": "纯脚本直出", "note": "脚本实测加粗密度 0.0%（健康区间 5%–28%）。", "noteHtml": "<div class=\"wt-ldg-line\">脚本实测加粗密度 0.0%（健康区间 5%–28%）。<\/div>"}, {"layer": "E3", "group": "表达·版面", "name": "版面密度", "key": "s_layout", "spec": "[0,1] · 占版面 24%", "val": "0.30", "health": "err", "src": "hybrid", "srcLabel": "脚本信号+折算", "note": "脚本实测首屏 603 字、表格均格 0.0 字、最长连续纯文本 603 字；核查呼吸感与视觉换气节奏。", "noteHtml": "<div class=\"wt-ldg-line\">脚本实测首屏 603 字、表格均格 0.0 字、最长连续纯文本 603 字<\/div><div class=\"wt-ldg-line\">核查呼吸感与视觉换气节奏。<\/div>"}, {"layer": "E3", "group": "表达·版面", "name": "图表实页", "key": "s_page", "spec": "[0,1] · 占版面 16%", "val": "0.65", "health": "warn", "src": "semantic", "srcLabel": "纯语义评定", "note": "视觉素材 4 项快检与原稿语义标色/空行留白保真度。", "noteHtml": "<div class=\"wt-ldg-line\">视觉素材 4 项快检与原稿语义标色/空行留白保真度。<\/div>"}, {"layer": "E4", "group": "表达·文字", "name": "例子从属", "key": "r_example_sub", "spec": "[0,1] · 占文字 30%", "val": "1.00", "health": "ok", "src": "hybrid", "srcLabel": "脚本信号+折算", "note": "结合例证占比信号核查例子是否简短从属观点、不抢戏。", "noteHtml": "<div class=\"wt-ldg-line\">结合例证占比信号核查例子是否简短从属观点、不抢戏。<\/div>"}, {"layer": "E4", "group": "表达·文字", "name": "句式流畅度", "key": "s_purity", "spec": "[0,1] · 占文字 40%", "val": "0.35", "health": "err", "src": "hybrid", "srcLabel": "脚本信号+折算", "note": "脚本检出句级解码/套话候选 1 处；专查单句多层嵌套、多重否定、汉字长数字与指代绕弯（整段废话注水唯一归干货占比）。", "noteHtml": "<div class=\"wt-ldg-line\">脚本检出句级解码/套话候选 1 处<\/div><div class=\"wt-ldg-line\">专查单句多层嵌套、多重否定、汉字长数字与指代绕弯（整段废话注水唯一归干货占比）。<\/div>"}, {"layer": "E4", "group": "表达·文字", "name": "术语易懂", "key": "r_term", "spec": "[0,1] · 占文字 30%", "val": "0.92", "health": "ok", "src": "hybrid", "srcLabel": "脚本信号+折算", "note": "结合生僻字/超纲词扫描核查专词首现处是否就地解释。", "noteHtml": "<div class=\"wt-ldg-line\">结合生僻字/超纲词扫描核查专词首现处是否就地解释。<\/div>"}];
+    function renderWtLedger(srcFilter) {
+      const rows = srcFilter === 'all'
+        ? wtLedger
+        : srcFilter === 'bottleneck'
+          ? wtLedger.filter(x => x.health === 'err')
+          : wtLedger.filter(x => x.src === srcFilter);
+      const clsMap = { auto: 'wt-pill', hybrid: 'wt-pill', semantic: 'wt-pill' };
+      const valMap = { ok: 'wt-val-pill wt-val-ok', warn: 'wt-val-pill wt-val-warn', err: 'wt-val-pill wt-val-err' };
+      document.getElementById('wt-ledger-body').innerHTML = rows.map(r => `
+        <tr>
+          <td class="wt-nowrap"><div class="wt-bold" style="color:var(--wt-ink)">${r.group} · ${r.name}</div><div class="wt-key-sub">${r.key}</div></td>
+          <td class="wt-xs wt-muted">${r.spec}</td>
+          <td class="wt-num"><span class="${valMap[r.health] || 'wt-val-pill'}">${r.val}</span></td>
+          <td class="wt-nowrap"><span class="${clsMap[r.src] || 'wt-pill'}">${r.srcLabel}</span></td>
+          <td class="wt-xs wt-ink2">${r.noteHtml || r.note}</td>
+        </tr>
+      `).join('');
+    }
+    renderWtLedger('all');
+    document.querySelectorAll('.wt-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.wt-tab-btn').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+        document.querySelectorAll('.wt-panel').forEach(p => { p.hidden = (p.id !== 'panel-' + btn.dataset.tab); });
+      });
+    });
+    document.querySelectorAll('.wt-spot-jump').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const probesTab = document.querySelector('.wt-tab-btn[data-tab="probes"]');
+        if (probesTab) probesTab.click();
+        const target = document.getElementById('spot-check-panel');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    document.querySelectorAll('.wt-ldg-flt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.wt-ldg-flt').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        renderWtLedger(btn.dataset.src);
+      });
+    });
+    document.querySelectorAll('.wt-rx-flt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.rx;
+        document.querySelectorAll('.wt-rx-flt').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        document.querySelectorAll('.wt-rx-group').forEach(g => {
+          g.hidden = (mode !== 'all' && g.dataset.rxGroup !== mode);
+        });
+      });
+    });
+    function toggleRxCard(card, forceCollapsed) {
+      const collapsed = typeof forceCollapsed === 'boolean' ? forceCollapsed : !card.classList.contains('wt-collapsed');
+      card.classList.toggle('wt-collapsed', collapsed);
+      const hd = card.querySelector('.wt-rx-hd');
+      if (hd) hd.setAttribute('aria-expanded', String(!collapsed));
+    }
+    document.querySelectorAll('.wt-rx-hd').forEach(hd => {
+      const card = hd.closest('.wt-rx-card');
+      hd.addEventListener('click', () => toggleRxCard(card));
+      hd.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleRxCard(card); }
+      });
+    });
+    const rxToggleBtn = document.getElementById('wt-rx-toggle-all');
+    if (rxToggleBtn) {
+      rxToggleBtn.addEventListener('click', () => {
+        const nextCollapsed = rxToggleBtn.dataset.collapsed !== 'true';
+        rxToggleBtn.dataset.collapsed = String(nextCollapsed);
+        rxToggleBtn.textContent = nextCollapsed
+          ? '展开全部详情'
+          : '折叠为清单视图';
+        document.querySelectorAll('.wt-rx-card').forEach(c => toggleRxCard(c, nextCollapsed));
+      });
+    }
+    document.querySelectorAll('.wt-sum-jump').forEach(link => {
+      link.addEventListener('click', e => {
+        const id = link.dataset.rxJump;
+        const card = id ? document.getElementById(id) : null;
+        if (!card) return;
+        e.preventDefault();
+        const actionTab = document.querySelector('.wt-tab-btn[data-tab="action"]');
+        if (actionTab) actionTab.click();
+        const grp = card.closest('.wt-rx-group');
+        if (grp && grp.hidden) {
+          const allFlt = document.querySelector('.wt-rx-flt[data-rx="all"]');
+          if (allFlt) allFlt.click();
+        }
+        toggleRxCard(card, false);
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('wt-rx-flash');
+        setTimeout(() => card.classList.remove('wt-rx-flash'), 1500);
+      });
+    });
+  </script>
+</body>
+</html>

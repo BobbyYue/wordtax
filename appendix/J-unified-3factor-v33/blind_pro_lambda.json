@@ -1,0 +1,66 @@
+{
+  "docs": {
+    "Fluff_01": {
+      "value_score": 34
+    },
+    "Fluff_02": {
+      "value_score": 19
+    },
+    "Fluff_03": {
+      "value_score": 11
+    },
+    "Fluff_04": {
+      "value_score": 67
+    },
+    "Fluff_05": {
+      "value_score": 93
+    },
+    "Fluff_06": {
+      "value_score": 46
+    },
+    "Fluff_07": {
+      "value_score": 10
+    },
+    "Fluff_08": {
+      "value_score": 65
+    },
+    "Fluff_09": {
+      "value_score": 95
+    },
+    "Fluff_10": {
+      "value_score": 27
+    },
+    "Fluff_11": {
+      "value_score": 81
+    },
+    "Fluff_12": {
+      "value_score": 83
+    },
+    "Fluff_13": {
+      "value_score": 26
+    },
+    "Fluff_14": {
+      "value_score": 48
+    },
+    "Fluff_15": {
+      "value_score": 18
+    },
+    "Fluff_16": {
+      "value_score": 35
+    }
+  },
+  "pairs": {
+    "FH2H_01": {
+      "winner": "B"
+    },
+    "FH2H_02": {
+      "winner": "B"
+    },
+    "FH2H_03": {
+      "winner": "B"
+    },
+    "FH2H_04": {
+      "winner": "A"
+    }
+  }
+}

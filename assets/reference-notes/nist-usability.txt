@@ -1,0 +1,7 @@
+Usability — NIST CSRC Glossary
+来源：https://csrc.nist.gov/glossary/term/Usability
+发布机构：NIST。
+核对时间：2026-11-02；证据范围：公开词条中的定义短引与摘要，不是ISO标准全文。
+原文短引：“effectiveness, efficiency, and satisfaction”；“specified context of use”。
+相关定义摘要：针对指定用户、目标和使用情境，评价有效性、效率及满意度。词条注明ISO 9241-11:2018的来源关系。
+项目适配：支持按读者任务及使用情境设计评价；不证明30秒、句长、字数或通过率等项目阈值由ISO规定，也不证明ISO全文已核验。

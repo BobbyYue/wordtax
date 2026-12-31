@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "version": "2.6.0",
+  "description": "Audience x Scenario (5 major x 22 sub-scenarios) deterministic routing table for content weights, cognitive transition ladder targets (B -> I -> R -> D), and conditional linguistic diagnostic lenses in WordTax v2.6.0.",
+  "audiences": {
+    "general": {
+      "label": "大众 / 跨背景读者",
+      "description": "不具备本文专业背景的普通读者（如科普、对外公告、客服/政策说明）。"
+    },
+    "peer": {
+      "label": "同行业 / 跨团队同事",
+      "description": "熟悉常见业务语境，但不一定了解本项目内部约定（如产品评审、业务方案、复盘）。"
+    },
+    "expert": {
+      "label": "同专业深度读者",
+      "description": "具备同等专业背景，容忍行业术语与客观技术被动（如架构 RFC、算法设计、学术论文）。"
+    },
+    "esl_or_youth": {
+      "label": "非母语 / 低龄分级读者",
+      "description": "对生僻字、超纲英文词与长音节句有明确识字与词汇门槛的读者。"
+    }
+  },
+  "scenarios": {
+    "decision": {
+      "label": "决策评审",
+      "label_en": "Decision & Review",
+      "core_action": "拍板取舍（做不做、选哪个、优先干什么、谁来改）",
+      "core_action_en": "Make a go/no-go, tradeoff, or remediation decision",
+      "target_rung": "D",
+      "default_baseline_zh": "默认读者已知当前业务背景与核心表象指标，尚不知背后的真实机制、替代解释以及改主意的边界条件。",
+      "default_baseline_en": "Assumes reader knows the routine context and headline metric, but lacks causal decomposition, alternative explanations, and decision reversal criteria.",
+      "description": "读者赶时间看结论、数字依据、风险边界与责任归属。"
+    },
+    "execution": {
+      "label": "操作执行",
+      "label_en": "Execution & Specification",
+      "core_action": "照着做不出错、直接开发测试或验收交付",
+      "core_action_en": "Implement, operate, or verify step-by-step without ambiguity",
+      "target_rung": "N/A",
+      "default_baseline_zh": "执行/规格类文档以零歧义操作步骤与异常分支为核心，不按认知新颖度考核跃迁阶梯。",
+      "default_baseline_en": "Execution specs and SOPs target zero-ambiguity procedures and exception handling rather than cognitive novelty.",
+      "description": "读者按步骤或规格照做，要求交互/流程、异常边界和验收标准无歧义。"
+    },
+    "comprehension": {
+      "label": "深度认知与科普",
+      "label_en": "Deep Dive & Comprehension",
+      "core_action": "搞懂复杂原理、带走反直觉的新认知",
+      "core_action_en": "Understand complex systems and gain non-obvious insight",
+      "target_rung": "R",
+      "default_baseline_zh": "默认读者具备一般常识或基础背景，尚不掌握本文拆解的核心机制、关键边界与可迁移原理。",
+      "default_baseline_en": "Assumes reader has general background knowledge, but does not yet grasp the core mechanism, limits, or transferable principles explained here.",
+      "description": "读者以理解原理或获得增量认知为目标，重视启发深度、扎实出处与适用局限。"
+    },
+    "persuasion": {
+      "label": "观点说服与提案",
+      "label_en": "Persuasion & Proposal",
+      "core_action": "认同立场、批准资源或达成合作",
+      "core_action_en": "Adopt a stance, approve resources, or win alignment",
+      "target_rung": "D",
+      "default_baseline_zh": "默认读者持中性或保留态度，尚未看到足以改变当前资源分配或立场的硬证据与取舍依据。",
+      "default_baseline_en": "Assumes a neutral or skeptical reader who has not yet seen decisive evidence, tradeoffs, or reversal conditions to change their stance or allocation.",
+      "description": "读者持保留态度或为外部受众，需要直击诉求的论证、硬核数据与反方边界回应。"
+    },
+    "aesthetic": {
+      "label": "文学与创意",
+      "label_en": "Literary & Creative",
+      "core_action": "获得情绪共鸣、画面感与审美体验",
+      "core_action_en": "Experience voice, rhythm, imagery, and narrative resonance",
+      "target_rung": "N/A",
+      "default_baseline_zh": "文学与创意作品以审美体验与情绪共鸣为目标，保持独立文学评价，不套用认知决策阶梯。",
+      "default_baseline_en": "Literary and creative writing targets aesthetic resonance rather than analytical decision ladders.",
+      "description": "注重声音、节奏、意象与留白，豁免工具文档的机械句式限制。"
+    }
+  },
+  "sub_scenarios": {
+    "biz_data_analysis": {
+      "scenario": "decision",
+      "label": "经营/异动数据分析",
+      "label_en": "Business & Anomaly Data Analysis",
+      "default_profile": "functional",
+      "default_audience": "peer",
+      "target_rung": "D",
+      "default_baseline_zh": "默认读者已看过本业务线常规看板指标，尚不知跨维度大盘参照、核心异动归因（如总量 vs 份额）以及先查哪一项的反转条件。",
+      "default_baseline_en": "Assumes reader saw routine dashboard headline metrics, but lacks cross-segment baselines, causal decomposition (e.g., volume vs. share), and prioritized next-step/reversal criteria.",
+      "routing_cue": "周月度经营复盘、大盘指标异动归因、漏斗诊断，文末需明确归因定性与排查/止损动作。"
+    },
+    "ab_experiment_review": {
+      "scenario": "decision",
+      "label": "AB 实验复盘与放量评审",
+      "label_en": "A/B Experiment & Launch Review",
+      "default_profile": "functional",
+      "default_audience": "peer",
+      "target_rung": "D",
+      "default_baseline_zh": "默认读者已知实验方案与核心指标方向，尚不知统计显著性、护栏代价、异质性归因及全量/回滚触发条件。",
+      "default_baseline_en": "Assumes reader knows the experiment setup and headline lift, but lacks statistical rigor, guardrail tradeoffs, mechanism breakdown, and ship/rollback thresholds.",
+      "routing_cue": "实验收益与护栏指标评估、显著性检验，明确给出全量/迭代/回滚结论。"
+    },
+    "proposal_prd": {
+      "scenario": "decision",
+      "label": "立项 PRD / 一页纸方向稿 / Roadmap",
+      "label_en": "Discovery PRD / One-Pager / Roadmap",
+      "default_profile": "functional",
+      "default_audience": "peer",
+      "routing_cue": "给老板或业务方评审方向：回答为什么做、预期收益、优先级取舍与立项范围。"
+    },
+    "tech_rfc_selection": {
+      "scenario": "decision",
+      "label": "技术方案选型评审（RFC / 买与自研对比）",
+      "label_en": "Technical RFC / Architecture Tradeoff",
+      "default_profile": "functional",
+      "default_audience": "expert",
+      "routing_cue": "多套架构/技术路线或供应商对比，聚焦成本、风险取舍与最终拍板路线。"
+    },
+    "incident_postmortem": {
+      "scenario": "decision",
+      "label": "线上事故复盘 / 项目复盘（Postmortem）",
+      "label_en": "Incident / Project Postmortem",
+      "default_profile": "functional",
+      "default_audience": "peer",
+      "routing_cue": "还原时间线、定性根因、评估影响面并落定整改责任人与截止时间。"
+    },
+    "exec_status_escalation": {
+      "scenario": "decision",
+      "label": "向上进展汇报 / 风险升级请示",
+      "label_en": "Executive Update / Risk Escalation",
+      "default_profile": "message",
+      "default_audience": "peer",
+      "routing_cue": "向管理层同步阶段进展、暴露阻塞风险并请示资源或方向决策。"
+    },
+    "delivery_prd_spec": {
+      "scenario": "execution",
+      "label": "研发交付级详细 PRD / 需求规格书",
+      "label_en": "Delivery-Ready PRD / Functional Spec",
+      "default_profile": "functional",
+      "default_audience": "peer",
+      "routing_cue": "交付研发与测试照图开发验收：≥50% 篇幅写交互流转、状态机、字段规则、异常兜底与验收标准。"
+    },
+    "api_tech_design": {
+      "scenario": "execution",
+      "label": "详细技术设计 / 接口文档（API Spec）",
+      "label_en": "Detailed Tech Design / API Spec",
+      "default_profile": "functional",
+      "default_audience": "expert",
+      "routing_cue": "定义数据结构、接口协议、错误码、限流/幂等/降级与回滚细节，供研发直接编码联调。"
+    },
+    "ops_sop_runbook": {
+      "scenario": "execution",
+      "label": "运维与业务 SOP / 应急预案 / Runbook",
+      "label_en": "Ops & Business SOP / Runbook",
+      "default_profile": "functional",
+      "default_audience": "peer",
+      "routing_cue": "按前置条件、逐步命令/操作、校验点与失败回滚编写，确保值班或操作员照做不出错。"
+    },
+    "policy_checklist": {
+      "scenario": "execution",
+      "label": "流程规范、红线制度与验收清单",
+      "label_en": "Policy / Guideline / Acceptance Checklist",
+      "default_profile": "functional",
+      "default_audience": "peer",
+      "routing_cue": "明确禁止/必做条款、适用边界、例外审批流程与逐条核查口径。"
+    },
+    "exploratory_research": {
+      "scenario": "comprehension",
+      "label": "探索性行业/竞品深度研报",
+      "label_en": "Exploratory Industry / Competitor Research",
+      "default_profile": "functional",
+      "default_audience": "peer",
+      "routing_cue": "暂无明确拍板动作，以深挖行业规律、竞品拆解或用户洞察刷新团队认知为核心目标。"
+    },
+    "tech_deep_dive": {
+      "scenario": "comprehension",
+      "label": "技术原理 / 模型能力 / 论文深度精读",
+      "label_en": "Technical Deep-Dive / Paper Walkthrough",
+      "default_profile": "functional",
+      "default_audience": "peer",
+      "routing_cue": "剖析工程架构、新模型机制或前沿论文，重视反直觉实证、负结果与一手出处。"
+    },
+    "team_explainer": {
+      "scenario": "comprehension",
+      "label": "跨团队业务科普 / 新人知识宣导",
+      "label_en": "Cross-Team Explainer / Onboarding Guide",
+      "default_profile": "functional",
+      "default_audience": "general",
+      "routing_cue": "面向跨背景同事或新人讲清业务概念与系统全貌，严防术语黑话与隐含前提。"
+    },
+    "methodology_tutorial": {
+      "scenario": "comprehension",
+      "label": "方法论沉淀 / 概念指南 / 教学教程",
+      "label_en": "Methodology / Concept Guide / Tutorial",
+      "default_profile": "functional",
+      "default_audience": "general",
+      "routing_cue": "系统沉淀通用框架、分析方法或教学指南，强调原理通透与适用边界诚实。"
+    },
+    "resource_pitch": {
+      "scenario": "persuasion",
+      "label": "向上争取预算/人力的商业提案（Pitch）",
+      "label_en": "Resource / Budget Pitch & Business Case",
+      "default_profile": "functional",
+      "default_audience": "peer",
+      "routing_cue": "带着明确诉求争取编制、预算或战略投入，需算清 ROI 并主动化解反方顾虑。"
+    },
+    "pr_announcement": {
+      "scenario": "persuasion",
+      "label": "对外传播稿（发布会 / PR / 危机声明 / 政策解读）",
+      "label_en": "PR / Launch Announcement / Policy Note",
+      "default_profile": "creative",
+      "default_audience": "general",
+      "target_rung": "R",
+      "default_baseline_zh": "默认受众尚未了解本次发布或事件全貌，需要清晰事实与可信解释（未必涉及内部资源拍板）。",
+      "default_baseline_en": "Assumes external readers lack full facts and credible explanation of the announcement or policy change.",
+      "routing_cue": "面向公众、媒体或客户发布产品、立场与回应，要求表达顺畅、立意鲜明且无官僚腔。"
+    },
+    "opinion_essay": {
+      "scenario": "persuasion",
+      "label": "行业观点专栏 / 公众号深度评论 / 公开信",
+      "label_en": "Opinion Column / Op-Ed / Open Letter",
+      "default_profile": "creative",
+      "default_audience": "general",
+      "target_rung": "R",
+      "default_baseline_zh": "默认读者熟悉行业常见表象观点，尚未看到本文提出的独特归因视角、反例证伪与边界限定。",
+      "default_baseline_en": "Assumes readers know mainstream industry takes, but have not seen the author's distinct mechanism, counterexamples, and scope limits.",
+      "routing_cue": "输出独立判断与鲜明主张，经得起换主语测试，兼顾洞察深度与论证说服力。"
+    },
+    "client_solution_proposal": {
+      "scenario": "persuasion",
+      "label": "面向 B 端客户的合作/投标方案书",
+      "label_en": "B2B Client Solution / RFP Proposal",
+      "default_profile": "functional",
+      "default_audience": "peer",
+      "routing_cue": "紧扣客户痛点与招投标必答项，给出可验证案例数据与差异化价值主张。"
+    },
+    "fiction_essay": {
+      "scenario": "aesthetic",
+      "label": "小说、散文与文学随笔",
+      "label_en": "Fiction, Literary Essay & Prose",
+      "default_profile": "literary",
+      "default_audience": "general",
+      "routing_cue": "追求叙事张力、声音质感、意象与留白，豁免工具文档版面与被动句机械限制。"
+    },
+    "nonfiction_profile": {
+      "scenario": "aesthetic",
+      "label": "纪实人物特写与传记稿",
+      "label_en": "Nonfiction Feature & Profile",
+      "default_profile": "literary",
+      "default_audience": "general",
+      "routing_cue": "基于真实细节刻画人物与时代切片，兼顾事实准确与文学现场感。"
+    },
+    "creative_campaign": {
+      "scenario": "aesthetic",
+      "label": "品牌叙事脚本与活动创意文案",
+      "label_en": "Brand Narrative Script & Campaign Copy",
+      "default_profile": "creative",
+      "default_audience": "general",
+      "routing_cue": "以情绪洞察、创意钩子和记忆点驱动共鸣与传播。"
+    },
+    "keynote_speech": {
+      "scenario": "aesthetic",
+      "label": "演讲致辞与角色对白",
+      "label_en": "Keynote Speech & Character Dialogue",
+      "default_profile": "literary",
+      "default_audience": "general",
+      "routing_cue": "重口语节奏、情绪递进与听觉感染力，优先听感而非表格化扫读。"
+    }
+  },
+  "disambiguation_rules": [
+    {
+      "doc_type": "数据分析",
+      "rules": [
+        {"when": "回答异动归因、实验放量或经营排查动作", "sub_scenario": "biz_data_analysis", "scenario": "decision"},
+        {"when": "纯机会探索或专题洞察，无明确拍板动作", "sub_scenario": "exploratory_research", "scenario": "comprehension"},
+        {"when": "拿数据向反方争取预算、人力或合作立项", "sub_scenario": "resource_pitch", "scenario": "persuasion"}
+      ]
+    },
+    {
+      "doc_type": "PRD",
+      "rules": [
+        {"when": "一页纸立项/方向评审，聚焦为什么做与收益取舍", "sub_scenario": "proposal_prd", "scenario": "decision"},
+        {"when": "研发交付级详细 PRD（≥50% 篇幅为交互、状态机、异常与验收）", "sub_scenario": "delivery_prd_spec", "scenario": "execution"},
+        {"when": "全量混合型 PRD：过立项会选 decision，过技术评审或未指定按主体占比选 execution", "sub_scenario": "delivery_prd_spec", "scenario": "execution"}
+      ]
+    },
+    {
+      "doc_type": "技术文档",
+      "rules": [
+        {"when": "多方案选型对比 RFC / 架构评审", "sub_scenario": "tech_rfc_selection", "scenario": "decision"},
+        {"when": "详细设计 / API 规格 / 运维 Runbook", "sub_scenario": "api_tech_design", "scenario": "execution"},
+        {"when": "架构原理分享 / 外部工程博客精读", "sub_scenario": "tech_deep_dive", "scenario": "comprehension"}
+      ]
+    },
+    {
+      "doc_type": "复盘文档",
+      "rules": [
+        {"when": "线上事故复盘、实验复盘、项目复盘（定根因+落整改）", "sub_scenario": "incident_postmortem", "scenario": "decision"},
+        {"when": "纯行业或产品方法论复盘沉淀", "sub_scenario": "methodology_tutorial", "scenario": "comprehension"}
+      ]
+    }
+  ],
+  "defaults_by_profile": {
+    "functional": {"audience": "peer", "scenario": "decision"},
+    "message": {"audience": "peer", "scenario": "decision"},
+    "creative": {"audience": "general", "scenario": "persuasion"},
+    "literary": {"audience": "general", "scenario": "aesthetic"}
+  },
+  "lenses": {
+    "lexical_accessibility": {
+      "label": "生僻词检测（zh_char / en_word / FRE）",
+      "feeds_into": "E4.r_term",
+      "legacy_ids": ["zh_char", "en_word", "readability"],
+      "activate_when": {
+        "audiences": ["general", "esl_or_youth"],
+        "scenarios": ["comprehension"]
+      },
+      "suppress_when": {
+        "audiences": ["expert"],
+        "profiles": ["literary"]
+      },
+      "suppress_reason": "目标读者为专业同行或文学读者：专业术语与文学用字受保护，不以通用基础字表/FRE 误报。"
+    },
+    "responsibility_voice": {
+      "label": "缺少责任人的被动句检测（voice）",
+      "feeds_into": "C_decision.s_action",
+      "legacy_ids": ["voice"],
+      "activate_when": {
+        "scenarios": ["decision", "execution", "persuasion"]
+      },
+      "suppress_when": {
+        "profiles": ["literary"],
+        "scenarios": ["aesthetic"]
+      },
+      "expert_note": "专业文档保护客观系统状态被动（如“缓存被自动回收”），仅排查隐去行动责任人的句子。",
+      "suppress_reason": "文学/审美场景允许自由语态与隐含主语，关闭责任主体被动检查。"
+    },
+    "modifier_chain_hotspots": {
+      "label": "句级解码卡点检测（syntax_traps / modifier_chains）",
+      "feeds_into": "E4.s_syntax",
+      "legacy_ids": ["function_words", "modifier_chains", "syntax_traps"],
+      "activate_when": {
+        "scenarios": ["comprehension", "persuasion", "decision", "execution"]
+      },
+      "suppress_when": {
+        "profiles": ["literary"],
+        "scenarios": ["aesthetic"]
+      },
+      "suppress_reason": "文学/审美场景允许长定语与特定节奏排比，关闭局部修饰链告警。"
+    }
+  }
+}

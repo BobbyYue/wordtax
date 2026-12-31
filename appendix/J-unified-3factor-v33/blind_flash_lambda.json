@@ -1,0 +1,82 @@
+{
+  "docs": {
+    "Fluff_01": {
+      "value_score": 35,
+      "note": "Brief and free of heavy boilerplate, but lacks pricing tiers, revenue impact, elasticity evidence, and actionable thresholds needed to make a decision."
+    },
+    "Fluff_02": {
+      "value_score": 20,
+      "note": "Purely generic qualitative remarks on yield and scale with no capex numbers or gates, padded with multiple paragraphs of corporate clichés."
+    },
+    "Fluff_03": {
+      "value_score": 12,
+      "note": "Contains zero actionable numbers, yield targets, or investment gates while burying the reader under 15 paragraphs of repetitive boilerplate."
+    },
+    "Fluff_04": {
+      "value_score": 68,
+      "note": "Delivers strong decision substance—6.8亿元 hold, 3,200万元 mod ROI, 12万-cell defect split, 88% gate, and fallback—but 10 filler paragraphs dilute reading efficiency."
+    },
+    "Fluff_05": {
+      "value_score": 94,
+      "note": "Crisp, zero-fluff decision memo with exact tier pricing (+18% vs 0%), +1,420万元 ARR target, churn/conversion evidence, margin inversion math, and rollback triggers."
+    },
+    "Fluff_06": {
+      "value_score": 50,
+      "note": "Retains the full quantitative pricing case and rollback boundaries, yet buries them inside 21 paragraphs of repetitive corporate slogans that severely waste executive time."
+    },
+    "Fluff_07": {
+      "value_score": 12,
+      "note": "Offers only vague directional platitudes without pricing figures, elasticity data, or milestones, heavily bloated by 15 paragraphs of empty rhetoric."
+    },
+    "Fluff_08": {
+      "value_score": 67,
+      "note": "Contains concrete SaaS pricing tiers, empirical NDR/conversion proof, and rollback gates, though 10 paragraphs of corporate padding noticeably slow extraction."
+    },
+    "Fluff_09": {
+      "value_score": 95,
+      "note": "Exemplary zero-fluff capital allocation memo with clear 6.8亿元 capex gate, 3,200万元改造 ROI, unit-cost breakeven (0.68 to 0.52元/Wh), and dated fallback criteria."
+    },
+    "Fluff_10": {
+      "value_score": 27,
+      "note": "Lacks concrete yield, cost, or investment figures to guide the Phase 2 decision, compounded by several paragraphs of generic boilerplate."
+    },
+    "Fluff_11": {
+      "value_score": 82,
+      "note": "Provides the full quantitative pricing recommendation, cost-inversion evidence, and rollback gates with only light (4-paragraph) boilerplate overhead."
+    },
+    "Fluff_12": {
+      "value_score": 83,
+      "note": "Packs rigorous yield-loss breakdown, unit-cost breakeven math, and investment gates, with minor friction from 4 scattered boilerplate paragraphs."
+    },
+    "Fluff_13": {
+      "value_score": 28,
+      "note": "Fails to specify any pricing percentages, ARR impact, or empirical evidence, while adding 3 paragraphs of generic corporate filler."
+    },
+    "Fluff_14": {
+      "value_score": 51,
+      "note": "Includes high-value capex gates, teardown math, and ceramic fallback rules, but wraps them in 21 paragraphs of tedious boilerplate."
+    },
+    "Fluff_15": {
+      "value_score": 20,
+      "note": "Offers only generic observations on customer segments and alignment with zero decision metrics, inflated by 7 paragraphs of corporate clichés."
+    },
+    "Fluff_16": {
+      "value_score": 34,
+      "note": "Concise without extra padding, yet completely unactionable for a Phase 2 capex decision due to missing yield numbers, cost math, and go/no-go thresholds."
+    }
+  },
+  "pairs": {
+    "FH2H_01": {
+      "winner": "B"
+    },
+    "FH2H_02": {
+      "winner": "B"
+    },
+    "FH2H_03": {
+      "winner": "B"
+    },
+    "FH2H_04": {
+      "winner": "A"
+    }
+  }
+}

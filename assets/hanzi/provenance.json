@@ -1,0 +1,15 @@
+{
+  "standard_edition": "2013",
+  "unicode_version": "17.0.0",
+  "source": "https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip",
+  "archive_sha256": "f7a48b2b545acfaa77b2d607ae28747404ce02baefee16396c5d2d7a8ef34b5e",
+  "table_sha256": "52d84065f94939ef975b617bae39fe241c5a1b42681f02e0485e7817b9875178",
+  "property": "kTGH",
+  "entry_count": 8105,
+  "level_counts": [
+    3500,
+    3000,
+    1605
+  ],
+  "method": "Exact 2013 kTGH sequential mapping; not OCR and not kTGHZ2013 dictionary page numbers"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "WordTax（表达税）"
+  short_description: "按读者任务给内容评分，说明原文依据、阅读障碍与优先修改方向"
+  default_prompt: "使用 $wordtax 给这份内容评分，指出值得保留的长处、影响阅读的问题和优先改法。"

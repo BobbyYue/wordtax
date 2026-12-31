@@ -1,0 +1,54 @@
+{
+  "wordlists": {
+    "zh_char": {
+      "builtin": "tgh-2013-level1",
+      "audience": "通用现代中文读者；专业、古典、繁体与人名用字仅提示复核",
+      "permission_basis": "通用规范汉字表2013；Unicode Unihan 映射及原许可保留"
+    },
+    "en_word": {
+      "path": "../assets/language/ngsl-1.2-research-and-supplement.txt",
+      "sha256": "ea9520c0ef9fd09c9d6824982a4bf9f45a55cc27d18c3a8c3d34554cd04265f0",
+      "version": "NGSL 1.2 research wordforms + official supplemental headwords",
+      "audience": "通用英文；不把专业术语、变体和人名的表外状态解释成生僻",
+      "permission_basis": "CC BY-SA 4.0；保留署名、许可及合并说明",
+      "notice": "../assets/language/NGSL-NOTICE.txt",
+      "replaces": "未取得完整且授权可冻结的 Oxford 5000 词表；不沿用其范围或阈值",
+      "source": "https://www.newgeneralservicelist.com/new-general-service-list",
+      "license": "CC BY-SA 4.0",
+      "attribution": "NGSL 1.2 by Charles Browne, Brent Culligan and Joseph Phillips; research wordforms and supplementary headwords combined."
+    }
+  },
+  "tokenizer": {"name": "jieba", "version": "0.42.1"},
+  "english_pos": {
+    "provider": "nltk_perceptron",
+    "package_version": "3.9.2",
+    "path": "../assets/language/nltk-averaged-perceptron-tagger-eng.zip",
+    "sha256": "6025f530624335c67d6547d44757b357b4e79bae030a0383e9887a92c1718f0b",
+    "version": "NLTK 3.9.2 averaged_perceptron_tagger_eng (JSON, SHA-256 6025f530)",
+    "source": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/taggers/averaged_perceptron_tagger_eng.zip",
+    "license": "MIT",
+    "notice": "../assets/language/NLTK-MODEL-LICENSE.txt"
+  },
+  "frequencies": {
+    "zh_words": {
+      "provider": "wordfreq",
+      "version": "3.1.1",
+      "language": "zh",
+      "wordlist": "large",
+      "low_below": 3,
+      "threshold_basis": "Zipf < 3 即每百万词低于约 1 次，作为通用初筛起点；不是质量线",
+      "audience": "通用现代中文；内部术语和文体特征需复核",
+      "permission_basis": "本地使用官方分发库；保留随包的数据许可及署名，不随 Skill 重发整库",
+      "replaces": "未取得完整可冻结的现代汉语常用词表草案；频率分母与表外率不等价"
+    }
+  },
+  "syllables": {
+    "provider": "cmudict",
+    "path": "../assets/language/cmudict-1.1.3.dict.gz",
+    "sha256": "976a6230a1be9212b58667c322664e4db9db047dbde064d1952ea5d67a3d9e3d",
+    "version": "CMUdict data from release 1.1.3",
+    "source": "https://pypi.org/project/cmudict/1.1.3/",
+    "license": "CMUdict data license (BSD-style)",
+    "notice": "../assets/language/CMUDICT-LICENSE.txt"
+  }
+}

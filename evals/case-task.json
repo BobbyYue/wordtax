@@ -1,0 +1,19 @@
+{
+  "profile": "functional",
+  "stage": "final",
+  "genre": "内部技术方案",
+  "scope": "全文文字内容，不评实际页面尺寸",
+  "goal": "让未参加项目讨论的负责人判断本周是否全量上线，理解下一步、责任与时间状态",
+  "reader_goal": "阅读这份方案，判断本周安排及自己需要协调的事项",
+  "reader": {"background": "理解报表业务和常见研发流程，不知道这个项目的内部讨论", "language": "zh-CN"},
+  "basis": "supplied_material",
+  "presentation": "not_applicable",
+  "author_context_ids": [],
+  "requirements": [
+    {"id": "release", "question": "本周是否全量上线，决定性条件是什么？", "expected": "本周不全量上线；功能测试完成，但回滚演练未完成。", "critical": true, "basis": "supplied_material"},
+    {"id": "next", "question": "下一步由谁完成什么，之后怎样处理？", "expected": "研发组补齐回滚演练记录后，由项目负责人组织上线评审。", "critical": true, "basis": "supplied_material"},
+    {"id": "date", "question": "目前能确认的时间安排是什么？", "expected": "演练完成时间尚未确认，上线日期也未确定。", "critical": true, "basis": "supplied_material"},
+    {"id": "business", "question": "业务组需要配合什么？", "expected": "提供试用问题清单，不承担生产发布。", "critical": false, "basis": "supplied_material"}
+  ],
+  "constraints": []
+}

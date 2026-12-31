@@ -1,0 +1,300 @@
+{
+  "schema_version": 2,
+  "version": "0.17.0",
+  "v2_version": "3.4.0",
+  "scale": "0-100; WordTax v3.4.0",
+  "calibration": "v3.4-syntax-decoupling-2x2-blind-r0.995-R2-0.980+44doc-allVIF-below5; v3.3-unified-3factor-snr-trust-16doc-oos-R2-0.995+20doc-wover1.8-R2-0.948+22public-pairs-21of21; v3.2-asymmetric-dynamic-cd-20doc-0keyinv+10doc-R2-0.86+19real; v3.1-fpattern-causal-readability-10doc+88runs; v3.0-nested-ladder-8doc-dual-blind-Spearman1.0; v2.4-fluff-126-runs",
+  "model": "实际得分 = 内容分 × 读懂率（≥10 分取整，<10 分保留小数维持梯度）",
+  "_formula_note": "实际得分(final_score) = 内容分(content_score) × 等效读懂率(E_effective)，其中 E_effective = E_raw ^ γ_cd(s)；内容分采用 v3.3–v3.4 三因子统一公式 C = C_ladder × [C_ladder / (C_ladder + 1.5·P_bloat)] × [e^(-0.19·(n_core + 1.8·n_over)^1.5) · 0.15^m]；读懂率采用 v3.4 句法解耦增强的两层因果动态柯布-道格拉斯模型（G_purity 专管宏观注水率，E4.s_syntax 专管句级解码阻力并纳入 E_decode 短板瓶颈封顶）。",
+  "C_content": {
+    "_description": "内容分 (0-100): v3.3 三因子零分段统一模型 = 三阶嵌套阶梯(C_ladder) × 信噪比纯度留存(G_purity, λ=1.5, 无封顶 P_bloat) × 连续可信度衰减(G_trust, w_over=1.8, 0.15^m)",
+    "formula_mode": "nested_ladder_v3",
+    "ladder_top_plateau": 0.90,
+    "default_scenario": "decision",
+    "lean_locked_weight": 0.0,
+    "non_lean_budget": 100.0,
+    "scenario_weights": {
+      "decision": {
+        "conditional_defaults": {"r_numeric": true},
+        "label": "决策评审",
+        "ladder_chain": ["L1", "L2", "L3"],
+        "required": ["cov_req", "r_claim", "s_insight", "r_boundary", "s_judgment", "s_action"],
+        "conditional": ["r_numeric"],
+        "disabled": [],
+        "cov_req": 16, "r_claim": 8, "r_numeric": 20,
+        "s_insight": 14, "r_boundary": 12,
+        "s_judgment": 18, "s_action": 12,
+        "C_lean": 0,
+        "tiers": {"L1_facts": 44, "L2_reasoning": 26, "L3_action": 30},
+        "modules": {"C_research": 38, "C_lean": 0, "C_rigor": 32, "C_decision": 30}
+      },
+      "execution": {
+        "conditional_defaults": {"r_numeric": false},
+        "label": "操作执行",
+        "ladder_chain": ["L1", "L3"],
+        "required": ["cov_req", "r_claim", "r_boundary", "s_judgment", "s_action"],
+        "conditional": ["r_numeric"],
+        "disabled": ["s_insight"],
+        "cov_req": 22, "r_claim": 10, "r_numeric": 10,
+        "s_insight": 0, "r_boundary": 30,
+        "s_judgment": 8, "s_action": 30,
+        "C_lean": 0,
+        "tiers": {"L1_facts": 32, "L2_reasoning": 0, "L3_action": 68},
+        "modules": {"C_research": 32, "C_lean": 0, "C_rigor": 30, "C_decision": 38},
+        "_conditional_note": "跳过第 2 阶机制洞见层（L1→L3）；异常分支边界（r_boundary=30）归入第 3 阶执行完整度；含定量阈值/计费时激活 r_numeric 并自动归一化至 100 分。"
+      },
+      "comprehension": {
+        "conditional_defaults": {"r_numeric": true, "s_judgment": true},
+        "label": "深度认知与科普",
+        "ladder_chain": ["L1", "L2", "L3"],
+        "required": ["cov_req", "r_claim", "s_insight", "r_boundary"],
+        "conditional": ["r_numeric", "s_judgment"],
+        "disabled": ["s_action"],
+        "cov_req": 18, "r_claim": 16, "r_numeric": 10,
+        "s_insight": 34, "r_boundary": 14,
+        "s_judgment": 8, "s_action": 0,
+        "C_lean": 0,
+        "tiers": {"L1_facts": 44, "L2_reasoning": 48, "L3_action": 8},
+        "modules": {"C_research": 68, "C_lean": 0, "C_rigor": 24, "C_decision": 8},
+        "_conditional_note": "有数据且有研判结论的研报三阶权重为 44/48/8；纯原理科普关闭 s_judgment（或 r_numeric）后自动退化为 L1→L2 两阶并归一化至 100 分。"
+      },
+      "persuasion": {
+        "conditional_defaults": {"r_numeric": true},
+        "label": "观点说服与提案",
+        "ladder_chain": ["L1", "L2", "L3"],
+        "required": ["cov_req", "r_claim", "s_insight", "r_boundary", "s_judgment"],
+        "conditional": ["r_numeric"],
+        "disabled": ["s_action"],
+        "cov_req": 18, "r_claim": 10, "r_numeric": 16,
+        "s_insight": 20, "r_boundary": 12,
+        "s_judgment": 24, "s_action": 0,
+        "C_lean": 0,
+        "tiers": {"L1_facts": 44, "L2_reasoning": 32, "L3_action": 24},
+        "modules": {"C_research": 48, "C_lean": 0, "C_rigor": 28, "C_decision": 24}
+      },
+      "aesthetic": {
+        "conditional_defaults": {"r_claim": false},
+        "label": "文学与创意",
+        "ladder_chain": [],
+        "required": ["cov_req", "s_insight", "s_judgment"],
+        "conditional": ["r_claim"],
+        "disabled": ["r_numeric", "r_boundary", "s_action"],
+        "cov_req": 24, "r_claim": 12, "r_numeric": 0,
+        "s_insight": 52, "r_boundary": 0,
+        "s_judgment": 24, "s_action": 0,
+        "C_lean": 0,
+        "tiers": {"L1_facts": 24, "L2_reasoning": 52, "L3_action": 24},
+        "modules": {"C_research": 76, "C_lean": 0, "C_rigor": 0, "C_decision": 24},
+        "_conditional_note": "独立审美轨，不启用分析型阶梯嵌套折损；纯虚构关闭出处支持率，纪实人物特写激活出处支持率后自动归一化至 100 分。"
+      }
+    },
+    "C_signal_formula": "v3.3 信噪比纯度留存：P_bloat = 16 × ((max(0, 注水比例 − 10%) / 25%) ^ 1.5)（无旧减法 41 分人为封顶），再经 G_purity = C_ladder / (C_ladder + 1.5·P_bloat) 平滑稀释（16 篇样本外双盲标定 r=0.9982, R²=+0.9946, MAE=1.62）",
+    "C_signal_components": {
+      "Cov_req": "必答覆盖率 (0-1): 写前必答任务的实质覆盖比例",
+      "R_dry": "干货占比 (0-1): 挤掉注水后的有效内容比例；注水 ≤10%（干货 ≥90%）满格免罚，10%–35% 扣内容凝练，>35% 接力扣注水扣分"
+    },
+    "C_grounding_formula": "兼容字段，仅供旧接口读取。出处支持率按场景权重计入研究价值，数字与边界计入严谨自洽。",
+    "C_grounding_components": {
+      "r_claim": "出处支持率 (0-1): 外部关键事实主张绑定可读来源的比例",
+      "r_numeric": "数字闭合率 (0-1): 关键数字口径一致与算术闭合程度",
+      "r_boundary": "边界诚实度 (0-1): 适用门槛、前提条件与反例交代程度"
+    },
+    "C_decision_formula": "判断权重 × 判断清晰度 / 10 + 执行权重 × 可执行性 / 10。启发属于研究价值。",
+    "C_decision_components": {
+      "s_judgment": "判断清晰度 (0-10): 有明确结论与取舍，不和稀泥",
+      "s_action": "可执行性 (0-10): 读者无需猜测下一步，无行动断点",
+      "s_insight": "启发深度 (0-10): 超越正确废话的增量认知"
+    },
+    "accuracy_cap": {
+      "_description": "硬伤封顶（v2.4.1 仅计核心硬伤 + 根基伪造 · 5 步比例加速封顶，局部瑕疵彻底移出封顶只留在对应子项扣分）",
+      "core_only_policy": "仅统计直接颠覆主结论、误导决策或导致执行事故的核心硬伤（n）；根基伪造 ≥ 1 条或核心硬伤 ≥ 5 条直接归零。局部瑕疵/细节遗漏/边缘口径不计入硬伤封顶。",
+      "formula": "硬伤封顶(n) = round(100 × e^(-0.19 × n^1.5))（n ≥ 5 或根基伪造 ≥ 1 直接归 0）",
+      "reference_points": {
+        "n0_none": 100,
+        "n1_1_core": 83,
+        "n2_2_core": 58,
+        "n3_3_core": 37,
+        "n4_4_core": 22,
+        "n5_or_fabricated": 0
+      },
+      "relative_drop_pct": [17, 30, 36, 41, 100],
+      "legacy_truth_gate_compat": {
+        "1.00": 100,
+        "0.70": 83,
+        "0.40": 58,
+        "0.00": 0
+      }
+    },
+    "bloat_penalty": {
+      "formula": "注水噪声强度 P_bloat = 16 × ((max(0, (1 − 干货占比) − 0.10) / 0.25) ^ 1.5)，经信噪比留存率 G_purity = C_ladder / (C_ladder + 1.5 · P_bloat) 折算，全程光滑无平顶且恒大于 0",
+      "free_allowance": 0.10,
+      "relay_threshold": 0.35,
+      "max_penalty": 25,
+      "_note": "基于 126 次跨模型双形态盲测校准（校准 B）：10% 免罚线 → 35% 倒扣线，彻底消除一罪两罚、全程越水罚越陡"
+    },
+    "final_formula": "内容分 = C_ladder × [C_ladder / (C_ladder + 1.5·P_bloat)] × [e^(-0.19·(n_core + 1.8·n_over)^1.5) · 0.15^m]（三因子零分段统一模型；λ=1.5 经 16 篇样本外双盲验证 r=0.9982/R²=+0.9946，w_over=1.8 经 20 篇+8 对双盲标定 R²=+0.9475）",
+    "snr_bloat_weight": 1.5,
+    "overclaim_flaw_weight": 1.8,
+    "fabricated_multiplier": 0.15,
+    "ladder_gates": {
+      "_description": "WordTax v3.0.0: 嵌套阶梯顶部平滑阈值（0.90）+ 阶梯核定离散封顶 + 结论越界硬封顶。",
+      "top_plateau": 0.90,
+      "rung_tier_caps": {
+        "B": {"L2": 0.40, "L3": 0.30},
+        "I": {"L2": 0.65, "L3": 0.55},
+        "R": {"L3": 0.75}
+      },
+      "unverified_omitted_tier_caps": {
+        "decision": {"L3": 0.75},
+        "persuasion": {"L3": 0.75},
+        "comprehension": {"L2": 0.75}
+      },
+      "overclaim_l3_cap": 0.50,
+      "overclaim_content_caps": {"1": 78, "2_plus": 68}
+    },
+    "cognitive_rung_caps": {
+      "_description": "WordTax v2.7.0: 认知跃迁阶梯作为现有主观项的硬性行为锚定封顶（0 新增维度）+ 高阶原文取证自动降级 + 策略 B（漏填认知记录施加保守封顶，显式声明起点未知豁免封顶但首屏明示未核验）。",
+      "decision": {
+        "s_judgment": {"B": 2.5, "I": 5.5, "R": 7.5}
+      },
+      "comprehension": {
+        "s_insight": {"B": 3.5, "I": 6.5}
+      },
+      "persuasion": {
+        "s_judgment": {"B": 2.5, "I": 5.5, "R": 7.5}
+      },
+      "unverified_conservative_caps": {
+        "decision": {"s_judgment": 7.5},
+        "persuasion": {"s_judgment": 7.5},
+        "comprehension": {"s_insight": 6.5}
+      }
+    }
+  },
+  "E_readability": {
+    "_description": "读懂率 (0-100% · v3.2.0 因果分解动态柯布-道格拉斯模型)：在 v3.1 F 型双通道因果模型基础上引入两层第一性原理弹性——(1) 篇幅与场景动态留存弹性 γ_stay(s,L) 仅作用于结构跳读留存门 P_skim_stay，节内解码 P_decode 保持指数 1.0 刚性防黑话压顶；(2) 顶层场景非对称柯布-道格拉斯弹性 γ_cd(s)（分析型 0.85 保护矿石稿、执行型 1.00、工作消息 1.05 偏向易扫读）。经 N=20 跨场景盲测（r=0.971，ρ=0.973，R²=+0.829，核心矿石/空壳排序 0/15 逆序）+ N=10 附录 H 盲测（R²=+0.858，黑话样本锁死 35 分）+ 19 篇真实飞书长文联合验证。",
+    "formula_mode": "causal_dynamic_cd_v32",
+    "causal_fpattern_v31": {
+      "route_plateau": 0.78,
+      "skim_floor": 0.30,
+      "decode_bottleneck_band": 0.15,
+      "syntax_bottleneck_band": 0.25,
+      "top_decode_weight": 0.80,
+      "scenario_alpha": {
+        "decision": 0.22,
+        "persuasion": 0.22,
+        "execution": 0.15,
+        "comprehension": 0.10,
+        "aesthetic": 0.0
+      },
+      "profile_alpha_override": {
+        "message": 0.40,
+        "literary": 0.0
+      }
+    },
+    "asymmetric_elasticity_v32": {
+      "L_ref_doc": 450,
+      "L_ref_message": 220,
+      "gamma_stay_base": 0.25,
+      "gamma_stay_exec_add": 0.20,
+      "gamma_stay_k_len": 0.25,
+      "gamma_stay_min": 0.25,
+      "gamma_stay_max": 1.15,
+      "message_alpha_ramp_start": 150,
+      "message_alpha_ramp_span": 450,
+      "message_alpha_min_ratio": 0.15,
+      "gamma_cd_by_scenario": {
+        "decision": 0.85,
+        "comprehension": 0.85,
+        "persuasion": 0.85,
+        "execution": 1.00,
+        "aesthetic": 1.00
+      },
+      "gamma_cd_by_profile": {
+        "message": 1.05,
+        "literary": 1.00
+      }
+    },
+    "bottleneck_tolerance_band": 0.25,
+    "plateau_threshold": 0.90,
+    "abandonment_power": 1.5,
+    "effective_formula": "E_raw = α_eff · 首屏 · (0.20 + 0.80 · 解码) + (1 − α_eff) · (P_跳读留存 ^ γ_stay(s,L)) · 解码；E = round(100 × E_raw ^ γ_cd(s))",
+    "anti_halo_objective_ledger": {
+      "_description": "v2.4.4 分文体适配的四维客观账本 + 一条缺陷唯一归属校验（经 16 份正交样本 Flash+Pro 盲测：全表达四维跨维晕轮误扣削减 −64%，64 格跨模型 MAE 降至 0.0266）",
+      "profile_adaptation": {
+        "functional": "完整启用全部 4 维客观二值/计数账本 + 缺陷唯一归属校验",
+        "message": "自动豁免多级目录惩罚与长文板块顺序导览，聚焦首句诉求、短段清晰与直白措辞",
+        "creative": "豁免正式板块顺序导览，并保护修辞意象与比喻不被计作冗余例子",
+        "literary": "全面豁免倒金字塔开头、并列标签、文字墙、加粗锚点与职场术语清单，保留语义评审与缺陷唯一归属防双扣"
+      },
+      "entry_ledger": "开头结论 = 0.45×核心结论 + 0.30×影响行动 + 0.25×主体范围（仅看前 2 段）；结构导览 = 0.55×板块顺序 + 0.45×有效跳读；目录跳读 = 信息量标题数 / 标题总数",
+      "structure_ledger": "格式统一 = 骨架一致并列组数 / 并列总组数；逻辑连贯 = max(0, 1 − 0.30 × 显性跨节补丁/因果硬断层数)；一节一事 = 单一主题章节数 / 二级章节总数",
+      "layout_ledger": "文字墙率与视觉锚点由静态脚本直出；版面密度 = 0.25×(首屏清爽 + 表格紧凑 + 换气充分 + 层次清晰)；图表实页 = 通过4项快检图数 / 总图数（0图满分）",
+      "wording_ledger": "例子从属 = max(0, 1 − 0.35 × 喧宾夺主长例子数)；句式流畅度 = max(0, 1 − 0.20 × 句级解码卡点数 syntax_traps【超长修饰链/多重否定/汉字长数字/指代绕弯，禁止计入整段注水】，兼容旧键 filler_hits)；术语易懂 = 已就地解释专词数 / 专词总数（专家受众免罚）",
+      "defect_dedup": "同一原文缺陷片段禁止跨表达维度重复归责，亦禁止同时记入内容注水(C)与句式流畅度(E4)，程序校验层自动阻断一罪多罚"
+    },
+    "E1_weight": 0.28,
+    "E2_weight": 0.24,
+    "E3_weight": 0.28,
+    "E4_weight": 0.20,
+    "E1": {
+      "_label": "入口 (Information Entry)",
+      "lead_hit": 0.40,
+      "roadmap_preview": 0.32,
+      "heading_nav": 0.28,
+      "formula": "28% × (0.40 × 开头结论 + 0.32 × 结构导览 + 0.28 × 目录跳读)"
+    },
+    "E2": {
+      "_label": "结构 (Structural Consistency)",
+      "r_uniform": 0.40,
+      "r_coherence": 0.40,
+      "r_one_job": 0.20,
+      "formula": "24% × (0.40 × 格式统一 + 0.40 × 逻辑连贯 + 0.20 × 一节一事)"
+    },
+    "E3": {
+      "_label": "版面 (Visual Scannability)",
+      "r_wall": 0.36,
+      "s_anchor": 0.24,
+      "s_layout": 0.24,
+      "s_page": 0.16,
+      "formula": "28% × (0.36 × (1 − 文字墙率) + 0.24 × 视觉锚点 + 0.24 × 版面密度 + 0.16 × 图表实页)",
+      "_s_purity_note": "句式流畅度 = max(0, 1 − 0.20 × 句级解码卡点数)"
+    },
+    "E4": {
+      "_label": "文字 (Sentence Clarity & Term Accessibility)",
+      "r_example_sub": 0.30,
+      "s_syntax": 0.40,
+      "s_purity": 0.40,
+      "r_term": 0.30,
+      "formula": "20% × (0.30 × 例子从属 + 0.40 × 句式流畅度 + 0.30 × 术语易懂)",
+      "s_purity_formula": "max(0, 1 − 0.20 × 句级解码卡点数 syntax_traps)"
+    }
+  },
+  "V_score_bands": {
+    "excellent": {"min": 85, "action": "可直接发布"},
+    "good": {"min": 70, "action": "定点修改"},
+    "poor": {"min": 50, "action": "结构重写或内容深化"},
+    "critical": {"min": 0, "action": "根本性返工"}
+  },
+  "ordinary_maximum": 95,
+  "dimension_scores": [0, 20, 50, 70, 85, 95, 100],
+  "dimension_meanings": {
+    "0": "这一方面没有提供可用结果",
+    "20": "这一方面主要不能成立",
+    "50": "部分成立，仍有关键问题",
+    "70": "基本成立，仍有实质问题",
+    "85": "有效，局部需要调整",
+    "95": "本次要求充分满足，未确认实质问题",
+    "100": "满足事前确认的满分要求及参照"
+  },
+  "incomplete": {
+    "none": {"misleading": 10, "clear": 30},
+    "some": {"misleading": 45, "clear": 55}
+  },
+  "complete": {
+    "basic": {"clear": 80, "minor_friction": 75, "material_barrier": 60},
+    "full": {"clear": 95, "minor_friction": 85, "material_barrier": 70}
+  },
+  "severity_limits": {"critical": 55, "material": 70, "minor": 85},
+  "zero_score": 0,
+  "full_score": 100
+}

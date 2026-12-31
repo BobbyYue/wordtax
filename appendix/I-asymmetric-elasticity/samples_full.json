@@ -1,0 +1,1224 @@
+[
+  {
+    "id": "S01",
+    "scenario": "decision",
+    "sub_scenario": "biz_data_analysis",
+    "archetype": "short_ore",
+    "domain": "跨境电商美西海外仓建仓决策",
+    "title": "美西海外仓自建与三方租赁评估",
+    "text": "关于美西仓的评估我把近十二个月履约台账全拉了一遍，洛杉矶现有三方仓单均操作费已经涨到3.82美元，且旺季十到十二月爆仓导致48小时上网率从94.6%跌到71.2%，光平台延迟赔付就罚了41.8万美元，如果我们转自建一个12万平方英尺的仓，按安大略市当前工业地产报价每平尺月租1.48美元算，加上货架与WMS系统一次性资本开支135万美元按五年摊销，固定成本每年要背240.1万美元，在当前年单量82万单下分摊单均履约成本是3.61美元，看似只省0.21美元，但关键是把赔付和库容锁定算进去年净省61.4万美元，回收期2.2年；不过做敏感性压测发现盈亏平衡点在年单量64万单，一旦明年美区关税上调导致订单回落超过22%，自建仓固定租金反而会反噬利润让单均成本飙到4.39美元，比继续租三方仓还贵0.57美元，而且现有团队只有2名驻美运营，招满18名仓管至少要四个月爬坡，所以真拍板的话更稳妥的是先签两年期半托管保底仓锁死旺季库容（保底价3.45美元/单，违约上限18万美元），同时把自建门槛设为连续两个季度单量稳定站上95万单年化且关税政策落地后再启动，否则别贸然背五年长租约。",
+    "assessment": {
+      "content": {
+        "cov_req": 0.9,
+        "r_dry": 0.95,
+        "r_claim": 0.9,
+        "r_numeric": 0.94,
+        "r_boundary": 0.92,
+        "s_judgment": 8.8,
+        "s_action": 8.6,
+        "s_insight": 8.2,
+        "flaws_local": 0,
+        "flaws_core": 0,
+        "flaws_fabricated": 0
+      },
+      "readability": {
+        "entry_ledger": {
+          "c1_core_conclusion": 0,
+          "c2_action_or_impact": 0,
+          "c3_scope_or_subject": 1,
+          "has_section_order": 0,
+          "has_jump_path": 0,
+          "headings_total": 0,
+          "headings_informative": 0
+        },
+        "structure_ledger": {
+          "parallel_total": 2,
+          "parallel_consistent": 0,
+          "coherence_breaks": 1,
+          "sections_total": 1,
+          "sections_focused": 0
+        },
+        "layout_ledger": {
+          "first_screen_clean": 0,
+          "tables_compact": 0,
+          "breathing_rhythm": 0,
+          "visual_hierarchy": 0,
+          "visuals_total": 0,
+          "visuals_passed": 0
+        },
+        "wording_ledger": {
+          "bloated_examples": 0,
+          "filler_hits": 0,
+          "jargon_total": 3,
+          "jargon_explained": 2
+        }
+      },
+      "cg": {
+        "target_rung": "D",
+        "reached_rung": "D",
+        "mq": "盈亏平衡点在年单量64万单",
+        "dq": "先签两年期半托管保底仓锁死旺季库容"
+      }
+    }
+  },
+  {
+    "id": "S02",
+    "scenario": "decision",
+    "sub_scenario": "biz_data_analysis",
+    "archetype": "long_ore",
+    "domain": "医疗 SaaS 续费流失归因",
+    "title": "医疗SaaS华东区诊所续费下滑复盘",
+    "text": "医疗SaaS华东区诊所续费下滑复盘\n\n过去两个季度华东区口腔与中医连锁诊所的年度净金额留存率NDR从106.4%一路掉到了89.2%，客户成功团队一开始都归咎于宏观消费降级和竞品打价格战，甚至提议全线降价15%保续费，但我把2025年Q4到2026年Q2共计418家到期诊所的登录日志、工单记录、客单价和竞品切走明细全部关联跑了一遍，发现真相完全不是价格问题。先看大盘拆分，418家到期客户中实际流失69家，整体客户流失率16.5%，其中年费2万元以下的单体诊所212家流失24家流失率11.3%，而年费8万元以上的3至15家门店中型连锁共124家却流失了34家，流失率高达27.4%，单这一层就贡献了全部流失ARR 684万元里的451万元，占比65.9%；至于年费2到8万元的微型连锁82家流失11家占比13.4%。如果你只看销售在CRM里随手勾的流失原因，62%都填了“价格偏贵”，但交叉核对回访录音和工单系统后，这34家流失的中型连锁里有26家在到期前90天内都触发过同一类高优故障：医保结算接口升级后跨门店会员卡储值核销对账出现1%到3.5%的错账，财务每月月底要手工核对四到五天，平均每家提交过4.7张P1工单，而我们的平均闭环时长是19.4天，最慢的一家卡了43天。\n\n继续深挖使用深度指标会发现更反直觉的机制。我们通常认为登录频次越低越容易流失，但在这34家流失的中型连锁里，到期前60天前台挂号模块的日活占比依然高达88.3%，几乎和续费客户（91.1%）没有差别，真正断崖下跌的是两个中后台核心模块：一是“跨店财务自动分账”的月度调用率从第1个月的74%暴跌到第6个月的18%，二是“复诊随访自动触达”的启用率只有11%（续费中型连锁高达69%）。进一步对比切走去竞品云诊所的19家客户报价单，其中14家转过去的年费均值是9.6万元，反而比我们原合同均价8.8万元贵了9.1%，只有5家是因为纯低价切走，这彻底证伪了“全线降价15%就能挽回续费”的假设——如果真按销售建议全线降价15%，按照华东区现有在续ARR 4,200万元测算，直接白白损失630万元毛利，却连最核心的26家对账错账流失客户都留不住。顺便排查区域和渠道归因，上海与杭州门店的流失率分别是31.2%和29.8%，远高于苏北三四线城市的9.4%，原因正是沪杭两地2025年11月率先推行新版医保电子凭证实时统筹接口，我们当时为了赶大促营销插件排期把医保适配推迟了六周，导致老版本缓存和并发锁在跨店储值核销时频繁写丢流水。\n\n再看客服与实施交付链路的问题。过去一年新签中型连锁的上线实施周期从标准14天被压缩到了5天，因为销售绩效只看首年签单回款、不挂钩90天上线健康度，导致实施顾问只帮诊所导完挂号基础表就匆匆验收走人，82%的中型连锁根本没有配置跨店分账规则和复诊随访模板；等到第3个月老板查财务报表发现对不上账、或者第6个月发现复诊率没提升时，客户成功团队又人手不足（人均负责92家诊所，行业健康线是40到50家），只能在到期前30天仓促打一通续费催款电话，此时老板早就在两个月前开始试用竞品了。我们抽查了全部69家流失客户的预警时间窗口，发现只要在到期前120天满足“跨店分账调用率低于30%”或“近60天P1对账工单超过2张”这两个先行信号中的任意一条，最终流失概率就高达78.6%（对照无信号客户的流失率仅4.9%），这说明流失根本不是到期前30天突然发生的，而是在上线后第60到180天就已经埋下定时炸弹。\n\n基于上述证据链，我认为应该立刻否决全线降价15%的方案，改为四步精准止血：第一，研发侧立即冻结非核心营销插件需求两周，在未来21天内完成华东新版医保统筹接口的跨店储值幂等锁改造与历史错账一键重算工具，目标把对账P1工单闭环时长从19.4天压到48小时以内，优先覆盖剩余在续的90家中型连锁，预计需要2名后端+1名测试共6人周；第二，客户成功团队立即按ARR分层拆队，把华东区124家规模级别的中型连锁（含在续90家和本季新签）单拎出来配3名专职KA顾问（人均30家），在到期前120天自动接入“分账调用率<30% / P1工单≥2”双红灯看板，触发红灯72小时内必须由研发+KA联合上门做免费账务核平，单体小诊所则全面转自助工单和社群运维以腾出人力；第三，调整销售与实施的考核口径，从下月起将中型连锁首单提成的20%递延至上线第60天，只有“跨店分账与复诊随访双模块启用率达标且零未闭环对账错账”才全额发放，倒逼前期交付做实；第四，定价侧只针对受医保接口延误影响的26家重点流失或高危客户定向提供“免2个月服务期+免费数据重算”的补偿包，总成本约48万元，远低于全线降价630万元的失血。同时明确两条改判条件：第一，如果60天后完成接口修复的90家中型连锁对账工单清零但次季续费率仍低于82%，说明除对账外竞品的AI拍片辅助诊断已成为新的主流失因，届时须转向产品力补齐；第二，华南与华北区尚未排查同类医保接口切换节奏，本方案结论当前仅锁定华东区，需在两周内补跑华南/华北近两季工单分布后再决定是否全大区复制。最后补充数据边界，本次分析覆盖2025年Q4至2026年Q2全部418家到期诊所，其中竞品报价样本仅拿到19家（占中型流失55.9%），其余15家未透露新供应商价格，存在一定幸存者回访偏差，但即便把未回访的15家极端假设为全因低价流失，对账错账驱动的26家仍占中型流失总量的76.5%，不改变否决全线降价的核心决策。",
+    "assessment": {
+      "content": {
+        "cov_req": 0.92,
+        "r_dry": 0.94,
+        "r_claim": 0.92,
+        "r_numeric": 0.95,
+        "r_boundary": 0.94,
+        "s_judgment": 9.0,
+        "s_action": 8.8,
+        "s_insight": 8.6,
+        "flaws_local": 0,
+        "flaws_core": 0,
+        "flaws_fabricated": 0
+      },
+      "readability": {
+        "entry_ledger": {
+          "c1_core_conclusion": 0,
+          "c2_action_or_impact": 0,
+          "c3_scope_or_subject": 1,
+          "has_section_order": 0,
+          "has_jump_path": 0,
+          "headings_total": 0,
+          "headings_informative": 0
+        },
+        "structure_ledger": {
+          "parallel_total": 3,
+          "parallel_consistent": 0,
+          "coherence_breaks": 1,
+          "sections_total": 1,
+          "sections_focused": 0
+        },
+        "layout_ledger": {
+          "first_screen_clean": 0,
+          "tables_compact": 0,
+          "breathing_rhythm": 0,
+          "visual_hierarchy": 0,
+          "visuals_total": 0,
+          "visuals_passed": 0
+        },
+        "wording_ledger": {
+          "bloated_examples": 0,
+          "filler_hits": 0,
+          "jargon_total": 5,
+          "jargon_explained": 3
+        }
+      },
+      "cg": {
+        "target_rung": "D",
+        "reached_rung": "D",
+        "mq": "这34家流失的中型连锁里有26家在到期前90天内都触发过同一类高优故障",
+        "dq": "立刻否决全线降价15%的方案，改为四步精准止血"
+      }
+    }
+  },
+  {
+    "id": "S03",
+    "scenario": "decision",
+    "sub_scenario": "proposal_prd",
+    "archetype": "pretty_shell",
+    "domain": "新能源车企电池自研 vs 外采",
+    "title": "动力电池自研与外采战略评估建议",
+    "text": "# 核心结论与战略建议\n\n- **总体判断**：综合行业演进趋势与供应链安全诉求，建议公司启动动力电池核心电芯自研布局，同时保留头部供应商外采作为弹性补充，实现「自研降本 + 外采保供」的双轮驱动。\n- **预期价值**：通过构建自主技术壁垒，有望显著优化整车BOM成本、提升高端车型毛利表现并增强长期议价话语权。\n- **阅读导览**：行业趋势判断 → 第 2 节｜方案对比评估 → 第 3 节｜分阶段推进路径 → 第 4 节。\n\n# 行业背景与核心痛点\n\n## 供应链波动风险加剧\n\n- **上游议价弱势**：电池占整车成本比重较高，单一依赖外部头部电池厂在产能紧张周期容易面临交付延期与价格波动。\n- **差异化竞争受限**：标准化外采电芯难以与整车底盘、热管理深度耦合，不利于打造旗舰车型的续航与快充卖点。\n\n## 头部车企加速垂直整合\n\n- **标杆路径验证**：国内外多家领先新能源车企均已通过自建产线或合资建厂切入电池环节，验证了垂直整合的长期战略价值。\n- **技术代际窗口**：半固态与大圆柱路线正在演进，当前切入有助于抢占下一代技术制高点。\n\n# 自研与外采方案对比\n\n| 评估维度 | 全面外采方案 | 自研为主 + 外采补充（推荐） |\n| --- | --- | --- |\n| **初期资金投入** | 较低，资产较轻 | 相对较高，需分期投入研发与产线 |\n| **长期成本潜力** | 受制于供应商定价 | 规模化后具备显著降本空间 |\n| **供应链韧性** | 存在单一依赖风险 | 自主可控，抗周期能力更强 |\n| **产品差异化** | 同质化程度偏高 | 可深度定制电芯结构与快充特性 |\n\n# 分阶段推进路径\n\n## 第一阶段：组建团队与预研立项\n\n- **核心动作**：引进业内资深电芯研发专家，搭建材料与工艺验证实验室，明确首代自研电芯技术指标。\n- **关键目标**：完成样品试制与基础安全性测试，跑通核心研发流程。\n\n## 第二阶段：中试验证与小批量上车\n\n- **核心动作**：建设中试产线验证良率与一致性，选择主力走量车型开展联合标定与实车路试。\n- **关键目标**：实现稳定小批量交付，逐步扩大装车比例。\n\n## 第三阶段：规模量产与全面降本\n\n- **核心动作**：根据整车销量爬坡节奏有序扩产，持续迭代下一代高能量密度体系，全面释放规模效应。\n",
+    "assessment": {
+      "content": {
+        "cov_req": 0.62,
+        "r_dry": 0.66,
+        "r_claim": 0.45,
+        "r_numeric": 0.4,
+        "r_boundary": 0.48,
+        "s_judgment": 5.8,
+        "s_action": 5.6,
+        "s_insight": 4.8,
+        "flaws_local": 0,
+        "flaws_core": 0,
+        "flaws_fabricated": 0
+      },
+      "readability": {
+        "entry_ledger": {
+          "c1_core_conclusion": 1,
+          "c2_action_or_impact": 1,
+          "c3_scope_or_subject": 1,
+          "has_section_order": 1,
+          "has_jump_path": 1,
+          "headings_total": 8,
+          "headings_informative": 8
+        },
+        "structure_ledger": {
+          "parallel_total": 4,
+          "parallel_consistent": 4,
+          "coherence_breaks": 0,
+          "sections_total": 4,
+          "sections_focused": 4
+        },
+        "layout_ledger": {
+          "first_screen_clean": 1,
+          "tables_compact": 1,
+          "breathing_rhythm": 1,
+          "visual_hierarchy": 1,
+          "visuals_total": 0,
+          "visuals_passed": 0
+        },
+        "wording_ledger": {
+          "bloated_examples": 0,
+          "filler_hits": 2,
+          "jargon_total": 4,
+          "jargon_explained": 4
+        }
+      },
+      "cg": {
+        "target_rung": "D",
+        "reached_rung": "I"
+      }
+    }
+  },
+  {
+    "id": "S04",
+    "scenario": "decision",
+    "sub_scenario": "biz_data_analysis",
+    "archetype": "layered_gold",
+    "domain": "休闲游戏广告出价窗口升级方案",
+    "title": "广告变现产品 D7 出价窗口立项决策",
+    "text": "# 核心结论与推进决策\n\n- **立项建议**：Q3 优先落地 **D7 广告变现出价（约 8 周工期）**，暂缓首期立项 D28 混变方案（≥18 周、研发人力为 D7 的 2.5 倍）。\n- **核心依据**：D7 覆盖当前 68% 有广告转化消耗（1,349 个在投 App），核心游戏赛道增量达 **+42%**，投入产出比最高。\n- **改判边界**：若两周灰度中 D7 样本延迟导致冷启空耗率超过 18%，则退回「D3 预估 + D7 校准」过渡方案。\n- **阅读导览**：方案对比总表 → 第 2 节｜增量与样本机制 → 第 3 节｜排期与风险兜底 → 第 4 节。\n\n# 三套候选方案决策对比\n\n| 候选方案 | 覆盖消耗占比 | 预期增量（核心游戏） | 研发工期 | 首期结论 |\n| --- | ---: | ---: | ---: | --- |\n| **D7 广告出价（推荐）** | **68%** | **+42%** | **8 周** | **P0 立项** |\n| **D28 广告出价** | 68% | +58%（边际 +16%） | 14 周 | P2 观察 |\n| **D7 混变（广告+内购）** | 27% | +50%（高内购大客 +114%） | ≥18 周 | P1 中期 |\n\n# 关键实证与排他机制\n\n## 为什么先做 D7 而非一步到位 D28\n\n- **窗口边际递减**：抽样 1,653 个在投 App（2026-07 分区）显示，D7 相对 D0 带来 4.4 倍价值增量，而 D28 相对 D7 仅再增 1.4 倍，却需多等 21 天回传窗口。\n- **冷启延迟成本**：D28 样本成熟期拉长 4 倍，小预算计划 7 天内难以积累 50 个有效转化，导致起量失败率上升。\n\n## 为什么暂不首期主攻混变大客\n\n- **客户结构约束**：高内购占比混变大客仅 124 个（占消耗 14%），且强依赖上游双事件流合并（需新埋点 + 暗投样本积累 ≥13 周），无法在 Q3 见效。\n- **复用成本差异**：D7 可直接复用现有 D0 归因流与广告平台投放链路，模型侧仅需 6 周开发测试。\n\n# 落地排期与验收门槛\n\n## 三阶段里程碑\n\n1. **第 1–4 周（模型与特征）**：完成转化率与价值预估模型开发（归因标签配置 1 周 + 特征上线 3 周），离线 AUC 提升须 ≥+1.5pp。\n2. **第 5–6 周（小流量灰度）**：选取 15 个游戏标杆 App 跑 AB 实验，目标消耗增量 ≥+25% 且次日留存无显著下滑。\n3. **第 7–8 周（全量放开）**：冷启空耗率 ≤15% 时全量切入，并同步启动 D7 混变上游事件流调研。\n\n## 口径边界与待补核查\n\n- **数据范围**：本次增量测算基于 2026-07-22 至 09-21 激活样本（排除 23 个低量级地区），未含 iOS 隐私归因折损，灰度期须分双端单独校验。\n",
+    "assessment": {
+      "content": {
+        "cov_req": 0.92,
+        "r_dry": 0.96,
+        "r_claim": 0.92,
+        "r_numeric": 0.94,
+        "r_boundary": 0.94,
+        "s_judgment": 9.0,
+        "s_action": 9.0,
+        "s_insight": 8.4,
+        "flaws_local": 0,
+        "flaws_core": 0,
+        "flaws_fabricated": 0
+      },
+      "readability": {
+        "entry_ledger": {
+          "c1_core_conclusion": 1,
+          "c2_action_or_impact": 1,
+          "c3_scope_or_subject": 1,
+          "has_section_order": 1,
+          "has_jump_path": 1,
+          "headings_total": 8,
+          "headings_informative": 8
+        },
+        "structure_ledger": {
+          "parallel_total": 4,
+          "parallel_consistent": 4,
+          "coherence_breaks": 0,
+          "sections_total": 4,
+          "sections_focused": 4
+        },
+        "layout_ledger": {
+          "first_screen_clean": 1,
+          "tables_compact": 1,
+          "breathing_rhythm": 1,
+          "visual_hierarchy": 1,
+          "visuals_total": 0,
+          "visuals_passed": 0
+        },
+        "wording_ledger": {
+          "bloated_examples": 0,
+          "filler_hits": 0,
+          "jargon_total": 4,
+          "jargon_explained": 4
+        }
+      },
+      "cg": {
+        "target_rung": "D",
+        "reached_rung": "D",
+        "mq": "D7 相对 D0 带来 4.4 倍价值增量，而 D28 相对 D7 仅再增 1.4 倍",
+        "dq": "Q3 优先落地 **D7 广告变现出价（约 8 周工期）**"
+      }
+    }
+  },
+  {
+    "id": "S05",
+    "scenario": "comprehension",
+    "sub_scenario": "tech_deep_dive",
+    "archetype": "short_ore",
+    "domain": "分布式数据库 Raft 脑裂故障复盘",
+    "title": "线上 Raft 集群双主脏读根因分析",
+    "text": "昨晚支付账本库出现17秒的双主脏读，一开始大家都怀疑是Raft选举协议出Bug或者网络分区超时配置太短，但拉完三个节点的WAL日志和内核时钟监控后发现Raft本身根本没违背单主约束，真正的坑出在读路径的LeaseRead租约优化上：节点A在22:14:03发生了一次持续4.2秒的JVM Full GC停顿，此时它的心跳已经断了，节点B和C在1.5秒选举超时后合法选出B成为新Leader并提交了382笔新账务，但节点A的GC结束后恢复执行本地LeaseRead检查时，代码里用的是System.currentTimeMillis()墙上时钟而不是System.nanoTime()单调时钟，偏偏此时机房NTP服务刚触发了一次向后回拨3.8秒的校时，导致A误以为自己的租约还剩2.1秒未过期，于是绕过Quorum多数派心跳校验直接把本地旧状态返回给了上游风控接口，造成19笔余额校验读到过期快照；这和网络抖动引起的正常选主完全不同，排查时必须用单调时钟校验加内核时钟漂移告警，并且对资金强一致读请求强制退回ReadIndex走一次多数派心跳确认（P99延迟仅增加0.9毫秒），千万不能在墙上时钟上跑租约读，后续在容忍4秒以上STW停顿的JVM服务里也必须限制租约窗口严格小于最小选举超时的一半。",
+    "assessment": {
+      "content": {
+        "cov_req": 0.9,
+        "r_dry": 0.95,
+        "r_claim": 0.92,
+        "r_numeric": 0.94,
+        "r_boundary": 0.9,
+        "s_judgment": 8.8,
+        "s_action": 8.4,
+        "s_insight": 9.0,
+        "flaws_local": 0,
+        "flaws_core": 0,
+        "flaws_fabricated": 0
+      },
+      "readability": {
+        "entry_ledger": {
+          "c1_core_conclusion": 0,
+          "c2_action_or_impact": 0,
+          "c3_scope_or_subject": 1,
+          "has_section_order": 0,
+          "has_jump_path": 0,
+          "headings_total": 0,
+          "headings_informative": 0
+        },
+        "structure_ledger": {
+          "parallel_total": 2,
+          "parallel_consistent": 0,
+          "coherence_breaks": 1,
+          "sections_total": 1,
+          "sections_focused": 0
+        },
+        "layout_ledger": {
+          "first_screen_clean": 0,
+          "tables_compact": 0,
+          "breathing_rhythm": 0,
+          "visual_hierarchy": 0,
+          "visuals_total": 0,
+          "visuals_passed": 0
+        },
+        "wording_ledger": {
+          "bloated_examples": 0,
+          "filler_hits": 0,
+          "jargon_total": 6,
+          "jargon_explained": 2
+        }
+      },
+      "cg": {
+        "target_rung": "R",
+        "reached_rung": "R",
+        "mq": "代码里用的是System.currentTimeMillis()墙上时钟而不是System.nanoTime()单调时钟"
+      }
+    }
+  },
+  {
+    "id": "S06",
+    "scenario": "comprehension",
+    "sub_scenario": "tech_deep_dive",
+    "archetype": "long_ore",
+    "domain": "宏观半导体周期与成熟制程产能过剩",
+    "title": "全球晶圆代工周期与成熟制程产能过剩机理深度研报",
+    "text": "全球晶圆代工周期与成熟制程产能过剩机理深度研报\n\n过去十八个月市场普遍用一条简单的历史经验判断半导体周期：只要看到全球半导体月度销售额同比转正且库存周转天数从高位回落，晶圆代工厂的产能利用率与毛利率就会在两个季度内同步反弹。2025年下半年到2026年上半年，全球半导体销售额确实实现了18.4%的同比回升，主要IC设计公司的平均库存周转天数也从峰值128天降到了84天，但翻开财报却出现了极其反常的撕裂：台积电3纳米与5纳米先进制程产能利用率逼近98%、毛利率站稳55.6%，而全球28纳米到90纳米成熟制程代工厂的平均产能利用率却死死卡在68%到73%区间，部分二线厂的8英寸晶圆ASP（平均售价）甚至同比再跌了11.4%，毛利率跌破19%。如果不把这轮周期拆成先进制程与成熟制程两条完全解耦的供需曲线，沿用传统库存周期模型就会在成熟制程产能出清时间上做出严重误判。\n\n先从需求侧拆清结构性错配。2025到2026年全球半导体新增产值的71%全部集中在AI加速卡、高带宽内存HBM以及配套的CoWoS先进封装，这部分需求几乎百分之百消耗在5纳米以下先进节点与高端存储器上，对28纳米以上成熟制程的拉动微乎其微。反观成熟制程的三大传统下游：消费电子（手机与PC周边PMIC、驱动IC）全球出货量增速仅3.2%，且由于手机主控芯片向更先进节点迁移、部分外围电源管理芯片集成度提高，单机消耗的8英寸等效晶圆面积反而在缓慢萎缩；工业自动化与光伏逆变器在经历了2023至2024年的超额备货后，渠道隐性库存至今尚未完全消化，欧洲与日本工控龙头2026年Q1的库存天数仍高达142天（历史常态95天）；唯一保持两位数增长的汽车电子（功率半导体与MCU）虽然单车硅含量提升了19%，但其绝对晶圆消耗量只占全球成熟制程总产能的16.8%，根本填不满过去三年扩出来的巨大产能坑。\n\n再从供给侧看本轮成熟制程为什么迟迟无法像历史周期那样靠亏钱自动出清。传统周期里，当晶圆厂毛利率跌破20%时，厂商会立刻砍掉资本开支、推迟设备交期，供给增速在四个季度内归零，需求自然追上供给。但2022到2026年叠加了全球地缘供应链重构与本土化补贴两股非市场化力量：一方面，中国大陆晶圆厂在28纳米至65纳米节点持续扩产，SEMI统计2025年新增月产能约86万片12英寸等效晶圆，占全球同期成熟制程净增产能的63.5%，其中大部分产线在设备折旧与地方补贴支持下，现金流盈亏平衡点远低于台系与欧洲老牌代工厂；另一方面，欧美日通过芯片法案补贴本土车规与工业晶圆厂，新厂虽然综合制造成本高出亚洲25%到35%，但出于汽车供应链安全约束仍必须按计划投片。这就导致了一个经济学里典型的“软预算约束产能过剩”：价格下跌非但没有迫使高成本产能退出，反而倒逼所有玩家为了摊薄高额固定折旧（新建12英寸成熟制程厂单月折旧可达每片晶圆340美元以上，占总成本42%至48%）继续维持70%左右的低价抢单稼动率，把行业拖入漫长的L型微利磨底。\n\n进一步拆解不同工艺平台的抗压分化，你会发现成熟制程内部也并非铁板一块。纯标准逻辑28纳米与40纳米CMOS工艺由于设备通用性强、客户切换门槛低，是价格战最惨烈的重灾区，过去四个季度代工报价累计跌幅达22%到28%；而具备高工艺壁垒的特色工艺——例如高压BCD电源管理平台（90V以上车规认证周期需24至36个月）、嵌入式非易失性存储eNVM以及硅光子/射频SOI——由于绑定特定客户PDK生态且认证成本极高，产能利用率依然维持在86%以上，价格跌幅被控制在4%以内。用财务数据验证这一分化：同样是成熟制程代工厂，特色工艺占比超过65%的厂商平均毛利率仍有31.4%，而标准逻辑占比超过70%的厂商毛利率已滑落至14.8%，两者相差16.6个百分点。\n\n那么什么时候成熟制程才能真正迎来拐点？通过构建月度供需缺口模型测算，在当前全球每年净增约115万片12英寸等效成熟产能的基准假设下，只有同时满足两个条件才能把行业平均利用率重新推回85%的涨价安全线：第一，全球工业与汽车需求增速回升至12%以上且消费电子端侧AI换机带动外围芯片单机面积增长至少8%；第二，全行业成熟制程年度资本开支增速由正转负并连续维持四个季度以上，使新增月产能放缓至50万片以下。按目前各大厂已披露的2026年Capex指引（仅同比微降6.2%，远未触发断崖收缩），2026下半年至2027上半年成熟制程大概率仍将处于“量微增、价承压、毛利分化”的磨底格局，不存在全面V型反转的基础。最后说明本研报的数据与推理边界：上述产能数据综合自SEMI 2026Q1全球晶圆厂预测报告及主要上市代工厂季报，未计入部分未公开扩产计划的非上市产线，因此实际过剩幅度可能略高于基准测算；此外，若未来四个季度出现突发性贸易管制导致区域产能割裂，局部市场可能脱离全球总产能平衡出现结构性缺货与溢价，这是基准模型外的关键风险反转变量。",
+    "assessment": {
+      "content": {
+        "cov_req": 0.92,
+        "r_dry": 0.95,
+        "r_claim": 0.9,
+        "r_numeric": 0.94,
+        "r_boundary": 0.94,
+        "s_judgment": 9.0,
+        "s_action": 8.0,
+        "s_insight": 9.0,
+        "flaws_local": 0,
+        "flaws_core": 0,
+        "flaws_fabricated": 0
+      },
+      "readability": {
+        "entry_ledger": {
+          "c1_core_conclusion": 0,
+          "c2_action_or_impact": 0,
+          "c3_scope_or_subject": 1,
+          "has_section_order": 0,
+          "has_jump_path": 0,
+          "headings_total": 0,
+          "headings_informative": 0
+        },
+        "structure_ledger": {
+          "parallel_total": 3,
+          "parallel_consistent": 0,
+          "coherence_breaks": 1,
+          "sections_total": 1,
+          "sections_focused": 0
+        },
+        "layout_ledger": {
+          "first_screen_clean": 0,
+          "tables_compact": 0,
+          "breathing_rhythm": 0,
+          "visual_hierarchy": 0,
+          "visuals_total": 0,
+          "visuals_passed": 0
+        },
+        "wording_ledger": {
+          "bloated_examples": 0,
+          "filler_hits": 0,
+          "jargon_total": 6,
+          "jargon_explained": 3
+        }
+      },
+      "cg": {
+        "target_rung": "R",
+        "reached_rung": "R",
+        "mq": "软预算约束产能过剩"
+      }
+    }
+  },
+  {
+    "id": "S07",
+    "scenario": "comprehension",
+    "sub_scenario": "tech_deep_dive",
+    "archetype": "pretty_shell",
+    "domain": "大模型 KV-Cache 显存压缩原理解析",
+    "title": "大模型推理提速：KV-Cache 显存压缩技术速览",
+    "text": "# 核心观点与速读导航\n\n- **核心结论**：随着大模型上下文窗口不断拉长，KV-Cache 已成为推理部署的首要显存瓶颈；通过分组注意力、量化压缩与稀疏淘汰三大方向协同优化，可大幅降低显存占用并显著提升并发吞吐。\n- **核心启发**：推理优化的本质是在显存带宽、计算效率与生成质量之间寻找最佳平衡点。\n- **阅读导航**：显存瓶颈来源 → 第 2 节｜主流压缩路线 → 第 3 节｜工程落地建议 → 第 4 节。\n\n# 为什么 KV-Cache 会撑爆显存\n\n## 长上下文带来线性膨胀\n\n- **缓存机制本质**：模型生成每个新词元时都需要回顾历史上下文，为了避免重复计算，系统会把历史键和值向量缓存到显存中。\n- **高并发放大压力**：当对话轮数变长或同时服务的用户数激增时，缓存占用会迅速膨胀，成为制约单卡吞吐的核心卡点。\n\n# 三大主流压缩路线对比\n\n| 技术路线 | 核心思想 | 主要优势 | 典型适用场景 |\n| --- | --- | --- | --- |\n| **结构共享（GQA / MLA）** | 减少键值头数或做低秩投影 | 从架构源头省显存 | 新模型预训练阶段 |\n| **低比特量化（INT8 / FP8）** | 降低缓存数值存储精度 | 改造门槛低、通用性强 | 存量模型快速降本 |\n| **稀疏淘汰（Token Eviction）** | 丢弃注意力权重较低的历史词元 | 超长上下文收益明显 | 长文档问答与摘要 |\n\n# 工程选型的一般建议\n\n## 优先从无损或低损方案切入\n\n- **起步策略**：对于已经训练完成的线上模型，优先开启低比特量化即可获得可观的显存释放。\n- **进阶优化**：对于极长文本场景，可结合稀疏淘汰策略进一步压低显存占用，同时注意做好线上效果评估。\n\n## 关注软硬件协同生态\n\n- **推理框架适配**：选型时应重点考量主流推理引擎对各类压缩算子的原生支持度，避免自研算子带来过高维护成本。\n",
+    "assessment": {
+      "content": {
+        "cov_req": 0.64,
+        "r_dry": 0.72,
+        "r_claim": 0.5,
+        "r_numeric": 0.35,
+        "r_boundary": 0.45,
+        "s_judgment": 6.0,
+        "s_action": 5.5,
+        "s_insight": 5.0,
+        "flaws_local": 0,
+        "flaws_core": 0,
+        "flaws_fabricated": 0
+      },
+      "readability": {
+        "entry_ledger": {
+          "c1_core_conclusion": 1,
+          "c2_action_or_impact": 1,
+          "c3_scope_or_subject": 1,
+          "has_section_order": 1,
+          "has_jump_path": 1,
+          "headings_total": 7,
+          "headings_informative": 7
+        },
+        "structure_ledger": {
+          "parallel_total": 3,
+          "parallel_consistent": 3,
+          "coherence_breaks": 0,
+          "sections_total": 4,
+          "sections_focused": 4
+        },
+        "layout_ledger": {
+          "first_screen_clean": 1,
+          "tables_compact": 1,
+          "breathing_rhythm": 1,
+          "visual_hierarchy": 1,
+          "visuals_total": 0,
+          "visuals_passed": 0
+        },
+        "wording_ledger": {
+          "bloated_examples": 0,
+          "filler_hits": 1,
+          "jargon_total": 5,
+          "jargon_explained": 5
+        }
+      },
+      "cg": {
+        "target_rung": "R",
+        "reached_rung": "I"
+      }
+    }
+  },
+  {
+    "id": "S08",
+    "scenario": "comprehension",
+    "sub_scenario": "tech_deep_dive",
+    "archetype": "layered_gold",
+    "domain": "城市工商业微电网峰谷套利机制研究",
+    "title": "工商业储能峰谷套利：为何名义 0.8 元价差常常算不平账？",
+    "text": "# 核心洞察与导览\n\n- **核心结论**：工商业储能宣传常按「峰谷价差 0.80 元/kWh × 每天两充两放」测算 3 年回本，但扣除 **14% 充放损耗、8% 放电深度限制与电池日历衰减** 后，真实有效度电收益仅 **0.59 元/kWh**，回本周期拉长至 **4.8–5.6 年**。\n- **关键机制**：决定盈利的不是单日最大峰谷差，而是「实际可调度满充天数（通常 ≤290 天/年）」与「需量电费防冲高约束」。\n- **阅读导览**：度电收益拆账 → 第 2 节｜三项隐性折损机制 → 第 3 节｜不同省市盈亏边界 → 第 4 节。\n\n# 名义收益与真实度电净收益拆账\n\n| 核算项 | 宣传口径（常见误区） | 实测口径（1MWh 磷酸铁锂） | 偏差来源 |\n| --- | ---: | ---: | --- |\n| **名义峰谷价差** | 0.80 元/kWh | 0.80 元/kWh | 浙江/广东大工业电价均值 |\n| **往返效率损耗（86%）** | 未扣除 | **−0.11 元/kWh** | PCS 逆变 + 液冷温控自耗电 |\n| **可用容量与首年衰减** | 按 100% 铭牌算 | **−0.07 元/kWh** | 留 10% 冗余防止过放（DOD 90%） |\n| **运维与保险摊销** | 未扣除 | **−0.03 元/kWh** | 年运维 1.5 万 + 财产险 0.8 万 |\n| **单次有效度电净利** | 0.80 元/kWh | **0.59 元/kWh** | **名义口径高估 35.6%** |\n\n# 吞掉收益的三项真实运行约束\n\n## 每天「两充两放」往往只能跑满 1.4 轮\n\n- **午间谷电窗口不足**：多数省份午间低谷仅 2 小时，而 0.5C 储能系统充满需 2.2 小时，导致第二轮实际只能充入 75%–85% 电量。\n- **厂区负荷匹配限制**：周末、法定节假日及产线检修期厂区负荷骤降，储能放出的电无法就地消纳（工商业储能普遍禁止倒送电网），全年满载运行天数实测仅 **275–295 天**，远低于宣传的 330 天。\n\n## 充电叠加产线高峰触发「需量电费罚单」\n\n- **反噬机制**：大工业用户按全月最高 15 分钟平均功率收取基本需量电费（约 38–42 元/kW·月）；若储能夜间或午间充电策略未接入厂区变压器实时负荷监测，一旦叠加产线启动瞬间拉高最大需量 200kW，单月新增需量电费 **8,000 元**，直接吃掉当月 25% 套利毛利。\n\n# 盈利边界与地区选型基准\n\n- **可行红线**：按 2026 年工商业储能 EPC 造价 **1.15 元/Wh**（1MWh 总投资 115 万元）测算，只有当「加权峰谷价差 ≥0.72 元/kWh 且年有效循环 ≥480 次」时，全投资 IRR 才能超过 10%（回收期 ≤5.2 年）。\n- **区域分化**：浙江、广东、江苏（价差 0.78–0.92 元）具备正收益基础；价差低于 0.60 元的省份单靠峰谷套利无法覆盖折旧，必须叠加需量管理或虚拟电厂调峰补贴。\n- **适用边界**：本模型基于 2026 年华东/华南分时电价政策，若后续午间光伏大发导致电价政策取消尖峰时段或重划低谷窗口，需重新测算第二轮套利可行性。\n",
+    "assessment": {
+      "content": {
+        "cov_req": 0.94,
+        "r_dry": 0.96,
+        "r_claim": 0.92,
+        "r_numeric": 0.96,
+        "r_boundary": 0.94,
+        "s_judgment": 9.0,
+        "s_action": 8.6,
+        "s_insight": 9.0,
+        "flaws_local": 0,
+        "flaws_core": 0,
+        "flaws_fabricated": 0
+      },
+      "readability": {
+        "entry_ledger": {
+          "c1_core_conclusion": 1,
+          "c2_action_or_impact": 1,
+          "c3_scope_or_subject": 1,
+          "has_section_order": 1,
+          "has_jump_path": 1,
+          "headings_total": 7,
+          "headings_informative": 7
+        },
+        "structure_ledger": {
+          "parallel_total": 3,
+          "parallel_consistent": 3,
+          "coherence_breaks": 0,
+          "sections_total": 4,
+          "sections_focused": 4
+        },
+        "layout_ledger": {
+          "first_screen_clean": 1,
+          "tables_compact": 1,
+          "breathing_rhythm": 1,
+          "visual_hierarchy": 1,
+          "visuals_total": 0,
+          "visuals_passed": 0
+        },
+        "wording_ledger": {
+          "bloated_examples": 0,
+          "filler_hits": 0,
+          "jargon_total": 5,
+          "jargon_explained": 5
+        }
+      },
+      "cg": {
+        "target_rung": "R",
+        "reached_rung": "D",
+        "mq": "扣除 **14% 充放损耗、8% 放电深度限制与电池日历衰减** 后，真实有效度电收益仅 **0.59 元/kWh**",
+        "dq": "只有当「加权峰谷价差 ≥0.72 元/kWh 且年有效循环 ≥480 次」时"
+      }
+    }
+  },
+  {
+    "id": "S09",
+    "scenario": "execution",
+    "sub_scenario": "ops_sop_runbook",
+    "archetype": "short_ore",
+    "domain": "线上 MySQL 主从切换应急 SOP",
+    "title": "核心订单库主从手动切换操作说明",
+    "text": "核心订单库MySQL主节点宕机需要手动切从库时千万别直接改域名解析，必须先连到备库执行SHOW SLAVE STATUS检查Seconds_Behind_Master是不是0以及Retrieved_Gtid_Set和Executed_Gtid_Set有没有差集，如果延迟超过30秒或者有大事务没回放完，强切会直接丢已提交订单，必须先在老主库上执行SET GLOBAL super_read_only=1阻断写入（如果老主库还能SSH连上的话），等备库把中继日志全部追平后记录当前GTID集合，接着在备库执行STOP SLAVE和RESET SLAVE ALL解除复制关系，再执行SET GLOBAL super_read_only=0与SET GLOBAL read_only=0打开写权限，紧接着立刻用Consul服务注册命令把order-db-master指向新主库IP并校验连接池是否已经切流（观察QPS曲线30秒确认写入报错归零），同时一定要把老主库的VIP卸载掉防止它重启后自动拉起写入造成双写脑裂，最后如果切换后1分钟内发现应用报错Unknown column或GTID冲突，禁止切回老主库，应立即触发只读降级开关并通知值班DBA介入手工补数。",
+    "assessment": {
+      "content": {
+        "cov_req": 0.9,
+        "r_dry": 0.96,
+        "r_claim": 0.92,
+        "r_numeric": 0.92,
+        "r_boundary": 0.92,
+        "s_judgment": 8.6,
+        "s_action": 8.8,
+        "s_insight": 7.5,
+        "flaws_local": 0,
+        "flaws_core": 0,
+        "flaws_fabricated": 0
+      },
+      "readability": {
+        "entry_ledger": {
+          "c1_core_conclusion": 0,
+          "c2_action_or_impact": 0,
+          "c3_scope_or_subject": 1,
+          "has_section_order": 0,
+          "has_jump_path": 0,
+          "headings_total": 0,
+          "headings_informative": 0
+        },
+        "structure_ledger": {
+          "parallel_total": 3,
+          "parallel_consistent": 0,
+          "coherence_breaks": 1,
+          "sections_total": 1,
+          "sections_focused": 0
+        },
+        "layout_ledger": {
+          "first_screen_clean": 0,
+          "tables_compact": 0,
+          "breathing_rhythm": 0,
+          "visual_hierarchy": 0,
+          "visuals_total": 0,
+          "visuals_passed": 0
+        },
+        "wording_ledger": {
+          "bloated_examples": 0,
+          "filler_hits": 0,
+          "jargon_total": 5,
+          "jargon_explained": 2
+        }
+      },
+      "cg": {
+        "target_rung": "N/A",
+        "reached_rung": "N/A"
+      }
+    }
+  },
+  {
+    "id": "S10",
+    "scenario": "execution",
+    "sub_scenario": "ops_sop_runbook",
+    "archetype": "long_ore",
+    "domain": "生物实验室 qPCR 污染排查手册",
+    "title": "分子诊断实验室 qPCR 阴性对照起峰污染排查与消杀作业指引",
+    "text": "分子诊断实验室 qPCR 阴性对照起峰污染排查与消杀作业指引\n\n当日常qPCR检测批次中出现无模板阴性对照NTC（No Template Control）起峰且Ct值小于38时，全批次实验结果必须立即判废，严禁通过手工调高基线阈值或截断循环数把阳性结果强行放行，因为一旦存在扩增产物气溶胶污染，同一反应板中所有低载量弱阳性样本（Ct值33到37区间）的假阳性率会瞬间飙升至40%以上。很多实验员第一反应是把整盒试剂扔掉重配一板，但如果污染源在移液器套筒内部或者扩增后区未关严的传递窗气溶胶，盲目重配只会连续废掉三四板昂贵探针试剂。正确的排查必须遵循从试剂到耗材再到环境的三层隔离顺序，在30分钟内先锁定污染来源，再决定是局部换试剂还是启动全实验室大消杀。\n\n第一步先做三联交叉验证定位污染源：不要动原有扩增产物区，直接在洁净试剂配制区（一区）取全新未开封的无核酸酶水，配制一组8孔迷你验证板，其中1到2孔用当前在用批次的MasterMix混合液加当前在用的引物探针加旧无酶水，3到4孔用同一批MasterMix和引物探针但换成全新开封的无酶水，5到6孔改用备用批号的新MasterMix加旧引物探针加新无酶水，7到8孔全部使用全新批号的MasterMix、新引物探针、新无酶水以及从未在问题批次使用过的备用移液器和带滤芯吸头。这8个孔只需跑一次40循环标准扩增（约48分钟）就能精准切割污染归属：如果仅1到2孔起峰而3到8孔全为阴性，说明只是旧无酶水被污染，丢弃该管水并清理一区超净台台面即可复工；如果1到4孔起峰而5到8孔阴性，说明问题出在在用MasterMix母液，需整管报废该批次MasterMix并对存放它的低温金属浴模块做10%次氯酸钠擦拭；如果1到6孔全部起峰而7到8孔阴性，说明引物探针工作液被污染，需销毁当前工作液并从零下80度冰箱重新稀释原始干粉母液；最糟糕的情况是连7到8孔全新试剂加备用移液器也一起起峰（尤其是Ct值低于30的强起峰），那就证明已经发生了空气气溶胶级别的扩增产物倒灌，必须立刻停机封锁二区样本制备区和三区扩增区，严禁继续开新批次。\n\n一旦确认是试剂或局部台面污染（7到8孔阴性），执行标准局部消杀时有一个极易做错的细节：绝对不能只用75%乙醇擦拭台面，因为乙醇只能灭活脂质包膜病毒、对双链DNA扩增产物几乎没有任何降解作用，反而会把附着在台面上的核酸碎片抹匀扩散到整个操作区！必须使用新鲜现配（配制时间不超过24小时）的10%商用漂白水（有效氯浓度约0.5%次氯酸钠）充分浸润无尘纸擦拭超净台不锈钢台面、离心机转子盖、移液器外壳及八联管架，静置作用满15分钟以彻底打断核酸磷酸二酯键，随后必须用纯水擦拭两遍清除残留氯离子（否则残留次氯酸钠会严重腐蚀不锈钢台面并抑制后续Taq酶活性），最后再喷洒75%乙醇促干并开启紫外灯持续照射60分钟（需确认紫外灯管累计使用时长未超过1,000小时且台面距灯管不超过80厘米，否则紫外剂量不足以产生胸腺嘧啶二聚体）。对于涉事移液器，除了外部擦拭，还必须拆下下半部套筒与活塞，用10%漂白水浸泡10分钟后纯水冲净、60度烘箱烘干并重新涂抹硅脂校准量程；切忌把未标注可高压灭菌的移液器整支塞进121度高压锅导致密封圈变形。\n\n如果7到8孔也起峰确认气溶胶倒灌，则必须立即升级为全区停机消杀流程并通知实验室质量负责人：首先检查三区扩增区的压差表，正常三区相对于走廊应保持负压（−10Pa至−20Pa），若压差归零甚至变正压，说明排风风机或高效过滤网堵塞导致扩增产物倒流回走廊与二区，必须先联系暖通工程维修恢复负压梯度，否则怎么擦台面都会反复污染；其次暂停全部实验24小时，所有三区实验服、垃圾袋双层高压灭菌后移出，严禁将三区任何记录本、签字笔、计算器或移液器带回一区与二区；接着对一、二、三区的所有台面、墙面（距地1.5米以下）、门把手与传递窗内部按先0.5%次氯酸钠静置15分钟、后纯水擦两遍、再75%乙醇擦干的顺序全覆盖清洁，并连续两天在无人时段开启臭氧或过氧化氢汽化消毒（或每日紫外照射2小时，同时开启新风换气至少12次每小时）。消杀完毕后禁止直接恢复临床样本检测，必须执行“环境擦拭验证+16孔空白板验证”双重放行门槛：用蘸无酶水的无菌棉签擦拭一区台面、二区生物安全柜、门把手与移液器共6个点位洗脱后做qPCR，同时在三区跑一块16孔全空白NTC验证板，只有当6个环境拭子与16孔空白板全部40个循环无任何起峰（100%阴性）时，质量负责人签字后方可恢复常规临床上机；若仍有任意1孔Ct小于38，则须将对应扩增引物更换为含dUTP与UNG酶（尿嘧啶-N-糖基化酶）防污染体系，并重新排查空调回风管道是否存在死角滞留。",
+    "assessment": {
+      "content": {
+        "cov_req": 0.94,
+        "r_dry": 0.95,
+        "r_claim": 0.94,
+        "r_numeric": 0.96,
+        "r_boundary": 0.94,
+        "s_judgment": 9.0,
+        "s_action": 9.2,
+        "s_insight": 8.4,
+        "flaws_local": 0,
+        "flaws_core": 0,
+        "flaws_fabricated": 0
+      },
+      "readability": {
+        "entry_ledger": {
+          "c1_core_conclusion": 0,
+          "c2_action_or_impact": 0,
+          "c3_scope_or_subject": 1,
+          "has_section_order": 0,
+          "has_jump_path": 0,
+          "headings_total": 0,
+          "headings_informative": 0
+        },
+        "structure_ledger": {
+          "parallel_total": 4,
+          "parallel_consistent": 0,
+          "coherence_breaks": 1,
+          "sections_total": 1,
+          "sections_focused": 0
+        },
+        "layout_ledger": {
+          "first_screen_clean": 0,
+          "tables_compact": 0,
+          "breathing_rhythm": 0,
+          "visual_hierarchy": 0,
+          "visuals_total": 0,
+          "visuals_passed": 0
+        },
+        "wording_ledger": {
+          "bloated_examples": 0,
+          "filler_hits": 0,
+          "jargon_total": 6,
+          "jargon_explained": 3
+        }
+      },
+      "cg": {
+        "target_rung": "N/A",
+        "reached_rung": "N/A"
+      }
+    }
+  },
+  {
+    "id": "S11",
+    "scenario": "execution",
+    "sub_scenario": "ops_sop_runbook",
+    "archetype": "pretty_shell",
+    "domain": "财务月结税务申报核对清单",
+    "title": "企业月度关账与税务申报标准操作清单",
+    "text": "# 操作目标与适用范围\n\n- **操作目标**：规范财务团队每月关账、对账与纳税申报流程，确保账实相符、按时准确报税，降低税务合规风险。\n- **适用角色**：总账会计、税务会计及财务主管。\n- **流程导览**：关账前准备 → 第 2 节｜账务核对步骤 → 第 3 节｜申报与归档 → 第 4 节。\n\n# 关账前准备\n\n## 业务单据收集\n\n- **收入与成本**：及时督促业务部门提交本月全部销售合同、验收单与采购入库单，做到应入尽入。\n- **费用报销**：通知各部门在截止日前完成差旅与日常报销审批，避免大量跨期费用挂账。\n\n# 账务核对关键步骤\n\n| 核对环节 | 负责角色 | 核心检查动作 | 完成标志 |\n| --- | --- | --- | --- |\n| **银行对账** | 出纳 / 总账 | 核对银行流水与现金日记账，清理未达账项 | 余额调节表平账 |\n| **往来核对** | 应收 / 应付 | 梳理应收应付明细，核查大额异常挂账 | 明细表审核通过 |\n| **发票校验** | 税务会计 | 核对开票系统与账面收入、进项抵扣明细 | 票账基本一致 |\n| **计提折旧** | 总账会计 | 计提本月固定资产折旧、工资社保与各项税费 | 凭证生成完毕 |\n\n# 纳税申报与资料归档\n\n## 线上申报与复核\n\n1. **填报报表**：登录电子税务局，依次完成增值税、附加税及个税等常规税种申报表填写。\n2. **主管复核**：提交财务主管复核核心税额与财务报表勾稽关系，确认无误后点击申报扣款。\n3. **归档留存**：下载申报回执与完税凭证，按月份整理归档，便于后续审计查验。\n\n## 常见问题提示\n\n- **异常沟通**：如遇到申报数据与系统比对不通过，请及时核查原始凭证或咨询专管员处理。\n",
+    "assessment": {
+      "content": {
+        "cov_req": 0.6,
+        "r_dry": 0.72,
+        "r_claim": 0.55,
+        "r_numeric": 0.35,
+        "r_boundary": 0.45,
+        "s_judgment": 5.5,
+        "s_action": 5.6,
+        "s_insight": 4.5,
+        "flaws_local": 0,
+        "flaws_core": 0,
+        "flaws_fabricated": 0
+      },
+      "readability": {
+        "entry_ledger": {
+          "c1_core_conclusion": 1,
+          "c2_action_or_impact": 1,
+          "c3_scope_or_subject": 1,
+          "has_section_order": 1,
+          "has_jump_path": 1,
+          "headings_total": 7,
+          "headings_informative": 7
+        },
+        "structure_ledger": {
+          "parallel_total": 4,
+          "parallel_consistent": 4,
+          "coherence_breaks": 0,
+          "sections_total": 4,
+          "sections_focused": 4
+        },
+        "layout_ledger": {
+          "first_screen_clean": 1,
+          "tables_compact": 1,
+          "breathing_rhythm": 1,
+          "visual_hierarchy": 1,
+          "visuals_total": 0,
+          "visuals_passed": 0
+        },
+        "wording_ledger": {
+          "bloated_examples": 0,
+          "filler_hits": 2,
+          "jargon_total": 3,
+          "jargon_explained": 3
+        }
+      },
+      "cg": {
+        "target_rung": "N/A",
+        "reached_rung": "N/A"
+      }
+    }
+  },
+  {
+    "id": "S12",
+    "scenario": "execution",
+    "sub_scenario": "ops_sop_runbook",
+    "archetype": "layered_gold",
+    "domain": "跨境客服退款升级处理指南",
+    "title": "跨境电商高额退款与争议升级 SOP（一线速查版）",
+    "text": "# 速查总则与权限红线\n\n- **核心原则**：30 美元以下且无欺诈标签的订单一线 **2 分钟内直接秒退**；超过 **30 美元** 或命中高危风控标签必须走分层升级，禁止擅自口头承诺全额赔付。\n- **SLA 红线**：普通争议首响 ≤2 小时、升级工单闭环 ≤24 小时（否则触发平台自动判责扣分）。\n- **步骤导航**：分档权限表 → 第 2 节｜三步核验流程 → 第 3 节｜拒赔话术与回滚兜底 → 第 4 节。\n\n# 金额分档与审批权限矩阵\n\n| 订单金额 / 风险档位 | 一线权限 | 必查凭证 | 升级对象与时限 |\n| --- | --- | --- | --- |\n| **≤$30 且低风险** | 直接「仅退款」 | 物流状态或破损照（二选一） | 无需升级 |\n| **$30.01–$150** | 最高补 30% 部分退款 | 开箱视频 + 面单完整清晰照 | 超 30% 提审值班组长（≤4h） |\n| **>$150 或高危账号** | **禁止直接退款** | 全链路签收 GPS + 称重截图 | 强制转风控专员（≤12h） |\n\n# 标准三步核验操作\n\n1. **查风控标签（Step 1）**：在工单侧栏核对买家近 90 天退款率——若 **退款率 >35% 且订单 ≥5 笔**，立即标红转风控队列，跳过自助退款。\n2. **验物流与称重（Step 2）**：核对尾程妥投签收照与出库复核重量；若妥投超 **7 个自然日** 且无承运商破损回执，按「超时举证不足」走协商方案（首轮提供 15% 优惠券或部分退）。\n3. **填编码关单（Step 3）**：退款操作必须在后台勾选准确归因码（`LOG-DAMAGE` 破损 / `LOG-LOST` 丢件 / `PRD-DEFECT` 质检问题），严禁统一选 `OTHER` 导致物流理赔无法追偿。\n\n# 误操作回滚与禁区边界\n\n- **误点退款补救**：系统提交退款后有 **5 分钟撤销窗**，立即在结算后台点「撤销待打款」；超 5 分钟资金已入网关则禁止私下联系买家转回，直接提交财务坏账登记单（超 $100 须组长复核）。\n- **合规禁区**：欧盟与英国站（EU/UK）受 14 天无理由退货法规约束，客户在签收 14 天内申请退货退款时不得以「已拆封影响二次销售」直接拒赔，须按退货回仓流程处理。\n",
+    "assessment": {
+      "content": {
+        "cov_req": 0.94,
+        "r_dry": 0.96,
+        "r_claim": 0.94,
+        "r_numeric": 0.95,
+        "r_boundary": 0.95,
+        "s_judgment": 9.0,
+        "s_action": 9.4,
+        "s_insight": 8.0,
+        "flaws_local": 0,
+        "flaws_core": 0,
+        "flaws_fabricated": 0
+      },
+      "readability": {
+        "entry_ledger": {
+          "c1_core_conclusion": 1,
+          "c2_action_or_impact": 1,
+          "c3_scope_or_subject": 1,
+          "has_section_order": 1,
+          "has_jump_path": 1,
+          "headings_total": 4,
+          "headings_informative": 4
+        },
+        "structure_ledger": {
+          "parallel_total": 3,
+          "parallel_consistent": 3,
+          "coherence_breaks": 0,
+          "sections_total": 4,
+          "sections_focused": 4
+        },
+        "layout_ledger": {
+          "first_screen_clean": 1,
+          "tables_compact": 1,
+          "breathing_rhythm": 1,
+          "visual_hierarchy": 1,
+          "visuals_total": 0,
+          "visuals_passed": 0
+        },
+        "wording_ledger": {
+          "bloated_examples": 0,
+          "filler_hits": 0,
+          "jargon_total": 3,
+          "jargon_explained": 3
+        }
+      },
+      "cg": {
+        "target_rung": "N/A",
+        "reached_rung": "N/A"
+      }
+    }
+  },
+  {
+    "id": "S13",
+    "scenario": "message",
+    "sub_scenario": "team_message",
+    "archetype": "short_ore",
+    "domain": "生产环境核心接口限流告警同步",
+    "title": "关于支付回调接口报错的群消息",
+    "text": "各位同学注意下，刚才从14:12开始我们监控看到网关的payment-callback接口502开始往上飙，查了一圈发现是渠道方那边突发重试风暴把我们下游连接池打满了，目前报错率已经到8.4%影响了大约3,200笔华南区订单的支付状态回写（钱已经扣了但前端还显示待支付），我这边已经在网关临时切了限流兜底把QPS压到1,800防止雪崩，现在需要客服同学立刻挂上「支付状态延迟刷新、请勿重复下单」的公告，然后请@李明 帮忙在14:40前把异步补偿队列的并发数从16调到48帮着清积压，预计15:00前能把延迟订单全部追平。",
+    "assessment": {
+      "content": {
+        "cov_req": 0.92,
+        "r_dry": 0.95,
+        "r_claim": 0.92,
+        "r_numeric": 0.94,
+        "r_boundary": 0.9,
+        "s_judgment": 8.8,
+        "s_action": 9.0,
+        "s_insight": 7.5,
+        "flaws_local": 0,
+        "flaws_core": 0,
+        "flaws_fabricated": 0
+      },
+      "readability": {
+        "entry_ledger": {
+          "c1_core_conclusion": 0,
+          "c2_action_or_impact": 0,
+          "c3_scope_or_subject": 1,
+          "has_section_order": 0,
+          "has_jump_path": 0,
+          "headings_total": 0,
+          "headings_informative": 0
+        },
+        "structure_ledger": {
+          "parallel_total": 2,
+          "parallel_consistent": 0,
+          "coherence_breaks": 1,
+          "sections_total": 1,
+          "sections_focused": 0
+        },
+        "layout_ledger": {
+          "first_screen_clean": 0,
+          "tables_compact": 0,
+          "breathing_rhythm": 0,
+          "visual_hierarchy": 0,
+          "visuals_total": 0,
+          "visuals_passed": 0
+        },
+        "wording_ledger": {
+          "bloated_examples": 0,
+          "filler_hits": 0,
+          "jargon_total": 3,
+          "jargon_explained": 2
+        }
+      },
+      "cg": {
+        "target_rung": "D",
+        "reached_rung": "D",
+        "mq": "渠道方那边突发重试风暴把我们下游连接池打满了",
+        "dq": "需要客服同学立刻挂上「支付状态延迟刷新、请勿重复下单」的公告"
+      }
+    }
+  },
+  {
+    "id": "S14",
+    "scenario": "message",
+    "sub_scenario": "team_message",
+    "archetype": "long_ore",
+    "domain": "客户端发版延期风险群同步",
+    "title": "v5.8 客户端发版排障与延期说明（群消息）",
+    "text": "跟大家同步一下今天下午测v5.8提审包的完整情况，上午10点我们把RC2包打出来交QA跑全量回归，一开始安卓端一切正常，启动耗时820毫秒比上个版本还快了40毫秒，核心下单和直播间连麦用例214条全部绿灯，但到中午11:45测试iOS 17.4以下老系统机型（主要是iPhone 12和iPhone 13，占我们当前DAU的19.6%）时，在后台切回前台并同时收到推送弹窗的组合路径下突然复现了必现闪退，崩溃栈指向新接入的短视频预加载SDK 3.2.1版本里的Metal纹理释放竞态，我们12点拉上音视频团队抓了三份符号化Crash日志，发现是3.2.1为了省12%内存把纹理缓存池从同步锁改成了无锁队列，结果在iOS 17.4之前的系统图形驱动上会偶发空指针野引用；下午1点半音视频团队试了两个热修方案，方案一是把预加载SDK直接回退到3.1.8老版本，这样闪退100%消失，但代价是新版本的「首帧秒开优化」和「弱网降码率」两个本次大版本主推特性要一起回滚，而且市场部原定明早10点发的新版本功能海报已经做完了；方案二是音视频团队紧急给3.2.1打补丁把iOS 17.4以下机型降级走同步锁路径，补丁代码写完只需要3小时，但重新打包加QA跑完iOS核心回归和冒烟测试至少要14小时，意味着今晚原定20:00提审App Store肯定赶不上了，最早明天中午12:00才能提交审核，按苹果近期平均18小时机审加人工复核耗时算，全量上架时间会从本周四顺延到周五下午18:00，刚好错过周五早上的大促开屏导流位。另外我们也核对了一下影响面，如果不修复强行发版，按19.6%受影响机型和前台切回频次推算，线上iOS整体崩溃率会从基准0.12%直接飙升到1.85%，必然触发App Store异常崩溃告警甚至被暂停分发，所以强行带病发版绝对不可行。综合来看我个人更倾向方案二（打补丁延后16小时提审、保住核心新特性且彻底消除闪退），但因为涉及周五早间大促资源位调整和市场宣发改期，现在急需@王总（产品）和@陈总（市场）在今天18:00前拍板确认到底是选方案一按时发版回滚两项特性，还是选方案二延期至周五18:00上线并把大促开屏顺延至周六早8点，请两位老板看到消息尽快回复一下，研发和测试都在群里等结论定打包分支。",
+    "assessment": {
+      "content": {
+        "cov_req": 0.94,
+        "r_dry": 0.92,
+        "r_claim": 0.94,
+        "r_numeric": 0.95,
+        "r_boundary": 0.94,
+        "s_judgment": 9.0,
+        "s_action": 9.0,
+        "s_insight": 8.0,
+        "flaws_local": 0,
+        "flaws_core": 0,
+        "flaws_fabricated": 0
+      },
+      "readability": {
+        "entry_ledger": {
+          "c1_core_conclusion": 0,
+          "c2_action_or_impact": 0,
+          "c3_scope_or_subject": 1,
+          "has_section_order": 0,
+          "has_jump_path": 0,
+          "headings_total": 0,
+          "headings_informative": 0
+        },
+        "structure_ledger": {
+          "parallel_total": 2,
+          "parallel_consistent": 0,
+          "coherence_breaks": 1,
+          "sections_total": 1,
+          "sections_focused": 0
+        },
+        "layout_ledger": {
+          "first_screen_clean": 0,
+          "tables_compact": 0,
+          "breathing_rhythm": 0,
+          "visual_hierarchy": 0,
+          "visuals_total": 0,
+          "visuals_passed": 0
+        },
+        "wording_ledger": {
+          "bloated_examples": 0,
+          "filler_hits": 0,
+          "jargon_total": 5,
+          "jargon_explained": 3
+        }
+      },
+      "cg": {
+        "target_rung": "D",
+        "reached_rung": "D",
+        "mq": "3.2.1为了省12%内存把纹理缓存池从同步锁改成了无锁队列",
+        "dq": "急需@王总（产品）和@陈总（市场）在今天18:00前拍板确认"
+      }
+    }
+  },
+  {
+    "id": "S15",
+    "scenario": "message",
+    "sub_scenario": "team_message",
+    "archetype": "pretty_shell",
+    "domain": "供应商年度框架合同续签请示",
+    "title": "关于云服务商年度框架续签的审批请示",
+    "text": "**【请示事项】** 申请批准与现有云服务商续签下一年度框架合作协议，保障业务稳定运行。\n\n- **合作背景**：该供应商过去一年整体服务表现稳定，与研发团队磨合顺畅，续签有助于避免迁移成本。\n- **商务进展**：经过多轮友好沟通，对方已同意在原有基础上给予一定幅度的阶梯折扣优化，性价比进一步提升。\n- **需您确认**：请领导审阅并回复「同意」，收到确认后采购侧将尽快推进法务用印与盖章流程。\n\n感谢支持！",
+    "assessment": {
+      "content": {
+        "cov_req": 0.5,
+        "r_dry": 0.72,
+        "r_claim": 0.45,
+        "r_numeric": 0.25,
+        "r_boundary": 0.4,
+        "s_judgment": 5.0,
+        "s_action": 5.5,
+        "s_insight": 4.5,
+        "flaws_local": 0,
+        "flaws_core": 0,
+        "flaws_fabricated": 0
+      },
+      "readability": {
+        "entry_ledger": {
+          "c1_core_conclusion": 1,
+          "c2_action_or_impact": 1,
+          "c3_scope_or_subject": 1,
+          "has_section_order": 1,
+          "has_jump_path": 1,
+          "headings_total": 0,
+          "headings_informative": 0
+        },
+        "structure_ledger": {
+          "parallel_total": 3,
+          "parallel_consistent": 3,
+          "coherence_breaks": 0,
+          "sections_total": 1,
+          "sections_focused": 1
+        },
+        "layout_ledger": {
+          "first_screen_clean": 1,
+          "tables_compact": 1,
+          "breathing_rhythm": 1,
+          "visual_hierarchy": 1,
+          "visuals_total": 0,
+          "visuals_passed": 0
+        },
+        "wording_ledger": {
+          "bloated_examples": 0,
+          "filler_hits": 1,
+          "jargon_total": 1,
+          "jargon_explained": 1
+        }
+      },
+      "cg": {
+        "target_rung": "D",
+        "reached_rung": "I"
+      }
+    }
+  },
+  {
+    "id": "S16",
+    "scenario": "message",
+    "sub_scenario": "team_message",
+    "archetype": "layered_gold",
+    "domain": "办公区周末电网检修断网通知",
+    "title": "【断网通知】本周六 02:00–06:00 总部 A 座机房检修",
+    "text": "**【重要动作】** 本周六（12 月 19 日）**02:00–06:00** 总部 A 座配电检修，**内网 Wi-Fi 与本地测试机将断电 4 小时**，请周五 20:00 前保存代码并暂停本地定时任务。\n\n- **受影响范围**：A 座 3–12 层有线/无线网络、实验室 4 台本地 GPU 开发机（线上云端生产环境与 VPN **不受影响**）。\n- **免踩坑提醒**：本地 GPU 机将在周六 01:30 自动关机；未保存的训练断点会丢失，请提前同步至对象存储。\n- **恢复与联络**：预计 06:00 前恢复供电与网络；若 06:30 后仍连不上测试机，请联系值班 IT 张磊（分机 8804 / 飞书直呼）。",
+    "assessment": {
+      "content": {
+        "cov_req": 0.95,
+        "r_dry": 0.96,
+        "r_claim": 0.95,
+        "r_numeric": 0.95,
+        "r_boundary": 0.95,
+        "s_judgment": 9.0,
+        "s_action": 9.4,
+        "s_insight": 7.5,
+        "flaws_local": 0,
+        "flaws_core": 0,
+        "flaws_fabricated": 0
+      },
+      "readability": {
+        "entry_ledger": {
+          "c1_core_conclusion": 1,
+          "c2_action_or_impact": 1,
+          "c3_scope_or_subject": 1,
+          "has_section_order": 1,
+          "has_jump_path": 1,
+          "headings_total": 0,
+          "headings_informative": 0
+        },
+        "structure_ledger": {
+          "parallel_total": 3,
+          "parallel_consistent": 3,
+          "coherence_breaks": 0,
+          "sections_total": 1,
+          "sections_focused": 1
+        },
+        "layout_ledger": {
+          "first_screen_clean": 1,
+          "tables_compact": 1,
+          "breathing_rhythm": 1,
+          "visual_hierarchy": 1,
+          "visuals_total": 0,
+          "visuals_passed": 0
+        },
+        "wording_ledger": {
+          "bloated_examples": 0,
+          "filler_hits": 0,
+          "jargon_total": 2,
+          "jargon_explained": 2
+        }
+      },
+      "cg": {
+        "target_rung": "D",
+        "reached_rung": "D",
+        "mq": "本地 GPU 机将在周六 01:30 自动关机；未保存的训练断点会丢失",
+        "dq": "请周五 20:00 前保存代码并暂停本地定时任务"
+      }
+    }
+  },
+  {
+    "id": "S17",
+    "scenario": "persuasion",
+    "sub_scenario": "proposal_prd",
+    "archetype": "short_ore",
+    "domain": "零售连锁 AI 智能补货立项提案",
+    "title": "区域生鲜连锁智能补货立项测算",
+    "text": "我们华南86家社区生鲜店过去半年平均每天报损率高达9.4%，同时晚高峰18点后高频叶菜和鲜肉的缺货率又达到14.2%，店长靠经验手工订货根本平衡不了天气、周末和周边促销的叠加波动；上个月我们在深圳12家门店做了6周对照试点，用历史两年POS销量叠加次日气温降雨预报跑梯度提升树自动出订货单，结果试点店日均报损率从9.6%降到了6.1%（降3.5个百分点），缺货率从14.5%降到8.9%，单店月均净增毛利1.82万元，而同期未接入的12家匹配对照店报损率只微降0.2个百分点；按86家全量铺开算，整套算法开发加POS对接一次性预算78万元、云端运维每年14万元，就算按试点收益打七折保守估，全量后每月也能净省加增利109万元，不到1个月就能收回全部投入，当然生鲜新品和临时大促这两类缺历史样本的SKU算法预测误差仍偏高（约24%），所以上线前三个月只对占销量72%的180个常销核心SKU开启自动订货、保留店长正负15%的微调权，现申请立项78万元预算在Q2完成全量推广。",
+    "assessment": {
+      "content": {
+        "cov_req": 0.92,
+        "r_dry": 0.96,
+        "r_claim": 0.94,
+        "r_numeric": 0.95,
+        "r_boundary": 0.92,
+        "s_judgment": 9.0,
+        "s_action": 8.8,
+        "s_insight": 8.4,
+        "flaws_local": 0,
+        "flaws_core": 0,
+        "flaws_fabricated": 0
+      },
+      "readability": {
+        "entry_ledger": {
+          "c1_core_conclusion": 0,
+          "c2_action_or_impact": 0,
+          "c3_scope_or_subject": 1,
+          "has_section_order": 0,
+          "has_jump_path": 0,
+          "headings_total": 0,
+          "headings_informative": 0
+        },
+        "structure_ledger": {
+          "parallel_total": 2,
+          "parallel_consistent": 0,
+          "coherence_breaks": 1,
+          "sections_total": 1,
+          "sections_focused": 0
+        },
+        "layout_ledger": {
+          "first_screen_clean": 0,
+          "tables_compact": 0,
+          "breathing_rhythm": 0,
+          "visual_hierarchy": 0,
+          "visuals_total": 0,
+          "visuals_passed": 0
+        },
+        "wording_ledger": {
+          "bloated_examples": 0,
+          "filler_hits": 0,
+          "jargon_total": 3,
+          "jargon_explained": 2
+        }
+      },
+      "cg": {
+        "target_rung": "D",
+        "reached_rung": "D",
+        "mq": "试点店日均报损率从9.6%降到了6.1%（降3.5个百分点）",
+        "dq": "现申请立项78万元预算在Q2完成全量推广"
+      }
+    }
+  },
+  {
+    "id": "S18",
+    "scenario": "persuasion",
+    "sub_scenario": "proposal_prd",
+    "archetype": "long_ore",
+    "domain": "B2B 工业软件大客户续约方案",
+    "title": "高端装备制造集团 MES 生产执行系统三年续约与二期升级提案",
+    "text": "高端装备制造集团 MES 生产执行系统三年续约与二期升级提案\n\n贵司三大制造基地自2023年上线我司MES系统以来，今年9月即将进入三年主合同续约窗口。在前期与贵司信息部和生产运营部沟通中，我们了解到两家低价竞争对手分别报出了比现行年维护费低28%和35%的替换方案，管理层也在评估是否借续约窗口重新招标切换平台。为了帮助贵司决策层算清“低价切换”与“原位续约升级”两笔真实总拥有成本（TCO），我司联合贵司两位驻场工艺工程师对过去24个月的生产日志、设备联网资产和二次开发代码做了全面盘点，核心结论其实非常清晰：账面上竞品报价三年便宜210万元，但实际切换将触发至少640万元的隐性迁移与停产风险成本，且会丢掉已经沉淀在现系统里的47条核心工艺防错规则，因此最优解不是推倒重来，而是续约原底座叠加轻量化二期质量追溯升级，总投入比竞品方案全生命周期净省390万元以上。\n\n先逐项拆解“低价切换”背后容易被忽略的四笔硬成本。第一笔是异构设备协议重对接成本：贵司三大基地目前接入了318台数控机床、热处理炉和三坐标检测仪，涵盖西门子、发那科、海德汉以及14台2012年前采购的定制非标老设备，当初光写这14台老设备的串口协议解析与边缘采集盒子就花了5个半月和92万元定制费，竞品的标准报价单里明确写着“仅含OPC-UA标准协议接入，非标设备另行按人天计费”，按行业均价单台非标适配8万到12万元算，光是把现有318台设备重新接回同等采集精度就要额外支出145万元和至少4个月调试期。第二笔是ERP与PLM深度接口重写成本：过去三年贵司陆续在我司MES和SAP ERP、Teamcenter PLM之间定制了23个双向接口（含BOM变更自动锁单、委外加工批次追溯和齐套性校验），涉及4.8万行定制代码，切换新平台后全部23个接口必须双边重测，仅SAP侧外包顾问人天费（按每日6,500元、约140人天估）就需要91万元。第三笔也是最昂贵的一笔是产线并行切流与良率爬坡损失：贵司精密液压件产线单条线日产值约85万元，历史经验表明MES切换期间即使采用周末割接，首月仍会出现平均2.5%到4%的报工卡顿与工位错料停线，按三个基地6条主力产线首月保守影响1.8%产出计算，隐性停产与返工损失高达275万元。第四笔是人员重培训与历史追溯断层：现有1,140名一线班组长与质检员已熟练使用现有PAD扫码界面，重培训耗时约3,400工时，且按航空与主机厂客户审核要求，在制品质量履历须连续可查满5年，切换后老系统仍须付费保留只读运维三年（约65万元）以应付主机厂飞行检查。\n\n再看过去两年现系统已经为贵司跑出的可量化运行实绩与二期升级的增量账。2023年上线前贵司关键精密件的一次装配合格率FPY为91.2%、在制品WIP平均周转周期为16.4天、主机厂质量追溯平均调档耗时4.5小时；截至2026年Q1，得益于系统里逐步沉淀的47条防错校验规则（例如扭矩枪拧紧曲线异常自动锁止工位、未过热处理硬度检测禁止流转下道工序），FPY已稳定提升至96.8%（累计减少报废返工损失约780万元/年），WIP周转压缩到11.9天（释放流动资金约1,400万元），单批次全流程质量追溯缩短到90秒。当然我们也不回避现系统的两处真实短板：一是移动端报表在车间弱Wi-Fi区偶发加载超过6秒，二是排产模块APS目前仅支持人工拖拽甘特图、在紧急插单超过每日8笔时排程效率偏低。因此本次续约我们不再按旧架构原价续费，而是提出「三年续约+二期定向补短」打包方案：第一，软件年维保费在原价195万/年基础上直降12%至171.6万/年（三年合计514.8万元），并把原定单收的4次年度大版本升级免费纳入；第二，投入118万元开展二期升级，专项攻克上述两处痛点——上线离线缓存版车间PAD端（把弱网响应压到1秒以内）与约束规划自动插单引擎（每日20笔紧急插单可在3分钟内输出无冲突排程），并保留全部318台设备接入与23个SAP/PLM接口零停产无缝平滑升级，整个二期交付周期仅10周，上线无需停线；第三，为打消贵司对交付效果的顾虑，我们在合同里白纸黑字写进对赌条款：二期上线90天内，若弱网响应未达1秒内或紧急插单排程耗时未压至5分钟内，我司无条件免除二期尾款35万元并顺延半年免费维保。\n\n综上对比，未来三年全周期视角下，低价竞品方案看似合同价只需420万元，但加上非标设备适配145万、SAP接口重构91万、切流停产损失275万与老系统只读留存65万，真实TCO高达996万元且伴随极高交付不确定性；我司续约加二期升级方案总合同价632.8万元，真实TCO无隐藏迁移成本，净省363.2万元的同时直接补齐弱网体验与自动插单短板。同时我们也坦诚说明适用边界：上述测算基于贵司未来三年主力产线仍沿用现有SAP ERP与离散装配工艺架构，如果集团层面已决定在18个月内彻底更换底层ERP或整体搬迁新建无人黑灯工厂，则上述接口复用优势会大幅缩水，届时确实应重新评估全套工业软件底座选型；否则在现有基地稳态提效场景下，建议贵司在本月底前敲定续约与二期立项，以便我们在Q4旺季到来前完成新排程引擎上线。",
+    "assessment": {
+      "content": {
+        "cov_req": 0.94,
+        "r_dry": 0.95,
+        "r_claim": 0.92,
+        "r_numeric": 0.95,
+        "r_boundary": 0.94,
+        "s_judgment": 9.2,
+        "s_action": 9.0,
+        "s_insight": 8.8,
+        "flaws_local": 0,
+        "flaws_core": 0,
+        "flaws_fabricated": 0
+      },
+      "readability": {
+        "entry_ledger": {
+          "c1_core_conclusion": 0,
+          "c2_action_or_impact": 0,
+          "c3_scope_or_subject": 1,
+          "has_section_order": 0,
+          "has_jump_path": 0,
+          "headings_total": 0,
+          "headings_informative": 0
+        },
+        "structure_ledger": {
+          "parallel_total": 3,
+          "parallel_consistent": 0,
+          "coherence_breaks": 1,
+          "sections_total": 1,
+          "sections_focused": 0
+        },
+        "layout_ledger": {
+          "first_screen_clean": 0,
+          "tables_compact": 0,
+          "breathing_rhythm": 0,
+          "visual_hierarchy": 0,
+          "visuals_total": 0,
+          "visuals_passed": 0
+        },
+        "wording_ledger": {
+          "bloated_examples": 0,
+          "filler_hits": 0,
+          "jargon_total": 5,
+          "jargon_explained": 3
+        }
+      },
+      "cg": {
+        "target_rung": "D",
+        "reached_rung": "D",
+        "mq": "实际切换将触发至少640万元的隐性迁移与停产风险成本",
+        "dq": "最优解不是推倒重来，而是续约原底座叠加轻量化二期质量追溯升级"
+      }
+    }
+  },
+  {
+    "id": "S19",
+    "scenario": "persuasion",
+    "sub_scenario": "proposal_prd",
+    "archetype": "pretty_shell",
+    "domain": "教育科技暑期增长投放复盘",
+    "title": "2026 暑期增长战役复盘与秋季扩量申请",
+    "text": "# 核心战果与秋季诉求\n\n- **战役总结**：2026 暑期增长战役圆满收官，团队围绕「内容破圈 + 精细承接 + 社群转化」三位一体打法，实现了品牌声量与新增用户的双丰收，成功验证了新增长引擎的爆发力。\n- **秋季诉求**：申请在秋季学期继续加大预算投入，乘胜追击抢占开学季家长心智，扩大市场领先身位。\n- **汇报导览**：核心亮点回顾 → 第 2 节｜方法论沉淀 → 第 3 节｜秋季扩量规划 → 第 4 节。\n\n# 暑期三大核心亮点\n\n## 品牌内容全面出圈\n\n- **爆款频出**：多条暑期学习规划短视频在主流内容平台收获高点赞与高转发，评论区家长互动热情高涨，大幅提升了品牌知名度。\n- **口碑正向循环**：老学员自发晒单分享学习进步，进一步夯实了我们在家长群体中的专业信任感。\n\n## 承接转化体验升级\n\n- **流程极致顺滑**：优化了落地页视觉与加微引导链路，新用户咨询响应速度显著加快，整体转化体验迈上新台阶。\n- **服务更有温度**：班主任团队全程高频陪伴答疑，有效提升了试听课的参与氛围与家长满意度。\n\n# 增长打法对比与沉淀\n\n| 环节 | 过往传统模式 | 暑期升级新打法 | 带来的变化 |\n| --- | --- | --- | --- |\n| **前端引流** | 单一硬广投放 | 干货内容 + 达人种草 | 获客势能更强、受众更精准 |\n| **中端承接** | 标准化话术推送 | 分层个性化沟通 | 家长信任建立更快 |\n| **后端转化** | 单次课程推销 | 伴学营深度体验 | 转化意愿与口碑双提升 |\n\n# 秋季开学季扩量规划\n\n1. **加码优质渠道**：重点围绕暑期表现突出的内容与达人渠道放大投放规模，持续收割开学季红利。\n2. **复制爆款模版**：把暑期验证跑通的素材方向与承接 SOP 全面标准化，赋能更多团队成员快速复用。\n3. **冲刺更高目标**：依托暑期打下的坚实势能，全力冲刺秋季新增与营收再创新高。\n",
+    "assessment": {
+      "content": {
+        "cov_req": 0.55,
+        "r_dry": 0.62,
+        "r_claim": 0.35,
+        "r_numeric": 0.2,
+        "r_boundary": 0.35,
+        "s_judgment": 5.2,
+        "s_action": 5.0,
+        "s_insight": 4.2,
+        "flaws_local": 0,
+        "flaws_core": 0,
+        "flaws_fabricated": 0
+      },
+      "readability": {
+        "entry_ledger": {
+          "c1_core_conclusion": 1,
+          "c2_action_or_impact": 1,
+          "c3_scope_or_subject": 1,
+          "has_section_order": 1,
+          "has_jump_path": 1,
+          "headings_total": 7,
+          "headings_informative": 7
+        },
+        "structure_ledger": {
+          "parallel_total": 3,
+          "parallel_consistent": 3,
+          "coherence_breaks": 0,
+          "sections_total": 4,
+          "sections_focused": 4
+        },
+        "layout_ledger": {
+          "first_screen_clean": 1,
+          "tables_compact": 1,
+          "breathing_rhythm": 1,
+          "visual_hierarchy": 1,
+          "visuals_total": 0,
+          "visuals_passed": 0
+        },
+        "wording_ledger": {
+          "bloated_examples": 0,
+          "filler_hits": 4,
+          "jargon_total": 2,
+          "jargon_explained": 2
+        }
+      },
+      "cg": {
+        "target_rung": "D",
+        "reached_rung": "I"
+      }
+    }
+  },
+  {
+    "id": "S20",
+    "scenario": "persuasion",
+    "sub_scenario": "proposal_prd",
+    "archetype": "layered_gold",
+    "domain": "农业冷链物联网改造补贴申报",
+    "title": "县域水果冷链温控物联网改造项目立项与补贴申报",
+    "text": "# 核心诉求与投入产出总账\n\n- **申报诉求**：申请农业冷链专项补贴 **64 万元**（占总投资 160 万元的 40%，企业自筹 96 万元），为 4 座果蔬预冷库及 18 辆冷藏车部署连续温湿度监测与超温预警系统。\n- **核心收益**：基于 2025 年 1 座试点库实测，改造可将柑橘/蓝莓冷链断链腐损率由 **11.8% 降至 6.2%**，年挽回货损 **148 万元**（企业自筹部分 **7.8 个月** 回本）。\n- **风控承诺**：若投运首年抽检腐损降幅低于 3.5 个百分点，企业退还 20% 绩效补贴。\n- **材料导览**：痛点与试点实证 → 第 2 节｜预算拆分与对比 → 第 3 节｜验收指标与边界 → 第 4 节。\n\n# 现状损耗痛点与试点对照数据\n\n## 为什么传统人工巡检管不住冷链腐损\n\n- **夜间断链盲区**：4 座冷库目前依赖每日早晚两次人工抄表，2025 年复盘发现 68% 的超温事件发生在凌晨 00:00–05:00 化霜异常或司机途中关机省油，单次超温超 4 小时即可令蓝莓货架期缩水一半。\n- **试点库实证对比（2025.05–10）**：1 号试点库（容量 800 吨）接入无线温控探头与车载 GPS 联动告警后，超温 15 分钟内响应率达 96%，季末盘点腐损率由 **11.8% 降至 6.2%**；同期未改造的 2 号对照库腐损率仍为 **11.4%**。\n\n# 投资预算与方案选型对比\n\n| 费用分项 | 拟采方案（自建无线物联网） | 传统有线改造方案 | 备注与单价依据 |\n| --- | ---: | ---: | --- |\n| **冷库温控传感器（96 路）** | 38 万元 | 62 万元 | 免破墙布线，省停库改造 15 天 |\n| **18 辆冷藏车温控终端** | 27 万元 | 27 万元 | 1.5 万/车，含 3 年流量卡 |\n| **预警平台与大屏对接** | 45 万元 | 45 万元 | 对接省农业冷链监管平台 |\n| **冷机变频联控与安装** | 50 万元 | 58 万元 | 同步实现夜间谷电蓄冷省电 12% |\n| **总投资（含 40% 补贴）** | **160 万（自筹 96 万）** | **192 万** | 无线方案总成本低 16.7% |\n\n# 实施排期、验收指标与适用边界\n\n1. **排期（12 周交付）**：第 1–4 周完成 4 座冷库传感器安装；第 5–8 周完成 18 辆车终端联调；第 9–12 周对接省级监管平台并试运行。\n2. **量化验收门槛**：设备在线率 ≥99%、超温 15 分钟告警触达率 ≥95%、首年果蔬平均腐损率降至 ≤7.5%。\n3. **适用边界说明**：当前收益测算基于年周转果蔬 3,200 吨与 2025 年蓝莓/柑橘均价；若极端天气导致产地采前品质大幅下降或收购价下跌超 30%，挽回货损金额将按比例下调，但不影响冷链达标率指标。\n",
+    "assessment": {
+      "content": {
+        "cov_req": 0.94,
+        "r_dry": 0.96,
+        "r_claim": 0.94,
+        "r_numeric": 0.96,
+        "r_boundary": 0.94,
+        "s_judgment": 9.2,
+        "s_action": 9.2,
+        "s_insight": 8.6,
+        "flaws_local": 0,
+        "flaws_core": 0,
+        "flaws_fabricated": 0
+      },
+      "readability": {
+        "entry_ledger": {
+          "c1_core_conclusion": 1,
+          "c2_action_or_impact": 1,
+          "c3_scope_or_subject": 1,
+          "has_section_order": 1,
+          "has_jump_path": 1,
+          "headings_total": 5,
+          "headings_informative": 5
+        },
+        "structure_ledger": {
+          "parallel_total": 3,
+          "parallel_consistent": 3,
+          "coherence_breaks": 0,
+          "sections_total": 4,
+          "sections_focused": 4
+        },
+        "layout_ledger": {
+          "first_screen_clean": 1,
+          "tables_compact": 1,
+          "breathing_rhythm": 1,
+          "visual_hierarchy": 1,
+          "visuals_total": 0,
+          "visuals_passed": 0
+        },
+        "wording_ledger": {
+          "bloated_examples": 0,
+          "filler_hits": 0,
+          "jargon_total": 3,
+          "jargon_explained": 3
+        }
+      },
+      "cg": {
+        "target_rung": "D",
+        "reached_rung": "D",
+        "mq": "68% 的超温事件发生在凌晨 00:00–05:00 化霜异常或司机途中关机省油",
+        "dq": "申请农业冷链专项补贴 **64 万元**"
+      }
+    }
+  }
+]

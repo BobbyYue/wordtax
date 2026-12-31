@@ -1,0 +1,380 @@
+[
+  {
+    "arm": "A_v236",
+    "doc": "doc1_prd",
+    "model": "flash",
+    "C_unc": 81,
+    "acc_cap": 72,
+    "C": 72,
+    "E": 91,
+    "V": 66,
+    "caps_n": 0,
+    "bogus_rx_n": 0,
+    "bogus_rx": [],
+    "all_rx": [
+      [
+        "cov_req / r_coherence",
+        "补齐第四章「埋点」规格或修正导航目录"
+      ],
+      [
+        "s_action / r_boundary",
+        "补充关键边界参数与 ERR_IDEMPOTENT_IN_FLIGHT 前端流转映射"
+      ],
+      [
+        "r_claim / s_action",
+        "为外部规范与接口依赖补全可定位引用"
+      ]
+    ],
+    "flaws": [
+      2,
+      0
+    ]
+  },
+  {
+    "arm": "A_v236",
+    "doc": "doc1_prd",
+    "model": "pro",
+    "C_unc": 68,
+    "acc_cap": 0,
+    "C": 0,
+    "E": 84,
+    "V": 0,
+    "caps_n": 0,
+    "bogus_rx_n": 0,
+    "bogus_rx": [],
+    "all_rx": [
+      [
+        "cov_req / s_action / E1.roadmap_preview",
+        "补全「埋点」交付与研发硬参数，消除导航失约与开发断点"
+      ],
+      [
+        "r_boundary / s_judgment / E2.r_coherence",
+        "闭合幂等态边界：`ERR_IDEMPOTENT_IN_FLIGHT` 前端映射与可重试态表单锁定"
+      ],
+      [
+        "r_boundary / s_action",
+        "补齐前置异常态、终态文案分层及对应 QA 验收用例"
+      ]
+    ],
+    "flaws": [
+      4,
+      1
+    ]
+  },
+  {
+    "arm": "A_v236",
+    "doc": "doc2_sop",
+    "model": "flash",
+    "C_unc": 0,
+    "acc_cap": 0,
+    "C": 0,
+    "E": 41,
+    "V": 0,
+    "caps_n": 0,
+    "bogus_rx_n": 0,
+    "bogus_rx": [],
+    "all_rx": [
+      [
+        "r_dry",
+        "删除空泛理念节并重写首屏为应急决策摘要"
+      ],
+      [
+        "r_boundary",
+        "补齐量化阈值、防脑裂前提与可执行动作细节"
+      ],
+      [
+        "r_numeric",
+        "修正指标口径矛盾、清理空话并绑定权威来源"
+      ]
+    ],
+    "flaws": [
+      2,
+      1
+    ]
+  },
+  {
+    "arm": "A_v236",
+    "doc": "doc2_sop",
+    "model": "pro",
+    "C_unc": 8,
+    "acc_cap": 20,
+    "C": 8,
+    "E": 49,
+    "V": 4,
+    "caps_n": 0,
+    "bogus_rx_n": 0,
+    "bogus_rx": [],
+    "all_rx": [
+      [
+        "accuracy_cap / r_boundary / r_numeric",
+        "修复主从防脑裂与回切安全硬伤，纠正切换后验收指标口径"
+      ],
+      [
+        "r_dry / E1.lead_hit / E2.r_coherence",
+        "删空开篇口号、第1节全段及文末套话，重写实战首屏结论并对齐导览"
+      ],
+      [
+        "s_action / s_judgment / cov_req / E3.s_layout",
+        "补全量化阈值、工具链接、责任主体与分场景结构化清单/表格"
+      ]
+    ],
+    "flaws": [
+      1,
+      1
+    ]
+  },
+  {
+    "arm": "A_v236",
+    "doc": "doc3_exp",
+    "model": "flash",
+    "C_unc": 80,
+    "acc_cap": 100,
+    "C": 80,
+    "E": 93,
+    "V": 74,
+    "caps_n": 0,
+    "bogus_rx_n": 2,
+    "bogus_rx": [
+      "补齐关键误差与延迟的量化数量级锚点",
+      "增加方案选型对照与常见回拨处置动作"
+    ],
+    "all_rx": [
+      [
+        "r_numeric / non_obvious",
+        "补齐关键误差与延迟的量化数量级锚点"
+      ],
+      [
+        "s_action / reader_bottleneck",
+        "增加方案选型对照与常见回拨处置动作"
+      ],
+      [
+        "r_boundary / r_wall",
+        "补充硬件同步失效边界并拆分长句段落"
+      ]
+    ],
+    "flaws": [
+      0,
+      0
+    ]
+  },
+  {
+    "arm": "A_v236",
+    "doc": "doc3_exp",
+    "model": "pro",
+    "C_unc": 75,
+    "acc_cap": 90,
+    "C": 75,
+    "E": 91,
+    "V": 68,
+    "caps_n": 0,
+    "bogus_rx_n": 2,
+    "bogus_rx": [
+      "修正第38行TrueTime区间不变量表述并补齐关键量化尺度",
+      "补齐中间态工程选型规则、TrueTime异常边界与可落地动作"
+    ],
+    "all_rx": [
+      [
+        "r_numeric / flaws_local",
+        "修正第38行TrueTime区间不变量表述并补齐关键量化尺度"
+      ],
+      [
+        "s_action / r_boundary",
+        "补齐中间态工程选型规则、TrueTime异常边界与可落地动作"
+      ],
+      [
+        "r_claim / r_term / r_wall",
+        "补齐经验主张出处、简注第四节术语并切分长句"
+      ]
+    ],
+    "flaws": [
+      1,
+      0
+    ]
+  },
+  {
+    "arm": "B_v240",
+    "doc": "doc1_prd",
+    "model": "flash",
+    "C_unc": 79,
+    "acc_cap": 72,
+    "C": 72,
+    "E": 92,
+    "V": 66,
+    "caps_n": 0,
+    "bogus_rx_n": 0,
+    "bogus_rx": [],
+    "all_rx": [
+      [
+        "s_action / s_judgment",
+        "补全提交接口契约、错误码状态映射及 ERR_IDEMPOTENT_IN_FLIGHT 前端处理"
+      ],
+      [
+        "cov_req / r_claim / roadmap_preview",
+        "补齐导航承诺的埋点规格并消除「见表单规范」悬空引用"
+      ],
+      [
+        "r_boundary",
+        "明确前端超时阈值、幂等键重置/TTL 规则及前置查询异常兜底"
+      ]
+    ],
+    "flaws": [
+      2,
+      0
+    ]
+  },
+  {
+    "arm": "B_v240",
+    "doc": "doc1_prd",
+    "model": "pro",
+    "C_unc": 74,
+    "acc_cap": 0,
+    "C": 0,
+    "E": 87,
+    "V": 0,
+    "caps_n": 0,
+    "bogus_rx_n": 0,
+    "bogus_rx": [],
+    "all_rx": [
+      [
+        "s_action",
+        "补全提交接口契约、表单规范出处与 ERR_IDEMPOTENT_IN_FLIGHT 状态映射"
+      ],
+      [
+        "r_boundary",
+        "补齐超时与 TTL 阈值、RETRYABLE_ERR 表单锁定及前置接口失败兜底"
+      ],
+      [
+        "cov_req",
+        "对齐阅读导航与第四节标题，补齐埋点规格及缺漏 QA 验收用例"
+      ]
+    ],
+    "flaws": [
+      3,
+      1
+    ]
+  },
+  {
+    "arm": "B_v240",
+    "doc": "doc2_sop",
+    "model": "flash",
+    "C_unc": 0,
+    "acc_cap": 0,
+    "C": 0,
+    "E": 44,
+    "V": 0,
+    "caps_n": 0,
+    "bogus_rx_n": 0,
+    "bogus_rx": [],
+    "all_rx": [
+      [
+        "r_boundary",
+        "补全触发阈值、防脑裂隔离顺序与回滚禁忌红线"
+      ],
+      [
+        "s_action",
+        "将抽象步骤改写为可定位入口、命令与无歧义验收标准"
+      ],
+      [
+        "r_dry",
+        "删除理念散文与复盘空话，首屏改写为应急决策摘要"
+      ]
+    ],
+    "flaws": [
+      2,
+      3
+    ]
+  },
+  {
+    "arm": "B_v240",
+    "doc": "doc2_sop",
+    "model": "pro",
+    "C_unc": 10,
+    "acc_cap": 20,
+    "C": 10,
+    "E": 51,
+    "V": 5,
+    "caps_n": 0,
+    "bogus_rx_n": 0,
+    "bogus_rx": [],
+    "all_rx": [
+      [
+        "content.accuracy_cap / content.r_boundary / content.r_numeric",
+        "先解硬伤封顶：补齐防脑裂隔离顺序、回滚禁忌并修正验收指标口径"
+      ],
+      [
+        "content.r_dry / readability.E1.lead_hit / readability.E1.roadmap_preview",
+        "砍掉空话理念注水块，将首屏重构为应急触发与前置核查卡"
+      ],
+      [
+        "content.s_action / content.s_judgment / content.r_claim",
+        "把模糊流程改写为带阈值、命令、入口与兜底的可执行 Runbook"
+      ]
+    ],
+    "flaws": [
+      1,
+      1
+    ]
+  },
+  {
+    "arm": "B_v240",
+    "doc": "doc3_exp",
+    "model": "flash",
+    "C_unc": 89,
+    "acc_cap": 100,
+    "C": 89,
+    "E": 90,
+    "V": 80,
+    "caps_n": 0,
+    "bogus_rx_n": 0,
+    "bogus_rx": [],
+    "all_rx": [
+      [
+        "reader_bottleneck / cov_req",
+        "补全 TrueTime「提交等待」的区间不重叠推导链"
+      ],
+      [
+        "r_boundary / boundary_counterexample",
+        "精确 Lamport 并发边界表述并补齐“单向蕴含”陷阱与 HLC 参照"
+      ],
+      [
+        "E3.r_wall / s_layout",
+        "拆细 2–3 句复合长列表项以压降文本墙密度"
+      ]
+    ],
+    "flaws": [
+      0,
+      0
+    ]
+  },
+  {
+    "arm": "B_v240",
+    "doc": "doc3_exp",
+    "model": "pro",
+    "C_unc": 83,
+    "acc_cap": 20,
+    "C": 20,
+    "E": 89,
+    "V": 18,
+    "caps_n": 0,
+    "bogus_rx_n": 0,
+    "bogus_rx": [],
+    "all_rx": [
+      [
+        "cov_req / r_claim (flaws_core)",
+        "修正 Spanner TrueTime 提交等待的数学不变量并补齐时间戳取值规则"
+      ],
+      [
+        "r_boundary / s_insight (flaws_local)",
+        "收敛“只有两条真出路”绝对化表述，补齐 Lamport 逆命题盲区与 HLC/TSO 工业方案"
+      ],
+      [
+        "E3 (r_wall / s_layout / s_page) / E4 (r_term / s_purity)",
+        "拆短高密度长行（压低 r_wall）并消除“死锁”等术语歧义"
+      ]
+    ],
+    "flaws": [
+      1,
+      1
+    ]
+  }
+]

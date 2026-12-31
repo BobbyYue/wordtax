@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WordTax 表达四维权重 · 真实文档人工盲排与回归拟合台</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; background: #f4f6f5; color: #16211d;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 14px; line-height: 1.65;
+    }
+    .shell { max-width: 1240px; margin: 0 auto; padding: 20px 18px 48px; }
+    .hero {
+      background: #144d38; color: #fff; border-radius: 14px; padding: 22px 26px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 20px; }
+    .hero p { margin: 0; font-size: 13px; color: rgba(255,255,255,.86); max-width: 760px; }
+    .mode-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      border: 1px solid #cbd7d1; background: #fff; color: #16211d; border-radius: 8px;
+      padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; transition: .15s;
+    }
+    .btn:hover { background: #edf4f0; border-color: #176246; }
+    .btn-primary { background: #176246; color: #fff; border-color: #176246; }
+    .btn-primary:hover { background: #124d37; }
+    .btn-ghost { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.32); }
+    .btn-ghost:hover { background: rgba(255,255,255,.24); }
+    .btn-ghost.active { background: #fff; color: #144d38; border-color: #fff; }
+    .progress-wrap {
+      margin: 16px 0; background: #fff; border: 1px solid #d5e0da; border-radius: 12px;
+      padding: 12px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .pbar-track { flex: 1; min-width: 180px; height: 8px; background: #e5ede9; border-radius: 99px; overflow: hidden; }
+    .pbar-fill { height: 100%; background: #176246; width: 0%; transition: width .2s; }
+    .meta-tag { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #e8f5ee; color: #14533b; }
+    .arena { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+    @media (max-width: 900px) { .arena { grid-template-columns: 1fr; } }
+    .doc-card {
+      background: #fff; border: 2px solid #d5e0da; border-radius: 12px; display: flex; flex-direction: column;
+      overflow: hidden; transition: border-color .15s, box-shadow .15s;
+    }
+    .doc-card.selected { border-color: #176246; box-shadow: 0 0 0 3px rgba(23,98,70,.16); }
+    .doc-hd {
+      background: #f0f5f2; padding: 10px 16px; border-bottom: 1px solid #dce6e0;
+      display: flex; justify-content: space-between; align-items: center; font-weight: 700;
+    }
+    .doc-body {
+      padding: 16px 18px; max-height: 520px; overflow-y: auto; font-size: 13.5px; line-height: 1.7;
+    }
+    .doc-body h2 { font-size: 16px; margin: 0 0 10px; color: #0f2c22; }
+    .doc-body h3 { font-size: 14.5px; margin: 14px 0 6px; color: #17523b; border-bottom: 1px solid #e6eeea; padding-bottom: 3px; }
+    .doc-body p { margin: 0 0 10px; }
+    .doc-body ul { margin: 0 0 10px; padding-left: 20px; }
+    .doc-body li { margin-bottom: 5px; }
+    .doc-body code { background: #eef3f0; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+    .tbl-wrap { overflow-x: auto; margin: 8px 0 12px; }
+    .doc-body table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .doc-body th, .doc-body td { border: 1px solid #d8e2dc; padding: 5px 8px; text-align: left; }
+    .doc-body th { background: #f2f7f4; font-weight: 700; }
+    .vote-bar {
+      margin-top: 16px; background: #fff; border: 1px solid #d5e0da; border-radius: 12px;
+      padding: 14px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .vote-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .vbtn {
+      border: 1.5px solid #c3d3cb; background: #fff; border-radius: 8px; padding: 8px 13px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .vbtn:hover { background: #ebf5ef; border-color: #176246; }
+    .vbtn.pick-l { border-color: #2b6cb0; color: #1b4d82; }
+    .vbtn.pick-l.active { background: #1e5aa8; color: #fff; border-color: #1e5aa8; }
+    .vbtn.pick-r { border-color: #176246; color: #124d37; }
+    .vbtn.pick-r.active { background: #176246; color: #fff; border-color: #176246; }
+    .result-panel {
+      margin-top: 20px; background: #fff; border: 1px solid #d5e0da; border-radius: 14px; padding: 22px 24px;
+    }
+    .result-panel h2 { margin: 0 0 8px; font-size: 18px; color: #113c2c; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 14px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    .res-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    .res-table th, .res-table td { border-bottom: 1px solid #e3ebe6; padding: 8px 10px; text-align: left; }
+    .res-table th { background: #f3f7f5; font-weight: 700; }
+    .num { text-align: right !important; font-variant-numeric: tabular-nums; }
+    .bar-row { margin: 8px 0; }
+    .bar-hd { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+    .bar-tr { height: 10px; background: #e8efeb; border-radius: 99px; overflow: hidden; }
+    .bar-fl { height: 100%; background: #176246; border-radius: 99px; }
+    .callout { background: #f2f8f5; border-left: 4px solid #176246; padding: 10px 14px; border-radius: 6px; font-size: 13px; margin-top: 12px; }
+    .muted { color: #566760; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div>
+      <h1>WordTax 表达四维权重 · 真实文档人工盲排打标台</h1>
+      <p>完全盲测（打分完成前不显示任何维度标签）。每组左右两篇来自同一份真实业务文档、事实数据完全一致，仅呈现方式不同；请凭真实人眼 3 分钟速读体验二选一，完成后浏览器将实时跑去量纲 Bradley-Terry 回归并输出你的真实人眼权重。</p>
+    </div>
+    <div class="mode-bar">
+      <button id="mode-quick" class="btn btn-ghost active" type="button">快测模式（12 组 · ~2 分钟）</button>
+      <button id="mode-full" class="btn btn-ghost" type="button">完整模式（24 组 · ~4 分钟）</button>
+      <button id="btn-show-res" class="btn btn-ghost" type="button">查看当前拟合结果</button>
+    </div>
+  </header>
+
+  <section id="bench-area">
+    <div class="progress-wrap">
+      <div>
+        <span id="pair-counter" style="font-weight:700;font-size:15px">第 1 / 12 组</span>
+        <span id="pair-genre" class="meta-tag" style="margin-left:8px"></span>
+        <span id="pair-role" class="muted" style="margin-left:8px;font-size:13px"></span>
+      </div>
+      <div class="pbar-track"><div id="pbar-fill" class="pbar-fill"></div></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span id="done-count" class="muted" style="font-size:12.5px">已选 0 组</span>
+        <button id="btn-prev" class="btn" type="button">上一组</button>
+        <button id="btn-next" class="btn" type="button">下一组</button>
+      </div>
+    </div>
+
+    <div class="arena">
+      <article id="card-left" class="doc-card">
+        <div class="doc-hd"><span>版本 A（左侧）</span><span id="left-badge" class="muted" style="font-size:12px"></span></div>
+        <div id="body-left" class="doc-body"></div>
+      </article>
+      <article id="card-right" class="doc-card">
+        <div class="doc-hd"><span>版本 B（右侧）</span><span id="right-badge" class="muted" style="font-size:12px"></span></div>
+        <div id="body-right" class="doc-body"></div>
+      </article>
+    </div>
+
+    <div class="vote-bar">
+      <div class="vote-btns">
+        <span class="muted" style="align-self:center;font-size:13px;font-weight:600">左侧 A 更好：</span>
+        <button class="vbtn pick-l" data-side="L" data-str="3" type="button">A 好得多 (3)</button>
+        <button class="vbtn pick-l" data-side="L" data-str="2" type="button">A 明显更好 (2)</button>
+        <button class="vbtn pick-l" data-side="L" data-str="1" type="button">A 略好 (1)</button>
+      </div>
+      <div class="vote-btns">
+        <span class="muted" style="align-self:center;font-size:13px;font-weight:600">右侧 B 更好：</span>
+        <button class="vbtn pick-r" data-side="R" data-str="1" type="button">B 略好 (1)</button>
+        <button class="vbtn pick-r" data-side="R" data-str="2" type="button">B 明显更好 (2)</button>
+        <button class="vbtn pick-r" data-side="R" data-str="3" type="button">B 好得多 (3)</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result-area" class="result-panel hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div>
+        <h2>人工盲排 Bradley-Terry 回归拟合结果</h2>
+        <div id="res-subtitle" class="muted" style="font-size:13px"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="btn-back" class="btn" type="button">返回继续打标</button>
+        <button id="btn-export" class="btn btn-primary" type="button">导出 JSON（发回汇总拟合）</button>
+        <button id="btn-reset" class="btn" type="button">清空重测</button>
+      </div>
+    </div>
+
+    <div id="res-callout" class="callout"></div>
+
+    <div class="grid-2">
+      <div>
+        <h3 style="margin:0 0 8px;font-size:15px">你的实时拟合权重 vs AI 跨模型对照 vs 当前默认</h3>
+        <table class="res-table">
+          <thead>
+            <tr>
+              <th>表达维度</th>
+              <th class="num">你的盲排拟合</th>
+              <th class="num">你的强度加权</th>
+              <th class="num">AI 96次盲排</th>
+              <th class="num">当前线上默认</th>
+            </tr>
+          </thead>
+          <tbody id="res-tbody"></tbody>
+        </table>
+      </div>
+      <div>
+        <h3 style="margin:0 0 8px;font-size:15px">权重可视化与显著性检验</h3>
+        <div id="res-bars"></div>
+        <div id="res-tests" style="margin-top:14px;font-size:13px"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const DATA = {"pairs": [{"id": "H01", "doc": "D1", "title": "星云零售 SaaS 华东区周度续费异动诊断（虚构演示）", "genre": "经营数据分析 · 决策评审", "role": "假设你是只有 3 分钟速读拍板的业务负责人", "left_var": "E4", "right_var": "E3", "left_key": "D1_E4", "right_key": "D1_E3", "in_quick": true}, {"id": "H02", "doc": "D1", "title": "星云零售 SaaS 华东区周度续费异动诊断（虚构演示）", "genre": "经营数据分析 · 决策评审", "role": "假设你是只有 3 分钟速读拍板的业务负责人", "left_var": "E1", "right_var": "E4", "left_key": "D1_E1", "right_key": "D1_E4", "in_quick": true}, {"id": "H03", "doc": "D2", "title": "Anthropic 自助数据分析四层工程栈", "genre": "技术架构深读 · 深度认知", "role": "假设你是评估外部架构能否借鉴的技术负责人", "left_var": "E4", "right_var": "E3", "left_key": "D2_E4", "right_key": "D2_E3", "in_quick": true}, {"id": "H04", "doc": "D1", "title": "星云零售 SaaS 华东区周度续费异动诊断（虚构演示）", "genre": "经营数据分析 · 决策评审", "role": "假设你是只有 3 分钟速读拍板的业务负责人", "left_var": "E2", "right_var": "E1", "left_key": "D1_E2", "right_key": "D1_E1", "in_quick": true}, {"id": "H05", "doc": "D3", "title": "Gemini 4 Neon 访谈与模型选型", "genre": "行业研报 · 模型路由选型", "role": "假设你是 3 分钟内敲定模型路由的研发经理", "left_var": "E4", "right_var": "E2", "left_key": "D3_E4", "right_key": "D3_E2", "in_quick": true}, {"id": "H06", "doc": "D4", "title": "基本无害的 SKILL 选型与使用手册", "genre": "工具手册 · 操作执行", "role": "假设你是准备立刻选工具上手的一线员工", "left_var": "E4", "right_var": "E2", "left_key": "D4_E4", "right_key": "D4_E2", "in_quick": true}, {"id": "H07", "doc": "D4", "title": "基本无害的 SKILL 选型与使用手册", "genre": "工具手册 · 操作执行", "role": "假设你是准备立刻选工具上手的一线员工", "left_var": "E2", "right_var": "E3", "left_key": "D4_E2", "right_key": "D4_E3", "in_quick": true}, {"id": "H08", "doc": "D4", "title": "基本无害的 SKILL 选型与使用手册", "genre": "工具手册 · 操作执行", "role": "假设你是准备立刻选工具上手的一线员工", "left_var": "E2", "right_var": "E1", "left_key": "D4_E2", "right_key": "D4_E1", "in_quick": true}, {"id": "H09", "doc": "D3", "title": "Gemini 4 Neon 访谈与模型选型", "genre": "行业研报 · 模型路由选型", "role": "假设你是 3 分钟内敲定模型路由的研发经理", "left_var": "E1", "right_var": "E3", "left_key": "D3_E1", "right_key": "D3_E3", "in_quick": true}, {"id": "H10", "doc": "D3", "title": "Gemini 4 Neon 访谈与模型选型", "genre": "行业研报 · 模型路由选型", "role": "假设你是 3 分钟内敲定模型路由的研发经理", "left_var": "E1", "right_var": "E4", "left_key": "D3_E1", "right_key": "D3_E4", "in_quick": true}, {"id": "H11", "doc": "D2", "title": "Anthropic 自助数据分析四层工程栈", "genre": "技术架构深读 · 深度认知", "role": "假设你是评估外部架构能否借鉴的技术负责人", "left_var": "E1", "right_var": "E3", "left_key": "D2_E1", "right_key": "D2_E3", "in_quick": true}, {"id": "H12", "doc": "D2", "title": "Anthropic 自助数据分析四层工程栈", "genre": "技术架构深读 · 深度认知", "role": "假设你是评估外部架构能否借鉴的技术负责人", "left_var": "E2", "right_var": "E3", "left_key": "D2_E2", "right_key": "D2_E3", "in_quick": true}, {"id": "H13", "doc": "D2", "title": "Anthropic 自助数据分析四层工程栈", "genre": "技术架构深读 · 深度认知", "role": "假设你是评估外部架构能否借鉴的技术负责人", "left_var": "E1", "right_var": "E4", "left_key": "D2_E1", "right_key": "D2_E4", "in_quick": false}, {"id": "H14", "doc": "D1", "title": "星云零售 SaaS 华东区周度续费异动诊断（虚构演示）", "genre": "经营数据分析 · 决策评审", "role": "假设你是只有 3 分钟速读拍板的业务负责人", "left_var": "E3", "right_var": "E1", "left_key": "D1_E3", "right_key": "D1_E1", "in_quick": false}, {"id": "H15", "doc": "D2", "title": "Anthropic 自助数据分析四层工程栈", "genre": "技术架构深读 · 深度认知", "role": "假设你是评估外部架构能否借鉴的技术负责人", "left_var": "E4", "right_var": "E2", "left_key": "D2_E4", "right_key": "D2_E2", "in_quick": false}, {"id": "H16", "doc": "D3", "title": "Gemini 4 Neon 访谈与模型选型", "genre": "行业研报 · 模型路由选型", "role": "假设你是 3 分钟内敲定模型路由的研发经理", "left_var": "E2", "right_var": "E3", "left_key": "D3_E2", "right_key": "D3_E3", "in_quick": false}, {"id": "H17", "doc": "D3", "title": "Gemini 4 Neon 访谈与模型选型", "genre": "行业研报 · 模型路由选型", "role": "假设你是 3 分钟内敲定模型路由的研发经理", "left_var": "E1", "right_var": "E2", "left_key": "D3_E1", "right_key": "D3_E2", "in_quick": false}, {"id": "H18", "doc": "D1", "title": "星云零售 SaaS 华东区周度续费异动诊断（虚构演示）", "genre": "经营数据分析 · 决策评审", "role": "假设你是只有 3 分钟速读拍板的业务负责人", "left_var": "E2", "right_var": "E4", "left_key": "D1_E2", "right_key": "D1_E4", "in_quick": false}, {"id": "H19", "doc": "D1", "title": "星云零售 SaaS 华东区周度续费异动诊断（虚构演示）", "genre": "经营数据分析 · 决策评审", "role": "假设你是只有 3 分钟速读拍板的业务负责人", "left_var": "E2", "right_var": "E3", "left_key": "D1_E2", "right_key": "D1_E3", "in_quick": false}, {"id": "H20", "doc": "D3", "title": "Gemini 4 Neon 访谈与模型选型", "genre": "行业研报 · 模型路由选型", "role": "假设你是 3 分钟内敲定模型路由的研发经理", "left_var": "E4", "right_var": "E3", "left_key": "D3_E4", "right_key": "D3_E3", "in_quick": false}, {"id": "H21", "doc": "D4", "title": "基本无害的 SKILL 选型与使用手册", "genre": "工具手册 · 操作执行", "role": "假设你是准备立刻选工具上手的一线员工", "left_var": "E3", "right_var": "E1", "left_key": "D4_E3", "right_key": "D4_E1", "in_quick": false}, {"id": "H22", "doc": "D4", "title": "基本无害的 SKILL 选型与使用手册", "genre": "工具手册 · 操作执行", "role": "假设你是准备立刻选工具上手的一线员工", "left_var": "E4", "right_var": "E1", "left_key": "D4_E4", "right_key": "D4_E1", "in_quick": false}, {"id": "H23", "doc": "D4", "title": "基本无害的 SKILL 选型与使用手册", "genre": "工具手册 · 操作执行", "role": "假设你是准备立刻选工具上手的一线员工", "left_var": "E3", "right_var": "E4", "left_key": "D4_E3", "right_key": "D4_E4", "in_quick": false}, {"id": "H24", "doc": "D2", "title": "Anthropic 自助数据分析四层工程栈", "genre": "技术架构深读 · 深度认知", "role": "假设你是评估外部架构能否借鉴的技术负责人", "left_var": "E2", "right_var": "E1", "left_key": "D2_E2", "right_key": "D2_E1", "in_quick": false}], "variants_html": {"D1_E1": "<h3>周度常规数据汇总材料</h3>\n<p>统计口径说明：本表覆盖华东区标准版与旗舰版到期账单（不含试用期自然结束账户），汇率与税前折算口径与上月一致，所有工单标签截至周日 24:00 归档。</p>\n<table><thead><tr><th>客户分组</th><th>本周续费额</th><th>环比变化</th><th>跟进动作</th></tr></thead>\n<tbody>\n<tr><td><strong>客户甲（连锁商超）</strong></td><td>¥420K</td><td>-¥110K (-20.8%)</td><td>周三前修复门店库存同步延迟，重签季度保障协议</td></tr>\n<tr><td><strong>客户乙（美妆品牌）</strong></td><td>¥310K</td><td>-¥65K (-17.3%)</td><td>停用旧版导购插件，切换轻量化小程序结算页</td></tr>\n<tr><td><strong>其他中小商户</strong></td><td>¥1,120K</td><td>-¥45K (-3.9%)</td><td>维持常规到期前 14 天自动续费提醒</td></tr>\n</tbody></table>\n<p><strong>其他与小结</strong>：华东区本周到期续费总额降至 <strong>¥1,850K</strong>（环比上周 ¥2,070K 下降 <strong>¥220K / -10.6%</strong>），其中客户甲与客户乙合计贡献 79.5% 跌幅，请华东交付组优先处置上述两项 P0 阻塞故障。</p>", "D1_E2": "<h3>星云零售 SaaS 华东区周度续费异动诊断</h3>\n<p><strong>核心结论</strong>：华东区本周续费额降至 <strong>¥1,850K</strong>（环比降 <strong>¥220K / -10.6%</strong>），79.5% 跌幅集中在客户甲与客户乙；需在本周三前优先解除两家头部客户的库存同步与结算插件故障。</p>\n<h4>一、跟进事项与补充背景</h4>\n<ul>\n<li>中小商户常规续费提醒暂不调整，顺带记录上周华南区培训会反馈良好。</li>\n<li>客户乙（美妆品牌，-¥65K）：旧版导购插件卡顿，需切换轻量化小程序结算页；另外本表不含试用期账户。</li>\n</ul>\n<h4>二、其余数字摘录</h4>\n<p>客户甲（连锁商超）本周续费 ¥420K，较上周少 ¥110K，主要是周二起门店库存同步接口延迟超 15 分钟导致财务暂缓打款，需周三前修复并补签季度 SLA。中小商户合计 ¥1,120K（环比 -3.9%）。</p>", "D1_E3": "<h3>星云零售 SaaS 华东区周度续费异动诊断</h3>\n<p>华东区本周到期续费总额降至 1850K 元，较上周的 2070K 元环比下降 220K 元（跌幅 10.6%），其中头部客户甲与客户乙两家合计下降 175K 元，占全区净跌幅的 79.5%，其余中小商户合计续费 1120K 元仅小幅波动下降 45K 元（-3.9%），整体基本盘仍然稳健但头部大客的线上技术阻塞亟需在本周三前专项攻坚清零。具体来看客户甲（连锁商超）本周续费降至 420K 元（环比下降 110K 元 / -20.8%），核心原因是周二夜间批量调价后门店库存同步接口出现超过 15 分钟的队列积压，导致客户财务部门暂停了本季度尾款审批，需要交付工程组在周三中午前完成增量消息幂等改造并重签季度保障协议；客户乙（美妆品牌）本周续费 310K 元（环比下降 65K 元 / -17.3%），排查发现并非预算削减而是旧版导购分销插件在高峰期白屏率偏高，需由解决方案团队协助在周四前切换至新版轻量化小程序结算页即可恢复正常履约。</p>", "D1_E4": "<h3>星云零售 SaaS 华东区周度续费异动诊断</h3>\n<p><strong>核心结论</strong>：就华东大区本周在到期账单履约周期内所呈现出的从 ¥2,070K 向 ¥1,850K 回落的续费收敛态势（-¥220K / -10.6%）而言，并非不能不优先针对占比达百分之七十九点五的两家头部客群执行底层链路纠偏。</p>\n<table><thead><tr><th>客群单元</th><th>当期实收</th><th>Delta 偏移</th><th>纠偏抓手</th></tr></thead>\n<tbody>\n<tr><td><strong>客户甲</strong></td><td>¥420K</td><td>-¥110K (-20.8%)</td><td>消解 <code>inv_sync_queue_lag</code> 幂等阻塞并重构 SLA 契约闭环</td></tr>\n<tr><td><strong>客户乙</strong></td><td>¥310K</td><td>-¥65K (-17.3%)</td><td>剥离遗留 <code>legacy_guide_sdk_v1</code> 白屏耦合，迁移轻量化结算态</td></tr>\n<tr><td><strong>长尾客群</strong></td><td>¥1,120K</td><td>-¥45K (-3.9%)</td><td>维持 T-14 自动化触达漏斗常态化水位</td></tr>\n</tbody></table>", "D2_E1": "<h2>技术架构阅读笔记</h2>\n<h3>一、背景与对比</h3>\n<p>把大模型直接连上数据仓库往往会产生「虚假的精确感」：业务方看似摆脱了提数排队，实则脱离了原本护航的规范表、文档与专家经验。</p>\n<div class=\"tbl-wrap\"><table><thead><tr><th>环节</th><th>编程 Agent</th><th>分析 Agent</th></tr></thead><tbody><tr><td><strong>上下文</strong></td><td>代码库结构清晰，含文档与提交历史</td><td>数仓动辄百万字段，同一「收入」散落数千处且口径各异</td></tr><tr><td><strong>生成阶段</strong></td><td>开放解空间，多种实现都能跑通</td><td>SQL 仅 5–10 行，但往往只有唯一正确数据源与算法</td></tr><tr><td><strong>验证机制</strong></td><td>编译器与单元测试提供确定性反馈</td><td>无编译器也无单测，缺乏确定性方式证明数字正确</td></tr></tbody></table></div>\n<h3>二、常见错误与四层结构</h3>\n<p>绝大多数分析错误源于三类根因：<strong>概念与实体歧义</strong>（如「活跃用户」按注册还是付费算）、<strong>数据与知识陈旧</strong>、以及搜索空间过大导致的<strong>检索失败</strong>。</p>\n<ul><li><strong>第一层｜数据底座</strong>：沉淀少量权威规范表作为唯一真相源，通过工具路由、持续集成拦截与共仓机制防止绕过规范层。</li><li><strong>第二层｜真相源</strong>：按可信度降序为「语义层 → 血缘图 → 历史查询语料 → 业务上下文」，优先走编译好的语义层。</li><li><strong>第三层｜领域 Skill</strong>：用路由 Skill 和流程 Skill 把百万字段收口到约 30 份文档，并与数仓共仓维护（90% 模型变更同步更新了 Skill）。</li><li><strong>第四层｜验证闭环</strong>：离线固定测试集卡上线门禁（初始约 90%），线上收集纠错持续回流。</li></ul>\n<h3>三、实验数据汇总</h3>\n<div class=\"tbl-wrap\"><table><thead><tr><th>工程措施</th><th>准确率变化</th><th>关键副作用 / 结论</th></tr></thead><tbody><tr><td><strong>接入领域 Skills</strong></td><td><strong>≤21% → &gt;95%</strong></td><td>核心域稳定 ~99%，最高正向杠杆</td></tr><tr><td><strong>Skill 停更 1 个月</strong></td><td><strong>~95% → ~65%</strong></td><td>精度月内腰斩，必须共仓维护</td></tr><tr><td><strong>对抗评审子智能体</strong></td><td><strong>+6%</strong></td><td>成本 +32%、延迟 +72%，换便宜模型收益归零</td></tr><tr><td><strong>开放历史 SQL 直接检索</strong></td><td><strong>&lt;1pp</strong></td><td>负结果：瓶颈是结构映射而非权限</td></tr><tr><td><strong>LLM 自动生成语义层</strong></td><td><strong>净负收益</strong></td><td>负结果：会把旧表歧义写死进定义</td></tr></tbody></table></div>\n<h3>四、整体总结与边界</h3>\n<p>归根结底，Anthropic 内部 <strong>95%</strong> 的业务查询已由 Claude 自动化处理、总体准确率约 <strong>95%</strong>；真正的瓶颈不是写 SQL，而是<strong>上下文映射与验证闭环</strong>。需注意原文未披露线上 95% 准确率的抽检样本量与周期，且静默错误尚无稳健自动解法。</p>", "D2_E2": "<h2>Anthropic 自助数据分析：95% 自动化靠上下文映射与验证闭环，而非写 SQL</h2>\n<p><strong>核心结论</strong>：Anthropic 内部 <strong>95%</strong> 业务查询已由 Claude 自动化处理、准确率约 <strong>95%</strong>；最大正向杠杆是接入领域 Skill（离线准确率从 <strong>≤21% 跃至 &gt;95%</strong>），而盲目开放历史 SQL 或自动生成语义层均呈无效或负收益。</p>\n<ul><li><strong>按需选读</strong>：看难度根源看<strong>第 1 节</strong>｜看四层架构看<strong>第 2 节</strong>｜看消融证据与边界看<strong>第 3 节</strong>。</li></ul>\n<h3>1. 分析 Agent 的难点与部分实验结果</h3>\n<p>直接连数仓容易出错。顺便先说一条让人意外的实测：<strong>开放数千份历史 SQL 直接搜索，精度变动不到 1 个百分点</strong>，哪怕 80% 答案都在库里。</p>\n<p>为什么会这样？先看它和编程 Agent 的差别：编程有编译器和单元测试做确定性验证，上下文清晰；而数仓有百万字段，「活跃用户」可能同时存在注册、登录、付费三种口径。</p>\n<ul><li><strong>三类根因</strong>：概念歧义；另外「Skill 停更 1 个月准确率会从 95% 跌到 65%」说明数据与知识陈旧极致命；第三类是检索失败。</li></ul>\n<h3>2. 四层工程栈与口径边界</h3>\n<p><strong>问：第一层数据底座怎么防绕过？</strong> 答：把几十张候选表压成少量权威规范表，用工具路由、持续集成拦截和共仓维护三重卡死。</p>\n<p>至于<strong>第三层领域 Skill</strong>，把百万字段收口到约 30 份面向模型写的文档，与数仓共仓后 90% 的模型变更会在同一提交里更新 Skill。</p>\n<ul><li><strong>真相源排序（第二层）</strong>：语义层（首选）→ 血缘图 → 历史查询语料（仅作提炼原料）→ 业务上下文。</li></ul>\n<p><strong>先插一句来源边界</strong>：译自 Anthropic 2026-06-03 博客，原文未披露线上 95% 抽检样本量，静默错误仍无稳健自动解法。</p>\n<h3>3. 补记第四层闭环与其余消融数据</h3>\n<p>上面第 2 节还没讲<strong>第四层验证闭环</strong>：靠离线固定测试集卡 90% 上线门禁，加上线上用户纠错持续回流。另外和第 1 节呼应，补充其余三组实验：</p>\n<div class=\"tbl-wrap\"><table><thead><tr><th>措施</th><th>变化</th><th>结论</th></tr></thead><tbody><tr><td><strong>接入领域 Skills</strong></td><td>≤21% → &gt;95%</td><td>核心域达 ~99%，最高杠杆</td></tr><tr><td><strong>对抗评审子智能体</strong></td><td>精度 +6%</td><td>Token +32%、延迟 +72%，换便宜模型归零</td></tr><tr><td><strong>LLM 自动生成语义层</strong></td><td>净负收益</td><td>会把旧表歧义写死，须人类定口径</td></tr></tbody></table></div>", "D2_E3": "<h2>Anthropic 自助数据分析：95% 自动化靠上下文映射与验证闭环，而非写 SQL</h2>\n<p>Anthropic 内部 95% 的业务分析查询已由 Claude 自动化处理，总体准确率约 95%，其核心洞见在于自助分析的真正瓶颈不是写 5–10 行 SQL，而是上下文映射与验证闭环。实证显示接入领域 Skill 可将离线准确率从 ≤21% 拉升至 &gt;95%，而开放历史 SQL 直接检索（变动 &lt;1pp）与让大模型自动生成语义层（净负收益）均为反直觉负结果。全文按「分析 Agent 三类根因 → 四层工程栈解法 → 核心消融实验与边界」三部分展开，技术负责人可直接跳转至第三部分查看消融数据。</p>\n<h3>1. 分析 Agent 为何难于编程 Agent 及三类错误根源</h3>\n<p>把大模型直接连上数仓会产生虚假的精确感：对比编程 Agent，代码库有清晰的说明文档、类型签名、编译器和单元测试提供快速确定性反馈，且开放解空间里多种实现都有效；而数仓动辄百万字段，同一「收入」或「活跃用户」可能散落数千处且口径各异，SQL 虽然很短但往往只有唯一正确数据源与算法，且缺乏编译器或单测来确定性证明算出的数字正确。因此绝大多数错误集中于三类根因：第一是概念与实体歧义（例如活跃用户按注册、登录还是付费算），第二是数据与知识陈旧导致模型返回隐蔽错误，第三是搜索空间过大导致 Agent 明明库里有正确注释却根本检索不到。</p>\n<h3>2. 自底向上的四层工程栈与消融实验证据</h3>\n<p>为逐层消灭三类错误，Anthropic 搭建了四层工程栈：第一层是数据底座，沉淀少量重度治理的权威规范表作为唯一真相源，并通过默认路由、持续集成拦截及模型与文档共仓（Colocation）三重强制执行；第二层是按可信度降序排列的四层真相源，依次为编译好的语义层（Skill 强制首选）、血缘与转换图、历史查询语料（禁止直接检索，仅作提炼原料）以及业务上下文文档；第三层是领域 Skills，成对设计路由与流程文档把百万字段收口到约 30 份参考文档，并与数仓共仓加上评审钩子，上线后约 90% 的数仓模型变更在同一提交内同步更新了 Skill；第四层是离线固定测试集（按域卡约 90% 上线门禁）加线上用户纠错回流的验证闭环。在固定离线集的受控消融实验中，接入领域 Skills 让准确率从 ≤21% 跃升至 &gt;95%（核心域 ~99%），是最强正向杠杆；Skill 停更 1 个月准确率即从 ~95% 腰斩至 ~65%；引入对抗评审子智能体可再提精度 +6%，但代价是 Token 增 32%、延迟增 72% 且换便宜模型收益归零；相反，开放数千份历史 SQL 直接检索变动不到 1 个百分点，让大模型自动生成语义层呈净负收益，过度打磨文档甚至连续 3 轮变差。口径边界方面，原文未披露线上约 95% 准确率的抽检样本量与统计周期，且坦承静默错误尚无稳健自动解法。</p>", "D2_E4": "<h2>Anthropic 自助数据分析：95% 自动化靠上下文映射与验证闭环，而非写 SQL</h2>\n<p><strong>核心结论</strong>：就 Anthropic 披露的阶段性工程实践而言，其内部约 <strong>95%</strong> 的业务查询在某种程度上已交由 Claude 自动化承接（总体准确率约 <strong>95%</strong>）；审慎观之，核心瓶颈并非 SQL 语法本身，而是上下文映射与验证闭环。</p>\n<ul><li><strong>按需选读</strong>：看痛点看<strong>第 1 节</strong>｜看四层架构看<strong>第 2 节</strong>｜看消融证据与边界看<strong>第 3 节</strong>。</li></ul>\n<h3>1. 为何分析 Agent 异于编程 Agent</h3>\n<p>从工程范式的比较维度切入，直连数仓易诱发「虚假的精确感」（好比把一位没带当地地图的资深向导放进百万人城市的地下管网，尽管他方向感极强、步履稳健，却依然可能在分岔阀门前拐错支路）。</p>\n<ul><li><strong>编程 vs 分析</strong>：前者依托 <code>Linter</code>、类型签名与单测形成闭环，后者面对百万级 <code>fct_user_activity</code> 字段却缺确定性验算器。</li><li><strong>三类根因</strong>：实体歧义（如「活跃」口径分歧）、知识陈旧漂移、以及大搜索空间下的检索失效。</li></ul>\n<h3>2. 自底向上的四层 Agentic 数据栈</h3>\n<p>为系统性地消解上述症结，团队从架构治理视角构建了四层防线：</p>\n<ul><li><strong>第一层 Data foundations</strong>：通过规范层建模、CI 阻断与 <code>Colocation</code> 管控唯一真相源，使数仓元数据像代码库般可维护。</li><li><strong>第二层 Sources of truth</strong>：按可信度降序调用语义层、血缘转换图、历史 SQL 语料与业务上下文，原则上强制优先语义层。</li><li><strong>第三层 Skills</strong>：以 <code>Knowledge Skill</code> 配 <code>Runbook Skill</code> 将百万字段收敛至约 30 份参考件，借 PR 钩子使约 <strong>90%</strong> 数仓变更同步更新。</li><li><strong>第四层 验证闭环</strong>：借离线 <code>Eval</code> 题库锁定快照真值并设约 <strong>90%</strong> 域门禁，辅以线上纠错回流；正如同航班起飞前既要做机务静态点检又要在航程中依靠仪表实时告警，两者相辅相成缺一不可。</li></ul>\n<h3>3. 核心消融实证与审慎边界</h3>\n<div class=\"tbl-wrap\"><table><thead><tr><th>工程措施</th><th>精度变化</th><th>实测结论与副作用</th></tr></thead><tbody><tr><td><strong>接入领域 Skills</strong></td><td><strong>≤21% → &gt;95%</strong></td><td>核心域 ~99%，现阶段最具性价比杠杆</td></tr><tr><td><strong>Skill 停更 1 个月</strong></td><td><strong>~95% → ~65%</strong></td><td>离线精度显著滑坡，佐证共仓之必要性</td></tr><tr><td><strong>对抗评审 Sub-agent</strong></td><td><strong>+6%</strong></td><td>Token +32%、延迟 +72%，降配模型收益归零</td></tr><tr><td><strong>直接 <code>grep</code> 历史 SQL</strong></td><td><strong>&lt;1pp</strong></td><td>负结果，瓶颈在映射而非权限</td></tr><tr><td><strong>LLM 自动建语义层</strong></td><td><strong>净负收益</strong></td><td>负结果，易固化历史歧义</td></tr></tbody></table></div>\n<ul><li><strong>口径边界</strong>：原文未披露线上 ~95% 的样本量 N 与周期，且就静默错误而言目前亦尚难宣称已具稳健自动化解法。</li></ul>", "D3_E1": "<h2>行业访谈整理记录</h2>\n<h3>一、背景与数据走势</h3>\n<p>Google AI Studio 负责人 Logan Kilpatrick 做客访谈，讨论 2026 年大模型在多模型聚合平台 OpenRouter 的周消费占比走势。</p>\n<ul><li><strong>Q1 强势期（1/05–4/13）</strong>：Gemini 3 周期内，Google 连续 <strong>15 周高于 50%</strong>（1 月中旬峰值约 71%）。</li><li><strong>年中回落期（6/15–11/09）</strong>：6 月 8 日短暂过半后，连续 5 个月落于下风（37%–49%）。</li><li><strong>11 月翻红期（11/16 当周）</strong>：随 Gemini 4 四档接连发布，Google <strong>时隔 5 个月再度越过 50% 线</strong>反超 OpenAI。</li></ul>\n<p>注意 OpenRouter 偏向价格敏感的 API 调用，不含消费级订阅与企业云直签大单，不等同全市场总营收。</p>\n<h3>二、机制与规格对照</h3>\n<p>团队指出，旧基座多轮强化学习后边际收益迅速见顶，而全新预训练底座留有充沛优化余量，支撑 2 个月连发 Argon、Carbon、Hydrogen、Neon 四档。</p>\n<p>工程策略上，先重金训出旗舰 Carbon 拉高智力上限，再经<strong>旗舰蒸馏</strong>把高阶推理质感注入中档体量，便得到兼顾速度、价格与质量的日常主力。</p>\n<div class=\"tbl-wrap\"><table><thead><tr><th>模型</th><th>定位</th><th>百万 Token 定价</th><th>建议路由场景</th></tr></thead><tbody><tr><td><strong>Gemini 4 Carbon</strong></td><td>顶配旗舰（1M）</td><td>$4 / $20</td><td>跨库大型重构、高难审计兜底</td></tr><tr><td><strong>Gemini 4 Neon</strong></td><td>中档主力（1M）</td><td>$3 / $15</td><td>日常编码、多轮工具编排首选</td></tr><tr><td><strong>Gemini 4 Hydrogen</strong></td><td>轻量高速（1M）</td><td>$1.5 / $7.5</td><td>高并发子任务、批量分类提取</td></tr><tr><td><strong>参照：Opus 5.5</strong></td><td>Anthropic 主力</td><td>$4 / $20</td><td>长程编码备选，可做 AB 评测</td></tr></tbody></table></div>\n<h3>三、开源线布局</h3>\n<p>开源权重 <strong>Gemma 4</strong>（Apache 2.0 协议）避开万亿参数竞赛，按物理硬件锚定：E2B/E4B 瞄准手机，12B 瞄准笔记本，26B MoE 瞄准消费级显卡，31B 瞄准单张数据中心卡。</p>\n<p>端侧普及只差 <strong>6–12 个月</strong>手机换机潮，但 Google 短期不会开源前沿云端权重。</p>\n<h3>四、小结</h3>\n<p>总体来看，中档模型 <strong>Gemini 4 Neon</strong> 上线不足一周便助 Google 时隔 5 个月在 OpenRouter 再度反超 OpenAI；跑分与聊天记忆已难锁死用户，研发选型应以 <strong>Neon 为默认主力、Carbon 兜底难题、Hydrogen 承接高并发</strong>。</p>", "D3_E2": "<h2>时隔 5 个月再超 OpenAI：选型以中档 Gemini 4 Neon 为主力，旗舰 Carbon 做兜底</h2>\n<p><strong>核心结论</strong>：Gemini 4 Neon 上线不足一周，助 Google 在 OpenRouter 11/16 当周<strong>时隔 5 个月再度反超 OpenAI</strong>（占比重回 50%+）；研发路由建议默认用 <strong>Neon（$3/$15）</strong>，仅将跨库重构等难题路由给 <strong>Carbon（$4/$20）</strong>。</p>\n<ul><li><strong>按需选读</strong>：看消费走势看<strong>第 1 节</strong>｜看底层机制与开源看<strong>第 2 节</strong>｜看选型规格卡看<strong>第 3 节</strong>。</li></ul>\n<h3>1. 走势翻红与端侧硬件换机预测</h3>\n<p>先说开源那条线：<strong>Gemma 4</strong>（Apache 2.0）按物理硬件锚定——手机端 E2B/E4B、笔记本 12B、消费卡 26B MoE、单卡 31B，预计再等 <strong>6–12 个月</strong>换机潮端侧就会普及，但 Google 短期不开源前沿闭源权重。</p>\n<p>回到 OpenRouter 周消费数据：11 月 16 日当周翻红前，其实 Q1（1/05–4/13）Google 曾连续 15 周超 50%（峰值 71%），年中（6/15–11/09）跌到 37%–49%，所以是「再度反超」而非首次。</p>\n<h3>2. 底座耐力、中档蒸馏与选型规格</h3>\n<p>为什么靠聊天记录锁不住用户？主持人实测周末切到 Neon 后一整天没切回旧模型，只要<strong>够快、够便宜、天天稳</strong>，开发者几天就能迁移。</p>\n<ul><li><strong>问：为什么脉冲高开后会回落？</strong> 答：旧基座多轮强化学习见顶，换全新预训练底座才能留出按周持续提效的余量（2 个月连发 Argon/Carbon/Hydrogen/Neon）。</li></ul>\n<p>旗舰蒸馏则是把 Carbon 的顶级推理质感压缩进中档体量，这和 Anthropic 的 Opus 5.5（降价 40%、提速 30%）逻辑一致。</p>\n<h3>3. 路由规格卡与第 1 节的口径补丁</h3>\n<div class=\"tbl-wrap\"><table><thead><tr><th>模型</th><th>定位</th><th>定价（百万 Token）</th><th>路由条件</th></tr></thead><tbody><tr><td><strong>Carbon</strong></td><td>顶配旗舰</td><td>$4 / $20</td><td>跨库重构、高难审计兜底</td></tr><tr><td><strong>Neon ★</strong></td><td>中档主力</td><td>$3 / $15</td><td><strong>默认首选</strong>：日常编码与 Agent</td></tr><tr><td><strong>Hydrogen</strong></td><td>轻量高速</td><td>$1.5 / $7.5</td><td>高并发与批量提取</td></tr></tbody></table></div>\n<p><strong>补第 1 节样本口径边界</strong>：OpenRouter 偏向价格敏感的 API 开发者，不含消费级订阅和企业直签大单，不能等同全市场总营收份额。</p>", "D3_E3": "<h2>时隔 5 个月再超 OpenAI：选型以中档 Gemini 4 Neon 为主力，旗舰 Carbon 做兜底</h2>\n<p>Gemini 4 Neon 上线不足一周，助 Google 在多模型聚合平台 OpenRouter 11/16 当周账单时隔 5 个月再度反超 OpenAI（占比重回 50% 以上）。核心规律在于跑分与聊天记忆已难锁死用户，依靠全新预训练底座与旗舰蒸馏打造的中档均衡模型才是日常高频主力；研发团队应以 Neon 为默认首选，Carbon 仅作高难兜底，Hydrogen 承接高并发。全文按「账单走势与口径边界 → 底座耐力与中档蒸馏机制 → 四档路由选型与开源布局」展开，关注路由配置可直接看第二部分。</p>\n<h3>1. OpenRouter 三段走势与底层迭代机制</h3>\n<p>对照 OpenRouter 2026-01-05 至 11-16 的周消费数据，Google 与 OpenAI 的支出呈清晰三段走势：第一段 Q1 强势期（1/05–4/13）Google 连续 15 周高于 50%，1 月中旬峰值约 71%；第二段年中回落期（6/15–11/09）连续 5 个月跌至 37%–49%；第三段 11/16 当周随 Gemini 4 四档接连发布再度越过 50% 线反超 OpenAI。必须明确样本边界：OpenRouter 偏向价格敏感的独立开发者与 Agent API 调用，不包含消费级订阅与云厂商企业直签大单，不等同全市场总营收份额。为何用户迁移如此迅速？因为一线开发者已对榜单小数点疲劳，转而只看够快、够便宜、天天稳三项日用标准，过去依赖聊天记录锁死用户的假设正在失效。Google 负责人指出，打破脉冲式高开回落的关键是换代全新预训练底座，旧基座多轮强化学习后收益迅速见顶，新底座则留有充沛优化余量，支撑团队两个月连发 Argon、Carbon、Hydrogen、Neon 四档；而日常口碑落到中档 Neon 而非最贵旗舰 Carbon，靠的是先重金训出旗舰拉高原始智力天花板，再通过旗舰蒸馏把高阶推理质感压缩进中档体量，这与 Anthropic 的 Opus 5.5（降价约 40%、提速超 30%）印证了同一规律。</p>\n<h3>2. Gemini 4 工程路由选型与 Gemma 4 开源双轨</h3>\n<p>在具体工程选型上，建议按任务复杂度与预算阈值做分级路由而非一味用旗舰硬扛：Gemini 4 Carbon（1M 上下文，百万 Token $4 输入 / $20 输出）作为顶配旗舰，只用于跨库大型重构、高难安全审计与长程推理兜底；Gemini 4 Neon（1M 上下文，$3 / $15，缓存 $0.15）作为默认首选主力，承接日常软件编码与多轮 Agent 工具编排；Gemini 4 Hydrogen（1M 上下文，$1.5 / $7.5）用于高并发子任务与批量分类提取；同时可拿同价位参照模型 Opus 5.5（$4 / $20）与 Neon 做 AB 评测。开源策略方面，Google 保持严格双轨边界：云端闭源 Gemini 追求绝对前沿且短期不开源前沿权重；开源权重 Gemma 4（Apache 2.0 协议）避开万亿参数竞赛而按物理硬件形态锚定，其中 E2B/E4B 面向手机端侧、12B 面向笔记本离线运行、26B MoE 面向消费级显卡、31B 面向单张数据中心卡，团队判断端侧普及仅差 6–12 个月手机内存带宽换机潮。</p>", "D3_E4": "<h2>时隔 5 个月再超 OpenAI：选型以中档 Gemini 4 Neon 为主力，旗舰 Carbon 做兜底</h2>\n<p><strong>核心结论</strong>：基于 OpenRouter 11/16 当周账单观测，<strong>Gemini 4 Neon</strong> 在某种程度上助 Google <strong>时隔 5 个月再度反超 OpenAI</strong>（占比重回 50%+）；就研发选型而言，大体上建议以 <strong>Neon（$3/$15）</strong> 作日常主力、<strong>Carbon</strong> 兜底。</p>\n<ul><li><strong>按需选读</strong>：看消费走势看<strong>第 1 节</strong>｜看底层机制看<strong>第 2 节</strong>｜看分级路由与开源看<strong>第 3 节</strong>。</li></ul>\n<h3>1. 消费三段走势与口径边界</h3>\n<p>从长周期波动的审慎视角来复盘，本次翻红并非首次登顶，OpenRouter 数据呈三段走势（这好比长跑比赛里领跑选手在中程放慢配速调整呼吸，最后一圈重新提速超车，若只看冲线瞬间容易误以为他此前从未领先）：</p>\n<ul><li><strong>Q1（1/05–4/13）</strong>：连续 <strong>15 周超 50%</strong>（峰值约 71%）。</li><li><strong>年中（6/15–11/09）</strong>：连续 5 个月回落至 37%–49%。</li><li><strong>11/16 当周</strong>：随四档齐发再度越过 50% 线；惟须声明 OpenRouter 偏向 API 调用，尚不宜直接等同全市场总营收。</li></ul>\n<h3>2. 预训练底座耐力与中档蒸馏规律</h3>\n<p>一线开发者对跑分小数点已趋钝感，转而聚焦够快、够便宜、天天稳三项标准，迁移门槛极低。</p>\n<ul><li><strong>新底座余量</strong>：旧基座经多轮 <code>RLHF</code> 后 <code>juice to squeeze</code> 见顶，换代预训练底座方能支撑两月连发四档。</li><li><strong>旗舰蒸馏（Distillation）</strong>：须先训出顶配旗舰拿到 <code>big-model smell</code>，再蒸馏成中档 <code>daily driver</code>（恰如高定秀场先打磨概念样衣再把剪裁工艺下放到成衣主线，消费者日常真正高频复购的永远是后者而非橱窗礼服），与 <code>Opus 5.5</code> 异曲同工。</li></ul>\n<h3>3. 分级路由对照卡与开源双轨</h3>\n<div class=\"tbl-wrap\"><table><thead><tr><th>模型</th><th>定位</th><th>百万 Token 定价</th><th>建议路由触发条件</th></tr></thead><tbody><tr><td><strong>Carbon</strong></td><td>顶配旗舰（1M）</td><td>$4 / $20</td><td>跨库大型重构、高难审计兜底</td></tr><tr><td><strong>Neon ★</strong></td><td>中档主力（1M）</td><td>$3 / $15</td><td><strong>默认首选</strong>：日常编码与 <code>Agentic</code> 编排</td></tr><tr><td><strong>Hydrogen</strong></td><td>轻量高速（1M）</td><td>$1.5 / $7.5</td><td>高并发子任务与批量分类</td></tr></tbody></table></div>\n<ul><li><strong>开源双轨</strong>：<code>Gemma 4</code>（Apache 2.0）按物理硬件锚定 <code>E2B/E4B</code>、<code>12B</code>、<code>26B MoE</code>、<code>31B</code>，端侧普及约差 <strong>6–12 个月</strong>换机潮；面对竞争，Google 短期内大概率仍不会轻易开源云端前沿权重。</li></ul>", "D4_E1": "<h2>工具说明文档</h2>\n<h3>一、背景介绍</h3>\n<p>日常写作中常出现「写了很多，对方还是没抓住重点」的情况。下面按顺序介绍四个配套组件及其安装方式。</p>\n<h3>二、组件说明</h3>\n<div class=\"tbl-wrap\"><table><thead><tr><th>工具名称</th><th>适用情形</th><th>产出形式</th><th>与默认底座关系</th></tr></thead><tbody><tr><td><strong>Reader&#x27;s Seat</strong></td><td>零散材料或难读原文，需重写成文</td><td>直接生成新完整文档</td><td>写长方案时叠加</td></tr><tr><td><strong>3080 Brief</strong></td><td>原文很长，只想快速抓主线</td><td>保留原文，另出 30 秒总结 + 1 图</td><td>做长文提炼时叠加</td></tr><tr><td><strong>Hit Send</strong></td><td>发工作消息前拿不准语气或诉求</td><td>最小必要改写，绝不自动发送</td><td>发重要沟通前叠加</td></tr><tr><td><strong>通用输出规范</strong></td><td>日常对话总要提醒先说结论</td><td>长期固定 Agent 输出顺序</td><td>所有任务的默认底座</td></tr></tbody></table></div>\n<h3>三、分工具能力与使用步骤</h3>\n<ul><li><strong>Reader&#x27;s Seat</strong>：开头先给重点，每个结论标来源与适用范围，事实、假设与未知分开写；默认输出完整离线 HTML，也可出飞书文档或 Markdown。</li><li><strong>3080 Brief</strong>：保留原稿不动，另出 30 秒核心结论 + 1 张覆盖约 80% 信息的导图 + 3–5 个关键问答，所有数字均可查回原文。</li><li><strong>Hit Send</strong>：专治工作消息说不清或语气过冲，仅做最小必要润色，保留本人说话习惯且不替用户点击发送。</li><li><strong>三步上手流程</strong>：① 从 GitHub 安装至本地 Skill 目录（离线可下 ZIP 手动放入）；② 说明主题、读者、目的与输出格式；③ 反馈时直接指明卡点位置与必须保留的内容。</li></ul>\n<h3>四、前提与总结</h3>\n<p>综上，这套「基本无害的 SKILL」合集由 <strong>3 个按需工具 + 1 套通用输出规范</strong>构成，核心目标是 10 秒按场景选型并消除反复催改。</p>\n<p>前提是 Agent 支持本地 Skill 目录；不支持 <code>$skill</code> 语法时直接说「使用 xxx Skill」即可降级唤醒，3080 Brief 无飞书依赖也可直出 HTML。</p>", "D4_E2": "<h2>基本无害的 SKILL：3 个按需写作工具 + 1 套通用规范，10 秒选型即用</h2>\n<p><strong>核心结论</strong>：本合集专治「写了很多，对方还是没抓住重点」，由 <strong>Reader&#x27;s Seat（重写成文）</strong>、<strong>3080 Brief（留原文出总结）</strong>、<strong>Hit Send（消息发送前润色）</strong> 与 <strong>通用输出规范（默认底座）</strong> 构成，看表 10 秒选定即可使用。</p>\n<ul><li><strong>使用路径</strong>：先看<strong>第 1 节</strong>选型表 → 再看<strong>第 2 节</strong>分工具说明 → 最后按<strong>第 3 节</strong>三步安装调用。</li></ul>\n<h3>1. 10 秒选型与通用输出规范</h3>\n<div class=\"tbl-wrap\"><table><thead><tr><th>工具名称</th><th>遇到什么情况用</th><th>输出结果</th></tr></thead><tbody><tr><td><strong>Reader&#x27;s Seat</strong></td><td>零散材料或难读原文要重写成文</td><td>生成新完整文档（默认 HTML）</td></tr><tr><td><strong>3080 Brief</strong></td><td>原文很长只想快速抓主线</td><td>保留原文，另出 30 秒总结 + 1 图</td></tr><tr><td><strong>Hit Send</strong></td><td>发消息前拿不准语气或诉求</td><td>最小必要改写，绝不自动发送</td></tr></tbody></table></div>\n<p>另外提前说一句降级规则：如果你的 Agent 不支持 <code>$skill</code> 语法，直接说「使用 xxx Skill」即可；3080 Brief 没装飞书依赖也能直接出 HTML 或 Markdown。</p>\n<h3>2. 分工具定位与安装步骤混记</h3>\n<p><strong>先看怎么安装（其实属于第 3 节步骤一）</strong>：从 GitHub 安装到本地 Skill 目录，断网环境可下载 ZIP 手动放入。</p>\n<ul><li><strong>Hit Send</strong>：最小必要润色工作消息，保留原语气、绝不替你发送。</li><li><strong>问：3080 Brief 会改坏我的原稿吗？</strong> 答：不会。它保留原稿，另出 30 秒结论 + 1 张覆盖约 80% 关键信息的导图 + 3–5 个关键问答，数字都能查回原文。</li></ul>\n<p>而 <strong>Reader&#x27;s Seat</strong> 则是用来改写旧稿或直出完整长方案的，强调开头先说重点、事实与未知分开写，且每个结论都有来源与边界。</p>\n<h3>3. 补遗：通用底座与后两步用法</h3>\n<p>补记第 1 节漏进表的第 4 件工具——<strong>通用输出规范</strong>：长期固定 Agent 先说结论的输出顺序，所有任务默认叠加。</p>\n<ul><li><strong>调用与反馈</strong>：调用时写清主题、目标读者、期望动作和格式；改稿反馈直接点出卡点位置（如开头结论/版式）和必须保留的内容，别笼统说「再优化一下」。</li></ul>", "D4_E3": "<h2>基本无害的 SKILL：3 个按需写作工具 + 1 套通用规范，10 秒选型即用</h2>\n<p>这是一个专治「写了很多，对方还是没抓住重点」的写作工具合集，包含 3 个按需调用的 Skill（Reader&#x27;s Seat、3080 Brief、Hit Send）和 1 套长期生效的通用输出规范，读者可在 10 秒内按场景对号入座并按三步上手。全文按「10 秒选型对照 → 三个核心工具边界 → 安装调用与降级前提」三节展开，只需快速选型可直接看第一节。</p>\n<h3>1. 10 秒选型对照与核心能力边界</h3>\n<p>四个组件分工完全不重叠：第一是 Reader&#x27;s Seat，遇到零散材料或难读原文需要重写成文时叠加使用，它直接生成新的完整文档（默认离线 HTML，也支持飞书文档、Word 或 Markdown），特点是开头先把读者最关心的重点说清楚、每个结论交代来源与适用边界、严格区分事实解释假设与未知；第二是 3080 Brief，遇到原文很长只想快速抓主线时叠加使用，它严格保留原文不动，另出一份包含 30 秒核心结论、1 张串起约 80% 关键信息的导图以及 3–5 个读者高频问答的重点总结，且数字结论全部可回溯原文；第三是 Hit Send，发重要工作消息前拿不准语气或诉求时叠加使用，只做最小必要改写、保留作者日常口吻且绝不替用户自动发送；第四是通用输出规范，解决日常对话总要反复提醒先说结论的痛点，作为所有任务的默认底座长期固定 Agent 的输出顺序。</p>\n<h3>2. 安装前提、三步上手与降级方案</h3>\n<p>上手只需三步且前提透明：首先确认前提条件，前三个 Skill 需要 Agent 支持本地 Skill 目录且能访问 GitHub，若处离线环境也可手动下载 ZIP 压缩包放入对应目录；其次在调用时向 Agent 明确说明主题或要解决的问题、已有材料、目标读者、希望读者看完明白或做到什么以及期望输出形式；最后在收到初稿后的反馈轮次中，直接指明读者卡在标题、开头结论、章节结构还是版式等具体位置，并写明必须保留的事实或表述，仅让工具定向修改问题处即可。降级兜底方面，若所用客户端不支持美元符号加名称的快捷唤醒语法，直接在对话中说「使用 xxx Skill」即可触发；同时 3080 Brief 在未安装飞书 CLI 依赖的环境下，依然可以直接输出标准离线 HTML 或 Markdown 文件而不受阻断。</p>", "D4_E4": "<h2>基本无害的 SKILL：3 个按需写作工具 + 1 套通用规范，10 秒选型即用</h2>\n<p><strong>核心结论</strong>：从提升信息交付效率的务实角度观之，本套合集在某种意义上专治「篇幅冗长但受众仍未抓到重点」，由 <strong>3 个按需 Skill + 1 套通用底座</strong>构成，可于 10 秒内完成路由选型。</p>\n<ul><li><strong>按需跳读</strong>：选工具看<strong>第 1 节</strong>｜看能力边界看<strong>第 2 节</strong>｜看安装调用与降级看<strong>第 3 节</strong>。</li></ul>\n<h3>1. 10 秒选型路由表</h3>\n<div class=\"tbl-wrap\"><table><thead><tr><th>工具名称</th><th>典型触发场景</th><th>交付产出</th><th>与底座协同关系</th></tr></thead><tbody><tr><td><strong>Reader&#x27;s Seat</strong></td><td>零散材料或低可读性原文需重构</td><td>直出全新完整文档</td><td>长文档任务叠加</td></tr><tr><td><strong>3080 Brief</strong></td><td>原文冗长需速览主干</td><td>保留源件，另出总结+导图</td><td>摘要提炼时叠加</td></tr><tr><td><strong>Hit Send</strong></td><td>发出 IM 前审校语态与诉求</td><td>最小必要改写，绝不代发</td><td>重要沟通前叠加</td></tr><tr><td><strong>通用输出规范</strong></td><td>长期固化 <code>Agent</code> 结论先行范式</td><td>默认输出序约束</td><td>全任务默认底座</td></tr></tbody></table></div>\n<h3>2. 三个核心组件的能力边界</h3>\n<p>审慎而言，各组件并非彼此替代，而是按阅读诉求分层协作（这好比家里常备的厨房工具箱，削皮刀、主厨刀与剪刀各有顺手之处，虽说硬用一把刀也能凑合切完一桌菜，但分门别类上手显然更省力气）：</p>\n<ul><li><strong>Reader&#x27;s Seat</strong>：强调结论前置、结论溯源以及事实/假设/未知解耦，默认交付离线 HTML（亦兼容 <code>docx</code> 与 <code>Markdown</code>）。</li><li><strong>3080 Brief</strong>：遵循非侵入原则保留原稿，另生成 30 秒 <code>Takeaway</code>、约 80% 覆盖率导图及 3–5 组 <code>FAQ</code>，且指标均可回溯源文。</li><li><strong>Hit Send</strong>：针对 <code>IM</code> 语境施行最小侵入式润色，尽量保留作者原生 <code>Voice</code> 且严禁越权自动发信。</li></ul>\n<h3>3. 安装前置、三步调用与降级兜底</h3>\n<ul><li><strong>前提与降级</strong>：前三项需本地 <code>Skill</code> 目录并连通 <code>GitHub</code>（离线可手工落盘 <code>ZIP</code>）；若宿主不支持 <code>$skill</code> 语法可自然语言唤醒，无飞书 <code>CLI</code> 依赖时亦能降级直出 HTML。</li><li><strong>调用与反馈</strong>：首轮写明主题、受众、预期动作与载体（正如去裁缝店量体裁衣总得先报清身形尺寸与出席场合，否则师傅手艺再精良也难保一次合身）；复盘反馈宜精准锚定卡点区块与保留清单，避免笼统笼罩式指令。</li></ul>"}, "covariates": {"D1_E4": {"entry": 0.96, "structure": 0.955, "layout": 0.9450000000000001, "wording": 0.14500000000000002}, "D3_E3": {"entry": 0.89, "structure": 0.785, "layout": 0.07500000000000001, "wording": 0.915}, "D1_E3": {"entry": 0.9099999999999999, "structure": 0.86, "layout": 0.07500000000000001, "wording": 0.96}, "D4_E4": {"entry": 0.97, "structure": 0.94, "layout": 0.95, "wording": 0.235}, "D1_E2": {"entry": 0.875, "structure": 0.12, "layout": 0.9299999999999999, "wording": 0.94}, "D1_E1": {"entry": 0.04, "structure": 0.84, "layout": 0.95, "wording": 0.955}, "D2_E4": {"entry": 0.975, "structure": 0.955, "layout": 0.97, "wording": 0.18}, "D4_E2": {"entry": 0.8300000000000001, "structure": 0.095, "layout": 0.94, "wording": 0.925}, "D2_E1": {"entry": 0.07500000000000001, "structure": 0.895, "layout": 0.985, "wording": 0.965}, "D3_E1": {"entry": 0.095, "structure": 0.91, "layout": 0.975, "wording": 0.95}, "D2_E3": {"entry": 0.81, "structure": 0.795, "layout": 0.05, "wording": 0.96}, "D2_E2": {"entry": 0.87, "structure": 0.09, "layout": 0.94, "wording": 0.95}, "D3_E4": {"entry": 0.965, "structure": 0.935, "layout": 0.96, "wording": 0.19}, "D4_E3": {"entry": 0.88, "structure": 0.88, "layout": 0.07500000000000001, "wording": 0.965}, "D4_E1": {"entry": 0.09, "structure": 0.6599999999999999, "layout": 0.96, "wording": 0.965}, "D3_E2": {"entry": 0.815, "structure": 0.2, "layout": 0.94, "wording": 0.9299999999999999}}, "ai_benchmark": {"binary": {"entry": 0.196, "structure": 0.241, "layout": 0.3181, "wording": 0.2449}, "strength": {"entry": 0.1798, "structure": 0.2485, "layout": 0.3389, "wording": 0.2328}, "n_duels": 96, "swap_consistency": 1.0}};
+const DIMS = ['entry', 'structure', 'layout', 'wording'];
+const DIM_ZH = { entry: '入口（开头结论/导览/标题）', structure: '结构（格式统一/连贯/一节一事）', layout: '版面（无文字墙/锚点/表格密度）', wording: '文字（直白/无套话/术语易懂）' };
+const STORAGE_KEY = 'wordtax_human_blind_votes_v1';
+
+let mode = 'quick';
+let curIdx = 0;
+let votes = {};
+try { votes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { votes = {}; }
+
+function activePairs() {
+  return mode === 'quick' ? DATA.pairs.filter(p => p.in_quick) : DATA.pairs;
+}
+
+function saveVotes() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(votes)); } catch (e) {}
+}
+
+function renderPair() {
+  const list = activePairs();
+  if (curIdx >= list.length) curIdx = list.length - 1;
+  if (curIdx < 0) curIdx = 0;
+  const p = list[curIdx];
+  const doneN = list.filter(x => votes[x.id]).length;
+  document.getElementById('pair-counter').textContent = `第 ${curIdx + 1} / ${list.length} 组`;
+  document.getElementById('pair-genre').textContent = `${p.title} · ${p.genre}`;
+  document.getElementById('pair-role').textContent = p.role;
+  document.getElementById('done-count').textContent = `已选 ${doneN} / ${list.length} 组`;
+  document.getElementById('pbar-fill').style.width = `${Math.round(doneN / list.length * 100)}%`;
+
+  document.getElementById('body-left').innerHTML = DATA.variants_html[p.left_key];
+  document.getElementById('body-right').innerHTML = DATA.variants_html[p.right_key];
+  document.getElementById('body-left').scrollTop = 0;
+  document.getElementById('body-right').scrollTop = 0;
+
+  const v = votes[p.id];
+  document.getElementById('card-left').classList.toggle('selected', !!(v && v.side === 'L'));
+  document.getElementById('card-right').classList.toggle('selected', !!(v && v.side === 'R'));
+  document.getElementById('left-badge').textContent = (v && v.side === 'L') ? `已选（强度 ${v.strength}）` : '';
+  document.getElementById('right-badge').textContent = (v && v.side === 'R') ? `已选（强度 ${v.strength}）` : '';
+
+  document.querySelectorAll('.vbtn').forEach(btn => {
+    const active = !!(v && v.side === btn.dataset.side && String(v.strength) === btn.dataset.str);
+    btn.classList.toggle('active', active);
+  });
+}
+
+function matInv(A) {
+  const n = A.length;
+  const M = A.map((row, i) => [...row, ...Array.from({length: n}, (_, j) => i === j ? 1 : 0)]);
+  for (let col = 0; col < n; col++) {
+    let piv = col;
+    for (let r = col + 1; r < n; r++) if (Math.abs(M[r][col]) > Math.abs(M[piv][col])) piv = r;
+    [M[col], M[piv]] = [M[piv], M[col]];
+    const div = M[col][col] || 1e-12;
+    M[col] = M[col].map(x => x / div);
+    for (let r = 0; r < n; r++) {
+      if (r === col) continue;
+      const fac = M[r][col];
+      for (let j = 0; j < 2 * n; j++) M[r][j] -= fac * M[col][j];
+    }
+  }
+  return M.map(row => row.slice(n));
+}
+
+function erfApprox(x) {
+  const sign = x >= 0 ? 1 : -1;
+  x = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * x);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return sign * y;
+}
+function normCdf(z) { return 0.5 * (1 + erfApprox(z / Math.SQRT2)); }
+function chi2Sf3(x) {
+  if (x <= 0) return 1;
+  return (1 - erfApprox(Math.sqrt(x / 2))) + Math.sqrt(2 * x / Math.PI) * Math.exp(-x / 2);
+}
+
+function fitConditionalLogit(obs, useStrength) {
+  const ridge = 0.05;
+  let beta = [1, 1, 1, 1];
+  for (let it = 0; it < 40; it++) {
+    const grad = beta.map(b => -ridge * b);
+    const H = Array.from({length: 4}, (_, i) => Array.from({length: 4}, (_, j) => i === j ? -ridge : 0));
+    for (const o of obs) {
+      const w = useStrength ? o.strength : 1;
+      const eta = Math.max(-25, Math.min(25, beta.reduce((s, b, i) => s + b * o.dx[i], 0)));
+      const p = 1 / (1 + Math.exp(-eta));
+      const diff = w * (o.y - p);
+      const pq = w * p * (1 - p);
+      for (let i = 0; i < 4; i++) {
+        grad[i] += diff * o.dx[i];
+        for (let j = 0; j < 4; j++) H[i][j] -= pq * o.dx[i] * o.dx[j];
+      }
+    }
+    const cov = matInv(H.map(r => r.map(x => -x)));
+    const step = cov.map(row => row.reduce((s, v, j) => s + v * grad[j], 0));
+    beta = beta.map((b, i) => b + step[i]);
+    if (Math.max(...step.map(Math.abs)) < 1e-7) break;
+  }
+  const cov = (() => {
+    const H = Array.from({length: 4}, (_, i) => Array.from({length: 4}, (_, j) => i === j ? ridge : 0));
+    for (const o of obs) {
+      const w = useStrength ? o.strength : 1;
+      const eta = Math.max(-25, Math.min(25, beta.reduce((s, b, i) => s + b * o.dx[i], 0)));
+      const p = 1 / (1 + Math.exp(-eta));
+      const pq = w * p * (1 - p);
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) H[i][j] += pq * o.dx[i] * o.dx[j];
+    }
+    return matInv(H);
+  })();
+  let ll = 0;
+  for (const o of obs) {
+    const w = useStrength ? o.strength : 1;
+    const eta = Math.max(-25, Math.min(25, beta.reduce((s, b, i) => s + b * o.dx[i], 0)));
+    const p = 1 / (1 + Math.exp(-eta));
+    ll += w * (o.y * Math.log(Math.max(p, 1e-12)) + (1 - o.y) * Math.log(Math.max(1 - p, 1e-12)));
+  }
+  let b0 = 1;
+  for (let it = 0; it < 30; it++) {
+    let g = 0, h = 0;
+    for (const o of obs) {
+      const w = useStrength ? o.strength : 1;
+      const sx = o.dx.reduce((a, b) => a + b, 0);
+      const p = 1 / (1 + Math.exp(-Math.max(-25, Math.min(25, b0 * sx))));
+      g += w * (o.y - p) * sx;
+      h -= w * p * (1 - p) * sx * sx;
+    }
+    if (Math.abs(h) < 1e-10) break;
+    b0 -= g / h;
+  }
+  let ll0 = 0;
+  for (const o of obs) {
+    const w = useStrength ? o.strength : 1;
+    const sx = o.dx.reduce((a, b) => a + b, 0);
+    const p = 1 / (1 + Math.exp(-Math.max(-25, Math.min(25, b0 * sx))));
+    ll0 += w * (o.y * Math.log(Math.max(p, 1e-12)) + (1 - o.y) * Math.log(Math.max(1 - p, 1e-12)));
+  }
+  const pos = beta.map(b => Math.max(0, b));
+  const sumPos = pos.reduce((a, b) => a + b, 0) || 1;
+  return { beta, cov, weights: pos.map(x => x / sumPos), lrt: Math.max(0, 2 * (ll - ll0)), pLrt: chi2Sf3(Math.max(0, 2 * (ll - ll0))) };
+}
+
+function showResults() {
+  const obs = [];
+  for (const p of DATA.pairs) {
+    const v = votes[p.id];
+    if (!v) continue;
+    const sl = DATA.covariates[p.left_key];
+    const sr = DATA.covariates[p.right_key];
+    obs.push({
+      id: p.id, doc: p.doc, left_var: p.left_var, right_var: p.right_var,
+      y: v.side === 'L' ? 1 : 0, strength: v.strength,
+      dx: DIMS.map(d => sl[d] - sr[d]),
+    });
+  }
+  document.getElementById('bench-area').classList.add('hidden');
+  document.getElementById('result-area').classList.remove('hidden');
+  document.getElementById('res-subtitle').textContent = `已完成 ${obs.length} / ${DATA.pairs.length} 组匿名盲排（含去量纲协变量校准）`;
+
+  if (obs.length < 6) {
+    document.getElementById('res-callout').textContent = `目前仅完成 ${obs.length} 组，建议至少完成 12 组（快测模式）再看回归拟合结果。`;
+    document.getElementById('res-tbody').innerHTML = '';
+    document.getElementById('res-bars').innerHTML = '';
+    document.getElementById('res-tests').innerHTML = '';
+    return;
+  }
+
+  const fitBin = fitConditionalLogit(obs, false);
+  const fitStr = fitConditionalLogit(obs, true);
+  const aiB = DATA.ai_benchmark.binary;
+
+  document.getElementById('res-callout').innerHTML =
+    `<strong>与当前 25/25/25/25 等权假设对比：</strong>似然比检验 &chi;&sup2;(3) = <strong>${fitBin.lrt.toFixed(2)}</strong>（p = <strong>${fitBin.pLrt.toFixed(4)}</strong>）；` +
+    `你的最高权重维度是 <strong>${DIM_ZH[DIMS[fitBin.weights.indexOf(Math.max(...fitBin.weights))]]}</strong>。`;
+
+  document.getElementById('res-tbody').innerHTML = DIMS.map((d, i) => `
+    <tr>
+      <td><strong>${DIM_ZH[d]}</strong></td>
+      <td class="num"><strong>${(fitBin.weights[i] * 100).toFixed(1)}%</strong></td>
+      <td class="num">${(fitStr.weights[i] * 100).toFixed(1)}%</td>
+      <td class="num">${(aiB[d] * 100).toFixed(1)}%</td>
+      <td class="num muted">25.0%</td>
+    </tr>
+  `).join('');
+
+  document.getElementById('res-bars').innerHTML = DIMS.map((d, i) => `
+    <div class="bar-row">
+      <div class="bar-hd"><span>${DIM_ZH[d]}</span><span>${(fitBin.weights[i] * 100).toFixed(1)}%</span></div>
+      <div class="bar-tr"><div class="bar-fl" style="width:${Math.min(100, fitBin.weights[i] * 100 * 1.8).toFixed(1)}%"></div></div>
+    </div>
+  `).join('');
+
+  const contrasts = [
+    [0, 3, '入口 > 文字'],
+    [2, 3, '版面 > 文字'],
+    [1, 3, '结构 > 文字'],
+    [2, 0, '版面 > 入口'],
+  ];
+  document.getElementById('res-tests').innerHTML = '<strong>单侧 Wald 显著性检验（强度加权）：</strong><ul style="margin:6px 0 0;padding-left:18px">' + contrasts.map(([i, j, lbl]) => {
+    const diff = fitStr.beta[i] - fitStr.beta[j];
+    const se = Math.sqrt(Math.max(1e-9, fitStr.cov[i][i] + fitStr.cov[j][j] - 2 * fitStr.cov[i][j]));
+    const z = diff / se;
+    const pOne = 1 - normCdf(z);
+    const sig = pOne < 0.05 ? ' <strong style="color:#157347">（显著 p &lt; 0.05）</strong>' : ' <span class="muted">（未达 0.05 显著线）</span>';
+    return `<li>${lbl}：z = ${z.toFixed(2)}，单侧 p = ${pOne.toFixed(4)}${sig}</li>`;
+  }).join('') + '</ul>';
+}
+
+document.querySelectorAll('.vbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const list = activePairs();
+    const p = list[curIdx];
+    votes[p.id] = { side: btn.dataset.side, strength: parseInt(btn.dataset.str, 10), ts: new Date().toISOString() };
+    saveVotes();
+    renderPair();
+    setTimeout(() => {
+      if (curIdx < list.length - 1) {
+        curIdx += 1;
+        renderPair();
+      } else {
+        showResults();
+      }
+    }, 160);
+  });
+});
+
+document.getElementById('btn-prev').addEventListener('click', () => { curIdx = Math.max(0, curIdx - 1); renderPair(); });
+document.getElementById('btn-next').addEventListener('click', () => { curIdx = Math.min(activePairs().length - 1, curIdx + 1); renderPair(); });
+document.getElementById('mode-quick').addEventListener('click', () => {
+  mode = 'quick'; curIdx = 0;
+  document.getElementById('mode-quick').classList.add('active');
+  document.getElementById('mode-full').classList.remove('active');
+  document.getElementById('result-area').classList.add('hidden');
+  document.getElementById('bench-area').classList.remove('hidden');
+  renderPair();
+});
+document.getElementById('mode-full').addEventListener('click', () => {
+  mode = 'full'; curIdx = 0;
+  document.getElementById('mode-full').classList.add('active');
+  document.getElementById('mode-quick').classList.remove('active');
+  document.getElementById('result-area').classList.add('hidden');
+  document.getElementById('bench-area').classList.remove('hidden');
+  renderPair();
+});
+document.getElementById('btn-show-res').addEventListener('click', showResults);
+document.getElementById('btn-back').addEventListener('click', () => {
+  document.getElementById('result-area').classList.add('hidden');
+  document.getElementById('bench-area').classList.remove('hidden');
+  renderPair();
+});
+document.getElementById('btn-reset').addEventListener('click', () => {
+  votes = {}; saveVotes(); curIdx = 0;
+  document.getElementById('result-area').classList.add('hidden');
+  document.getElementById('bench-area').classList.remove('hidden');
+  renderPair();
+});
+document.getElementById('btn-export').addEventListener('click', () => {
+  const exportObj = {
+    exported_at: new Date().toISOString(),
+    mode,
+    votes: DATA.pairs.filter(p => votes[p.id]).map(p => ({
+      id: p.id, doc: p.doc, left_var: p.left_var, right_var: p.right_var,
+      winner_side: votes[p.id].side,
+      winner_var: votes[p.id].side === 'L' ? p.left_var : p.right_var,
+      strength: votes[p.id].strength,
+    })),
+  };
+  const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `wordtax_human_blind_votes_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+});
+
+renderPair();
+</script>
+</body>
+</html>

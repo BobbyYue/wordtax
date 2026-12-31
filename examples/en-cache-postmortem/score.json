@@ -1,0 +1,838 @@
+{
+  "mode": "lite-score",
+  "version": "3.4.0",
+  "v2_version": "3.4.0",
+  "lang": "en",
+  "artifact": "hit send/the-grader/examples/en-cache-postmortem/document.md",
+  "value_model": {
+    "reader_outcome": {
+      "status": "unmeasured",
+      "source": null,
+      "critical_met": null,
+      "critical_total": null,
+      "met": null,
+      "total": null,
+      "gaps": []
+    },
+    "formula_name": "WordTax Formula",
+    "model": "Final Score = round(Content Score x Readability Rate)",
+    "lang": "en",
+    "version": "3.4.0",
+    "profile": "functional",
+    "audience": "peer",
+    "profile_label": "Functional Document",
+    "scenario": "decision",
+    "sub_scenario": "incident_postmortem",
+    "sub_scenario_label": "Incident / Project Postmortem",
+    "content_weights": {
+      "C_lean": 0.0,
+      "cov_req": 16.0,
+      "r_claim": 8.0,
+      "s_insight": 14.0,
+      "r_numeric": 20.0,
+      "r_boundary": 12.0,
+      "s_judgment": 18.0,
+      "s_action": 12.0
+    },
+    "item_status": {
+      "r_dry": "active",
+      "cov_req": "active",
+      "r_claim": "active",
+      "s_insight": "active",
+      "r_numeric": "active",
+      "r_boundary": "active",
+      "s_judgment": "active",
+      "s_action": "active"
+    },
+    "disabled_items": [],
+    "disabled_probes": [],
+    "conditional_decisions": {
+      "r_numeric": {
+        "active": true,
+        "reason": "Active: decision/persuasion requires numeric rigor by default (or quantitative intent detected)."
+      }
+    },
+    "profile_weights": {
+      "E1": 0.28,
+      "E2": 0.24,
+      "E3": 0.28,
+      "E4": 0.2
+    },
+    "exemptions": {
+      "exempt_wall_penalty": false,
+      "exempt_trace": false
+    },
+    "scores": {
+      "content_model": "nested_ladder_v3",
+      "scenario": "decision",
+      "ladder_chain": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "content_weights": {
+        "C_lean": 0.0,
+        "cov_req": 16.0,
+        "r_claim": 8.0,
+        "s_insight": 14.0,
+        "r_numeric": 20.0,
+        "r_boundary": 12.0,
+        "s_judgment": 18.0,
+        "s_action": 12.0
+      },
+      "item_status": {
+        "r_dry": "active",
+        "cov_req": "active",
+        "r_claim": "active",
+        "s_insight": "active",
+        "r_numeric": "active",
+        "r_boundary": "active",
+        "s_judgment": "active",
+        "s_action": "active"
+      },
+      "active_items": [
+        "r_dry",
+        "cov_req",
+        "r_claim",
+        "s_insight",
+        "r_numeric",
+        "r_boundary",
+        "s_judgment",
+        "s_action"
+      ],
+      "disabled_items": [],
+      "C_facts_max": 44.0,
+      "C_reasoning_max": 26.0,
+      "C_action_max": 30.0,
+      "C_facts": 42.24,
+      "C_reasoning": 23.36,
+      "C_action": 22.46,
+      "r_facts": 0.96,
+      "r_reasoning": 0.8985,
+      "r_action": 0.75,
+      "r_facts_gate": 1.0,
+      "r_reasoning_gate": 0.9983,
+      "C_ladder": 88.06,
+      "nesting_drag": 0.04,
+      "C_research_max": 38.0,
+      "C_lean_max": 0.0,
+      "C_rigor_max": 32.0,
+      "C_decision_max": 30.0,
+      "C_research": 34.96,
+      "C_lean": 0.0,
+      "C_rigor": 30.64,
+      "C_decision": 23.34,
+      "C_signal": 15.04,
+      "C_grounding": 38.24,
+      "research_gap": 3.04,
+      "rewrite_cap": 97,
+      "P_bloat": 0.0,
+      "G_purity": 1.0,
+      "G_trust": 1.0,
+      "n_trust_eff": 0.0,
+      "overclaim_flaw_weight": 1.8,
+      "snr_bloat_weight": 1.5,
+      "C_uncapped": 88,
+      "C_exact": 88.06,
+      "V_exact": 82.49,
+      "accuracy_cap": 100,
+      "accuracy_cap_loss": 0.0,
+      "overclaim_cap": 100,
+      "overclaim_cap_loss": 0.0,
+      "overclaimed_critical": 0,
+      "flaw_risk_units": 0,
+      "flaws_local": 0,
+      "flaws_core": 0,
+      "flaws_fabricated": 0,
+      "truth_gate": 1.0,
+      "C": 88,
+      "readability_model": "causal_dynamic_cd_v32",
+      "E1": 26.49,
+      "E2": 22.37,
+      "E3": 27.17,
+      "E4": 18.5,
+      "E_linear": 94.53,
+      "E_alpha": 0.22,
+      "E_alpha_base": 0.22,
+      "E_top": 97.5,
+      "E_nav": 94.0,
+      "E_vis": 97.0,
+      "E_route_gate": 100.0,
+      "E_skim_stay": 100.0,
+      "E_skim_stay_eff": 100.0,
+      "E_decode": 92.8,
+      "E_raw": 92.6,
+      "E_gamma_stay": 0.49,
+      "E_gamma_cd": 0.85,
+      "E_doc_chars": 1181,
+      "E_f_left_edge": 95.0,
+      "E_min_dim": "E4",
+      "E_min_ratio": 0.925,
+      "E_bottleneck_cap": 100.0,
+      "E_bottleneck_loss": 0.0,
+      "E_abandon_loss": 0.0,
+      "E": 94,
+      "V": 82,
+      "tax": 6,
+      "surgical_target": 82,
+      "surgical_gain": 0,
+      "ore_shell_profile": "balanced",
+      "band": "good",
+      "_readability_sub_metrics": {
+        "lead_hit": 0.98,
+        "roadmap_preview": 0.9,
+        "heading_nav": 0.95,
+        "r_uniform": 0.9,
+        "r_coherence": 0.95,
+        "r_one_job": 0.96,
+        "effective_wall": 0.0,
+        "s_anchor": 0.95,
+        "s_layout": 0.96,
+        "s_page": 1.0,
+        "r_example_sub": 1.0,
+        "s_purity": 0.85,
+        "s_syntax": 0.85,
+        "r_term": 0.95,
+        "f_left_edge": 0.95
+      },
+      "_profile": "functional"
+    },
+    "diagnosis": {
+      "primary": "both_strong",
+      "label": "Strong Substance & High Readability",
+      "summary": "Content Score (88) and Readability Rate (94%) are both strong; Word Tax is only 6 pts."
+    },
+    "band_action": "Targeted Edits",
+    "band_summary": "Core value holds; polish the top Score Gain items",
+    "rewrite_roi": [
+      {
+        "lever": "Sharpen Tier 3: Decisions & Actionability",
+        "current": 22.46,
+        "target": 30.0,
+        "delta_v": 8
+      },
+      {
+        "lever": "Clean up Wording (sentence clarity & term clarity)",
+        "current": 18.5,
+        "target": 20.0,
+        "delta_v": 4
+      },
+      {
+        "lever": "Deepen Tier 2: Mechanism & Bounds (unlocks Action tier)",
+        "current": 23.36,
+        "target": 26.0,
+        "delta_v": 4
+      },
+      {
+        "lever": "Strengthen Tier 1: Facts & Data (lifts base & unlocks upper tiers)",
+        "current": 42.24,
+        "target": 44.0,
+        "delta_v": 3
+      },
+      {
+        "lever": "Improve Structure (consistency & flow)",
+        "current": 22.37,
+        "target": 24.0,
+        "delta_v": 2
+      },
+      {
+        "lever": "Strengthen Entry (lead & heading navigation)",
+        "current": 26.49,
+        "target": 28.0,
+        "delta_v": 1
+      },
+      {
+        "lever": "Fix Layout (break text walls & add breathing room)",
+        "current": 27.17,
+        "target": 28.0,
+        "delta_v": 1
+      }
+    ],
+    "probes": [
+      {
+        "id": "delete_impact",
+        "tier": "core",
+        "question": "What breaks if we cut this?",
+        "finding": "Every section carries quantified blast-radius numbers, Postgres saturation proof, or concrete TTL remediation gates.",
+        "evidence": [
+          "triggering `28,500 QPS` of cache-miss queries against Postgres within 2 seconds"
+        ],
+        "verdict": "pass"
+      },
+      {
+        "id": "non_obvious",
+        "tier": "core",
+        "question": "Is this obvious platitude?",
+        "finding": "Pinpoints synchronized cron-job fixed TTL expiration and rules out Redis hardware failure via CPU/network telemetry.",
+        "evidence": [
+          "Redis CPU stayed below `41%` with zero packet loss or failover events"
+        ],
+        "verdict": "pass"
+      },
+      {
+        "id": "boundary_counterexample",
+        "tier": "core",
+        "question": "Where are the boundaries, definitions, and counterexamples?",
+        "finding": "Defines explicit canary rollback threshold (error rate > 0.1%) and load-test acceptance gate (Postgres CPU < 55% at 40k QPS).",
+        "evidence": [
+          "approve production rollout by **Nov 21** unless canary error rate exceeds **0.1%**"
+        ],
+        "verdict": "pass"
+      },
+      {
+        "id": "reader_bottleneck",
+        "tier": "core",
+        "question": "Where does the reader get stuck?",
+        "finding": "Action item 2 lacks a named owner, due date, and stale-TTL bound, and wraps its proposal in a 33-word double-negative hedge.",
+        "evidence": [
+          "it is not unreasonable for the platform team to consider implementing stale-on-error caching in a future sprint"
+        ],
+        "verdict": "partial"
+      }
+    ],
+    "probe_audit": {
+      "version": "2.4.0",
+      "enforced": true,
+      "verdict_counts": {
+        "pass": 3,
+        "partial": 1,
+        "fail": 0,
+        "unstructured": 0
+      },
+      "domain_probes_used": [],
+      "skipped_probes": [],
+      "caps_applied": [
+        {
+          "probe_id": "reader_bottleneck",
+          "verdict": "partial",
+          "target": "content.s_action",
+          "raw_value": 8.4,
+          "capped_value": 8.2,
+          "reason": "Reader Friction probe partial; Actionability capped at <= 8.2 / 10"
+        }
+      ],
+      "compound_caps_applied": [],
+      "truth_gate_advisory": null,
+      "ablation": null,
+      "evidence_grounding": {
+        "source_checked": true,
+        "total_quotes": 4,
+        "verified_quotes": 4,
+        "unverified_quotes": 0,
+        "per_probe": {
+          "delete_impact": {
+            "supplied": 1,
+            "verified": 1,
+            "unverified": 0,
+            "unverified_quotes": []
+          },
+          "non_obvious": {
+            "supplied": 1,
+            "verified": 1,
+            "unverified": 0,
+            "unverified_quotes": []
+          },
+          "boundary_counterexample": {
+            "supplied": 1,
+            "verified": 1,
+            "unverified": 0,
+            "unverified_quotes": []
+          },
+          "reader_bottleneck": {
+            "supplied": 1,
+            "verified": 1,
+            "unverified": 0,
+            "unverified_quotes": []
+          }
+        }
+      },
+      "core_fail_count": 0
+    },
+    "cognitive_gain": {
+      "status": "unassessed",
+      "verification_status": "unverified_omitted",
+      "baseline_assumption": "Assumes reader knows the routine context and headline metric, but lacks causal decomposition, alternative explanations, and decision reversal criteria.",
+      "baseline_source": "inferred",
+      "target_rung": "D",
+      "declared_rung": null,
+      "reached_rung": null,
+      "gap_steps": null,
+      "next_step_gap": "",
+      "external_research_gap_pts": null,
+      "evidence": {},
+      "evidence_audit": {
+        "status": "unverified_omitted",
+        "source_checked": true,
+        "downgraded": false,
+        "downgrade_reasons": [],
+        "verified_quotes": [],
+        "unverified_quotes": []
+      },
+      "caps_applied": [
+        {
+          "field": "s_judgment",
+          "before": 9.0,
+          "cap": 7.5,
+          "after": 7.5,
+          "reached_rung": null,
+          "target_rung": "D",
+          "reason": "Cognitive ladder omitted (unverified); conservative cap applied to Judgment Clarity 9.0 -> 7.5 (provide grounded cognitive_gain or declare baseline_source='unknown')."
+        }
+      ]
+    },
+    "question_ledger": {
+      "status": "assessed",
+      "items": [
+        {
+          "id": "Q1",
+          "question": "What caused the Nov 18 checkout outage and is the remediation safe to ship?",
+          "baseline": "",
+          "support_status": "supported",
+          "declared_status": "supported",
+          "evidence_quote": "deployed jittered TTLs (`300s ± 45s`) and single-flight request coalescing to staging",
+          "quote_verified": true,
+          "quote_note": "",
+          "missing_link": "",
+          "next_step": "",
+          "action_track": "keep",
+          "critical": true
+        }
+      ],
+      "counts": {
+        "supported": 1,
+        "partial": 0,
+        "unsupported": 0,
+        "overclaimed": 0
+      },
+      "overclaimed_critical": [],
+      "unsupported_critical": [],
+      "unverified_quotes": 0,
+      "source_checked": true
+    },
+    "inputs": {
+      "content": {
+        "cov_req": 0.94,
+        "r_dry": 0.93,
+        "r_claim": 0.95,
+        "r_numeric": 0.98,
+        "r_boundary": 0.92,
+        "s_judgment": 7.5,
+        "s_action": 8.2,
+        "s_insight": 8.8,
+        "flaws_local": 0,
+        "flaws_core": 0,
+        "flaws_fabricated": 0,
+        "flaw_risk_units": 0,
+        "accuracy_cap": 100,
+        "accuracy_flaws": [],
+        "truth_gate": 1.0,
+        "truth_gate_reason": "All latency, failure rate, and QPS metrics reconcile cleanly.",
+        "accuracy_cap_reason": "All latency, failure rate, and QPS metrics reconcile cleanly."
+      },
+      "readability": {
+        "E1": {
+          "lead_hit": 0.98,
+          "roadmap_preview": 0.9,
+          "heading_nav": 0.95
+        },
+        "E2": {
+          "r_uniform": 0.9,
+          "r_coherence": 0.95,
+          "r_one_job": 0.96
+        },
+        "E3": {
+          "r_wall": 0.0,
+          "s_anchor": 0.95,
+          "s_layout": 0.96,
+          "s_page": 1.0,
+          "f_left_edge": 0.95
+        },
+        "E4": {
+          "r_example_sub": 1.0,
+          "s_purity": 0.85,
+          "r_term": 0.95
+        }
+      },
+      "probes": [
+        {
+          "id": "delete_impact",
+          "tier": "core",
+          "question": "What breaks if we cut this?",
+          "finding": "Every section carries quantified blast-radius numbers, Postgres saturation proof, or concrete TTL remediation gates.",
+          "evidence": [
+            "triggering `28,500 QPS` of cache-miss queries against Postgres within 2 seconds"
+          ],
+          "verdict": "pass"
+        },
+        {
+          "id": "non_obvious",
+          "tier": "core",
+          "question": "Is this obvious platitude?",
+          "finding": "Pinpoints synchronized cron-job fixed TTL expiration and rules out Redis hardware failure via CPU/network telemetry.",
+          "evidence": [
+            "Redis CPU stayed below `41%` with zero packet loss or failover events"
+          ],
+          "verdict": "pass"
+        },
+        {
+          "id": "boundary_counterexample",
+          "tier": "core",
+          "question": "Where are the boundaries, definitions, and counterexamples?",
+          "finding": "Defines explicit canary rollback threshold (error rate > 0.1%) and load-test acceptance gate (Postgres CPU < 55% at 40k QPS).",
+          "evidence": [
+            "approve production rollout by **Nov 21** unless canary error rate exceeds **0.1%**"
+          ],
+          "verdict": "pass"
+        },
+        {
+          "id": "reader_bottleneck",
+          "tier": "core",
+          "question": "Where does the reader get stuck?",
+          "finding": "Action item 2 lacks a named owner, due date, and stale-TTL bound, and wraps its proposal in a 33-word double-negative hedge.",
+          "evidence": [
+            "it is not unreasonable for the platform team to consider implementing stale-on-error caching in a future sprint"
+          ],
+          "verdict": "partial"
+        }
+      ]
+    },
+    "prescriptions": [
+      {
+        "track": "expression",
+        "title": "Replace double-negative hedge in Action Item 2 with direct owner, deadline, and acceptance gate",
+        "where": "Section 3, Bullet 2",
+        "why": "Postmortem follow-ups without an owner and date routinely slip; direct active voice eliminates decoding drag.",
+        "before": [
+          "Regarding the secondary fallback mechanism for serving slightly stale promotional metadata during upstream database pool saturation events, it is not unreasonable for the platform team to consider implementing stale-on-error caching in a future sprint."
+        ],
+        "after": [
+          "Serve cached promo rules up to `60s` stale when Postgres pool utilization exceeds `85%` (**Owner: Devon Patel · Due: 2026-11-28 · Gate: fault-injection test keeps checkout failure rate < 0.05%**)."
+        ]
+      }
+    ],
+    "executive_summary": {
+      "headline": "Sharp causal postmortem; tighten Action Item 2 ownership and remove hedged syntax",
+      "core_issues": [
+        "Preventive Action Item 2 uses a double-negative hedge ('not unreasonable... to consider') with no owner, deadline, or max stale window."
+      ],
+      "top_actions": [
+        "Assign a single owner, due date, and max stale-serve duration (e.g., 60s) to the stale-while-revalidate fallback item."
+      ],
+      "keep": [
+        "Opening 4-line summary states blast radius, root cause, rollout date, and 0.1% rollback trigger upfront.",
+        "Section 2 explicitly falsifies Redis/network failure using telemetry before blaming Postgres pool exhaustion."
+      ]
+    },
+    "ceilings": {
+      "c_research": 34.96,
+      "research_max": 38.0,
+      "research_gap": 3.0,
+      "locked_external_gap": 3.0,
+      "derivation_editable_gap": 0.0,
+      "gap_mode": "legacy_research",
+      "rewrite_cap": 97,
+      "rewrite_v_cap": 97,
+      "rewrite_gain": 15,
+      "editable_content_gap": 9,
+      "word_tax_gap": 6,
+      "has_explicit_research": false
+    },
+    "rewrite_mode": {
+      "mode": "surgical_patch",
+      "label": "Surgical In-Place Edit",
+      "reason": "Core content (>=70) and macro structure (>=70%) already hold; preserve high-craft tables, short landmark headings, and prerequisite method blocks, patching only entry lead, specific conflicts, and defective visuals.",
+      "has_rich_craft_to_preserve": false
+    }
+  },
+  "lenses": {
+    "profile": "functional",
+    "audience": "peer",
+    "audience_label": "Industry Peers / Cross-team Colleagues",
+    "scenario": "decision",
+    "scenario_label": "Decision & Review",
+    "sub_scenario": "incident_postmortem",
+    "sub_scenario_label": "Incident / Project Postmortem",
+    "sub_scenario_cue": "还原时间线、定性根因、评估影响面并落定整改责任人与截止时间。",
+    "cognitive_target": {
+      "target_rung": "D",
+      "default_baseline": "Assumes reader knows the routine context and headline metric, but lacks causal decomposition, alternative explanations, and decision reversal criteria."
+    },
+    "content_weights": {
+      "C_lean": 0.0,
+      "cov_req": 16.0,
+      "r_claim": 8.0,
+      "s_insight": 14.0,
+      "r_numeric": 20.0,
+      "r_boundary": 12.0,
+      "s_judgment": 18.0,
+      "s_action": 12.0,
+      "modules": {
+        "C_research": 38.0,
+        "C_lean": 0.0,
+        "C_rigor": 32.0,
+        "C_decision": 30.0
+      }
+    },
+    "active": [
+      {
+        "id": "responsibility_voice",
+        "label": "Unattributed Passive Voice Check",
+        "feeds_into": "Usefulness · Actionability",
+        "legacy_ids": [
+          "voice"
+        ]
+      },
+      {
+        "id": "modifier_chain_hotspots",
+        "label": "Sentence Decoding Trap Check (Syntax Traps)",
+        "feeds_into": "Wording · Sentence Clarity",
+        "legacy_ids": [
+          "function_words",
+          "modifier_chains",
+          "syntax_traps"
+        ]
+      }
+    ],
+    "suppressed": [
+      {
+        "id": "lexical_accessibility",
+        "label": "Rare Word & Term Check (TGH-3500 / NGSL / FRE)",
+        "feeds_into": "Wording · Term Clarity",
+        "reason": "Not required for this context (audience=Industry Peers / Cross-team Colleagues x scenario=Decision & Review)."
+      }
+    ],
+    "conditional_decisions": {
+      "r_numeric": {
+        "active": true,
+        "reason": "Active: decision/persuasion requires numeric rigor by default (or quantitative intent detected)."
+      }
+    },
+    "scorecard": {
+      "scenario": "decision",
+      "ladder_chain": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "weights": {
+        "C_lean": 0.0,
+        "cov_req": 16.0,
+        "r_claim": 8.0,
+        "s_insight": 14.0,
+        "r_numeric": 20.0,
+        "r_boundary": 12.0,
+        "s_judgment": 18.0,
+        "s_action": 12.0
+      },
+      "item_status": {
+        "r_dry": "active",
+        "cov_req": "active",
+        "r_claim": "active",
+        "s_insight": "active",
+        "r_numeric": "active",
+        "r_boundary": "active",
+        "s_judgment": "active",
+        "s_action": "active"
+      },
+      "active_items": [
+        "r_dry",
+        "cov_req",
+        "r_claim",
+        "s_insight",
+        "r_numeric",
+        "r_boundary",
+        "s_judgment",
+        "s_action"
+      ],
+      "disabled_items": [],
+      "conditional_items": [
+        "r_numeric"
+      ],
+      "C_facts_max": 44.0,
+      "C_reasoning_max": 26.0,
+      "C_action_max": 30.0,
+      "C_research_max": 38.0,
+      "C_lean_max": 0.0,
+      "C_rigor_max": 32.0,
+      "C_decision_max": 30.0
+    },
+    "findings": {
+      "responsibility_voice": {
+        "feeds_into": "C_decision.s_action",
+        "candidate_count": 0,
+        "candidates": [],
+        "note": "仅定位疑似缺失责任主体/行动主体的句子；客观系统状态被动可合理保留。"
+      },
+      "modifier_chain_hotspots": {
+        "feeds_into": "E4.s_syntax",
+        "hotspot_count": 1,
+        "suggested_syntax_traps": 1,
+        "suggested_s_syntax_cap": 0.8,
+        "hotspots": [
+          {
+            "reasons": [
+              "Double-negative phrasing (not unreasonable)"
+            ],
+            "sentence": "- Add circuit-breaker stale-while-revalidate: Regarding the secondary fallback mechanism for serving…"
+          }
+        ],
+        "note": "仅按呼吸子句标出句级解码卡点（超长修饰链/多重否定/汉字长数字），整段废话注水归口内容纯度，一逗到底归口文字墙率。"
+      }
+    }
+  },
+  "scannability": {
+    "format_mode": "markdown",
+    "effective_units": 328.0,
+    "short_doc_exempt": true,
+    "total_chars": 1181,
+    "wall_chars": 568,
+    "total_prose_blocks": 1,
+    "wall_blocks": [
+      {
+        "kind": "list_item",
+        "chars": 147,
+        "lines": 1,
+        "preview": "Ruled out network or Redis node failure: Redis CPU stayed below 41% with…"
+      },
+      {
+        "kind": "list_item",
+        "chars": 161,
+        "lines": 1,
+        "preview": "Deploy TTL jitter + single-flight lock: Add uniform ±15% TTL jitter and …"
+      },
+      {
+        "kind": "list_item",
+        "chars": 260,
+        "lines": 1,
+        "preview": "Add circuit-breaker stale-while-revalidate: Regarding the secondary fall…"
+      }
+    ],
+    "formula_blocks_exempted": 0,
+    "formula_chars_exempted": 0,
+    "r_wall": 0.4809,
+    "rho_bold": 0.2278,
+    "s_anchor": 1.0,
+    "f_left_edge": 0.953,
+    "fpattern": {
+      "exempt": false,
+      "format_mode": "markdown",
+      "effective_units": 328.0,
+      "anchor_total": 5,
+      "anchor_front": 5,
+      "front_load_ratio": 1.0,
+      "h_total": 3,
+      "h_strong": 3,
+      "heading_front_ratio": 1.0,
+      "col1_avg_chars": 18.7,
+      "col1_scan": 0.767,
+      "f_left_edge_score": 0.953
+    },
+    "bullets_over_bold": [],
+    "lead_chars": 308,
+    "lead_over_limit": true,
+    "density": {
+      "pre_h1_chars": 308,
+      "pre_h1_over_limit": true,
+      "first_screen_chars": 308,
+      "first_screen_source": "pre_h1",
+      "first_screen_section": "",
+      "first_screen_limit": 280,
+      "first_screen_over_limit": true,
+      "avg_prose_chars": 308.0,
+      "table_count": 1,
+      "table_chars": 180,
+      "table_char_ratio": 0.1524,
+      "table_cell_count": 12,
+      "table_cell_avg_chars": 9.7,
+      "table_cell_max_chars": 18,
+      "dense_table_cells": [],
+      "h2_avg_spacing_chars": 393.7,
+      "h2_fragmented": false,
+      "max_unbroken_text_chars": 697,
+      "max_unbroken_text_section": "2. Root Cause & Ruled-Out Hypoth",
+      "text_fatigue_limit": 4200,
+      "text_fatigue_alert": false,
+      "max_visual_gap_chars": 1005,
+      "max_visual_gap_section": "Checkout Session Cache Stampede ",
+      "visual_gap_limit": 8500,
+      "visual_gap_advisory": false,
+      "pacing_exempt": false,
+      "opening_disclaimer_hits": [],
+      "opening_disclaimer_alert": false,
+      "opening_undefined_jargon_hits": [],
+      "opening_undefined_jargon_alert": false,
+      "pre_h1_whiteboards": 0,
+      "opening_whiteboards": 0,
+      "first_screen_visual_overload": false,
+      "alerts": [
+        "首屏太满：进入首个正文章节前已有 308 字（建议 ≤280 字）"
+      ],
+      "advisories": []
+    },
+    "defensive_hit_count": 0,
+    "defensive_hits": [],
+    "defensive_occurrences": [],
+    "defensive_char_ratio": 0.0,
+    "headings": {
+      "count": 4,
+      "h1_count": 1,
+      "h2_count": 3,
+      "titles": [
+        "Checkout Session Cache Stampede Postmortem (2026-11-18)",
+        "1. Timeline & Blast Radius",
+        "2. Root Cause & Ruled-Out Hypotheses",
+        "3. Preventive Remediation Plan"
+      ],
+      "hr_separators": 3,
+      "avg_chars": 27.7,
+      "max_chars": 33,
+      "overlong_count": 0,
+      "overlong_headings": [],
+      "heading_bloat_alert": false
+    },
+    "parallel_sublabels": {
+      "groups_detected": 1,
+      "groups": [
+        [
+          "Synchronized TTL cliff"
+        ]
+      ],
+      "uniformity_hint": 1.0
+    },
+    "example_signals": {
+      "count": 0,
+      "chars": 0,
+      "char_ratio": 0.0
+    }
+  },
+  "content_verifiers": {
+    "arithmetic_closure": {
+      "feeds_into": "口径严谨 · 数字闭合率",
+      "checked_count": 0,
+      "matched_count": 0,
+      "mismatch_count": 0,
+      "warning_count": 0,
+      "closure_rate": null,
+      "mismatches": [],
+      "warnings": [],
+      "matches_sample": []
+    },
+    "action_elements": {
+      "feeds_into": "决策落地 · 可执行性",
+      "applicable": true,
+      "scenario": "decision",
+      "action_count": 0,
+      "complete_count": 0,
+      "partial_count": 0,
+      "pseudo_count": 0,
+      "owner_count": 0,
+      "deadline_count": 0,
+      "criteria_count": 0,
+      "element_completeness_rate": null,
+      "full_three_element_rate": null,
+      "summary": "未检出显式行动清单或行动表（若为决策/执行类文档，建议补齐含「责任人 × 时限 × 验收标准」的优先行动表）",
+      "items": []
+    }
+  },
+  "html_report": "hit send/the-grader/examples/en-cache-postmortem/diagnosis-report.html/evaluation.html"
+}

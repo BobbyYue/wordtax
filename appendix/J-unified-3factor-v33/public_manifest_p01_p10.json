@@ -1,0 +1,72 @@
+[
+  {
+    "pair_id": "Pair_01",
+    "scenario": "comprehension",
+    "len_A": 1296,
+    "len_B": 2472,
+    "prompt_preview": "explain master slave replication nsql"
+  },
+  {
+    "pair_id": "Pair_02",
+    "scenario": "comprehension",
+    "len_A": 1555,
+    "len_B": 996,
+    "prompt_preview": "I am a Ph.D. in Meteorology so I am very familiar with the basic topics in Meteorology and/or the re"
+  },
+  {
+    "pair_id": "Pair_03",
+    "scenario": "decision",
+    "len_A": 2064,
+    "len_B": 2783,
+    "prompt_preview": "‘Plea negotiation is widely used in the criminal justice system, yet seldom praised.’ Evaluate the w"
+  },
+  {
+    "pair_id": "Pair_04",
+    "scenario": "comprehension",
+    "len_A": 1078,
+    "len_B": 770,
+    "prompt_preview": "I am explaining to people why its better to ask you questions by telling you to pretend to be in a g"
+  },
+  {
+    "pair_id": "Pair_05",
+    "scenario": "decision",
+    "len_A": 636,
+    "len_B": 502,
+    "prompt_preview": "What does \"they\" refer to in each of the following two sentences:  a) \"The authorities have denied a"
+  },
+  {
+    "pair_id": "Pair_06",
+    "scenario": "comprehension",
+    "len_A": 604,
+    "len_B": 1415,
+    "prompt_preview": "what is the expected number of D6 rolls required to get 10 sixes?"
+  },
+  {
+    "pair_id": "Pair_07",
+    "scenario": "decision",
+    "len_A": 966,
+    "len_B": 810,
+    "prompt_preview": "generate a list of ten interesting things about a cat. The priority is to make sure these things are"
+  },
+  {
+    "pair_id": "Pair_08",
+    "scenario": "execution",
+    "len_A": 3760,
+    "len_B": 2284,
+    "prompt_preview": "can you find a problematic, and a plan with parts, subparts and example on the topic  \"the political"
+  },
+  {
+    "pair_id": "Pair_09",
+    "scenario": "comprehension",
+    "len_A": 1046,
+    "len_B": 745,
+    "prompt_preview": "tell me the human senses"
+  },
+  {
+    "pair_id": "Pair_10",
+    "scenario": "execution",
+    "len_A": 954,
+    "len_B": 2573,
+    "prompt_preview": "There is this colleague at work that keeps making fun of me. I have quite a high voice and he contin"
+  }
+]

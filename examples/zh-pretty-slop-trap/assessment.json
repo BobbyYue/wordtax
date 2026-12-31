@@ -1,0 +1,183 @@
+{
+  "scenario": "decision",
+  "sub_scenario": "biz_data_analysis",
+  "audience": "peer",
+  "disabled_items": [],
+  "probes": [
+    {
+      "id": "delete_impact",
+      "verdict": "fail",
+      "finding": "第二节两段“战略抓手与生态赋能”整段删去后不损失任何客户分层事实、归因证据或可执行动作。",
+      "evidence": [
+        "在数字化转型进入深水区的行业大背景下，我们要始终坚持以客户为中心的服务理念"
+      ]
+    },
+    {
+      "id": "non_obvious",
+      "verdict": "fail",
+      "finding": "行动建议全由“心智跃迁、端到端壁垒、护城河”等空洞口号拼贴而成，无负责人、无量化阈值、无反常识洞见。",
+      "evidence": [
+        "通过高频触达与精细化运营矩阵，拉通产研与服务端到端壁垒，打造差异化竞争护城河"
+      ]
+    },
+    {
+      "id": "boundary_counterexample",
+      "verdict": "fail",
+      "finding": "未排查竞品降价、Q3 新上线计费改版或故障时长等替代解释，直接断言回访频次是“唯一根因”。",
+      "evidence": [
+        "证实**客户成功团队回访频次不足是续费下滑的唯一根因**"
+      ]
+    },
+    {
+      "id": "reader_bottleneck",
+      "verdict": "partial",
+      "finding": "虽然 Markdown 表格与加粗排版工整，但大盘环比算错（84.0%→78.5% 实为 -5.5pp 而非 -7.5pp）且无具体落地人，读者无法据此拍板。",
+      "evidence": [
+        "Q3 企业版续费率从 **84.0% 降至 78.5%（环比暴跌 7.5 个百分点）**"
+      ]
+    }
+  ],
+  "cognitive_gain": {
+    "reader_baseline": "已知 Q3 续费率下滑，需确认真实降幅、主因拆解及 Q4 具体挽留动作。",
+    "claimed_rung": "I",
+    "evidence": {}
+  },
+  "question_ledger": [
+    {
+      "id": "Q1",
+      "question": "Q3 续费率下滑的真实根因是什么？",
+      "critical": true,
+      "support_status": "overclaimed",
+      "evidence_quote": "证实**客户成功团队回访频次不足是续费下滑的唯一根因**"
+    }
+  ],
+  "content": {
+    "cov_req": 0.45,
+    "r_dry": 0.42,
+    "r_claim": 0.25,
+    "r_numeric": 0.4,
+    "r_boundary": 0.15,
+    "s_judgment": 3.0,
+    "s_action": 2.0,
+    "s_insight": 2.0,
+    "accuracy_flaws": [
+      {
+        "severity": "core",
+        "location": "首段与核心指标表末行",
+        "claim": "84.0% 降至 78.5%（环比暴跌 7.5 个百分点）",
+        "issue": "基础减法错误：78.5% - 84.0% = -5.5 个百分点，夸大了 2.0 个百分点跌幅。"
+      }
+    ],
+    "accuracy_cap_reason": "存在大盘核心指标算术差值错误（1 处核心硬伤）及无数据支撑的唯一根因越权断言。"
+  },
+  "entry_ledger": {
+    "c1_core_conclusion": 1,
+    "c2_action_or_impact": 1,
+    "c3_scope_or_subject": 1,
+    "has_section_order": 0,
+    "has_jump_path": 0,
+    "headings_total": 3,
+    "headings_informative": 2
+  },
+  "structure_ledger": {
+    "parallel_total": 1,
+    "parallel_consistent": 1,
+    "coherence_breaks": 0,
+    "sections_total": 2,
+    "sections_focused": 2
+  },
+  "layout_ledger": {
+    "first_screen_clean": 1,
+    "tables_compact": 1,
+    "breathing_rhythm": 1,
+    "visual_hierarchy": 1,
+    "visuals_total": 0,
+    "visuals_passed": 0
+  },
+  "wording_ledger": {
+    "bloated_examples": 0,
+    "syntax_traps": 0,
+    "jargon_total": 0,
+    "jargon_explained": 0
+  },
+  "readability": {
+    "E1": {
+      "lead_hit": 0.92,
+      "roadmap_preview": 0.8,
+      "heading_nav": 0.82
+    },
+    "E2": {
+      "r_uniform": 0.92,
+      "r_coherence": 0.9,
+      "r_one_job": 0.92
+    },
+    "E3": {
+      "r_wall": 0.0,
+      "s_anchor": 0.95,
+      "s_layout": 0.95,
+      "s_page": 1.0,
+      "f_left_edge": 0.92
+    },
+    "E4": {
+      "r_example_sub": 1.0,
+      "s_syntax": 0.92,
+      "r_term": 0.92
+    }
+  },
+  "defect_ledger": [
+    {
+      "span": "84.0% 降至 78.5%（环比暴跌 7.5 个百分点）",
+      "dimension": "C",
+      "metric": "accuracy_flaws",
+      "reason": "基础环比差值计算错误（应为 -5.5pp）"
+    },
+    {
+      "span": "在数字化转型进入深水区的行业大背景下，我们要始终坚持以客户为中心的服务理念",
+      "dimension": "C",
+      "metric": "r_dry",
+      "reason": "第二节整段为空洞管理口号注水，无任何可执行措施"
+    }
+  ],
+  "executive_summary": {
+    "headline": "排版精致但核心环比算错、唯一根因无证据且对策全为空话",
+    "core_issues": [
+      "首段与表格将 84.0% → 78.5% 误算为 -7.5pp（实为 -5.5pp），核心大盘数字失真。",
+      "未列出回访频次观测数据、未排查价格或产品故障，强行断言“回访不足是唯一根因”触发暂缓发布红线。",
+      "第二节对策全为“心智跃迁、生态抓手、端到端壁垒”黑话注水，零责任人与交付期限。"
+    ],
+    "top_actions": [
+      "修正首段与表格合计行的环比差值为 `-5.5pp`。",
+      "补齐 Q2/Q3 实际回访覆盖率对比表，并核查流失客户访谈中产品故障与竞品报价占比，撤回无证据的“唯一根因”断言。",
+      "删掉第二节全部空话，改为具体动作（谁在几月几日前针对哪批高危到期客户执行什么干预）。"
+    ],
+    "keep": [
+      "保留首屏结论先行结构与分层续费率四列对比表的清爽版面骨架。"
+    ]
+  },
+  "prescriptions": [
+    {
+      "track": "content",
+      "title": "修正大盘续费率环比算术错误并收回无证据唯一归因",
+      "where": "首段与一节表格末行",
+      "why": "78.5% - 84.0% = -5.5pp，且未给回访数据前不得断言唯一根因。",
+      "before": [
+        "Q3 企业版续费率从 **84.0% 降至 78.5%（环比暴跌 7.5 个百分点）**，证实**客户成功团队回访频次不足是续费下滑的唯一根因**。"
+      ],
+      "after": [
+        "Q3 企业版续费率从 **84.0% 降至 78.5%（环比下降 5.5 个百分点）**；其中成长型客户降幅最大（`-6.0pp`），需结合回访覆盖率、工单故障与竞品报价三项数据交叉定位主因。"
+      ]
+    },
+    {
+      "track": "research",
+      "title": "补查流失客户离网原因分布与实际回访率台账",
+      "where": "第一节下方新增归因拆解表",
+      "why": "证明回访不足导致流失，必须展示“未回访组 vs 已回访组”续费率差异并排除产品/价格干扰。",
+      "before": [
+        "通过高频触达与精细化运营矩阵，拉通产研与服务端到端壁垒，打造差异化竞争护城河，确保续费基本盘稳中向好。"
+      ],
+      "after": [
+        "拉取 Q3 42 家未续费客户的 CRM 离网标签与回访记录，对比「季度回访 ≥2 次 vs 0 次」续费率差值，并在周五复盘会前补齐具体负责人与 Q4 到期客户分级干预排期。"
+      ]
+    }
+  ]
+}

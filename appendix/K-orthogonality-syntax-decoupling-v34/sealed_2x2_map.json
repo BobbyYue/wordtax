@@ -1,0 +1,98 @@
+{
+  "Doc_01": {
+    "key": "D2_bloated_convoluted",
+    "domain": "saas_discount",
+    "bloat": "bloated",
+    "syntax": "convoluted",
+    "r_dry_true": 0.52,
+    "old_s_purity_est": 0.25,
+    "s_syntax_load": 0.6495,
+    "mean_clause_len": 35.0,
+    "heavy_clause_ratio": 0.316,
+    "chars": 1486
+  },
+  "Doc_02": {
+    "key": "D1_clean_convoluted",
+    "domain": "redis_oom",
+    "bloat": "clean",
+    "syntax": "convoluted",
+    "r_dry_true": 0.93,
+    "old_s_purity_est": 0.65,
+    "s_syntax_load": 0.5991,
+    "mean_clause_len": 37.6,
+    "heavy_clause_ratio": 0.375,
+    "chars": 1070
+  },
+  "Doc_03": {
+    "key": "D1_bloated_crisp",
+    "domain": "redis_oom",
+    "bloat": "bloated",
+    "syntax": "crisp",
+    "r_dry_true": 0.54,
+    "old_s_purity_est": 0.45,
+    "s_syntax_load": 0.9996,
+    "mean_clause_len": 12.9,
+    "heavy_clause_ratio": 0.0,
+    "chars": 1090
+  },
+  "Doc_04": {
+    "key": "D1_clean_crisp",
+    "domain": "redis_oom",
+    "bloat": "clean",
+    "syntax": "crisp",
+    "r_dry_true": 0.96,
+    "old_s_purity_est": 0.95,
+    "s_syntax_load": 1.0,
+    "mean_clause_len": 12.8,
+    "heavy_clause_ratio": 0.0,
+    "chars": 570
+  },
+  "Doc_05": {
+    "key": "D2_clean_convoluted",
+    "domain": "saas_discount",
+    "bloat": "clean",
+    "syntax": "convoluted",
+    "r_dry_true": 0.93,
+    "old_s_purity_est": 0.65,
+    "s_syntax_load": 0.5518,
+    "mean_clause_len": 42.9,
+    "heavy_clause_ratio": 0.5,
+    "chars": 1083
+  },
+  "Doc_06": {
+    "key": "D2_clean_crisp",
+    "domain": "saas_discount",
+    "bloat": "clean",
+    "syntax": "crisp",
+    "r_dry_true": 0.96,
+    "old_s_purity_est": 0.95,
+    "s_syntax_load": 1.0,
+    "mean_clause_len": 15.0,
+    "heavy_clause_ratio": 0.0,
+    "chars": 581
+  },
+  "Doc_07": {
+    "key": "D1_bloated_convoluted",
+    "domain": "redis_oom",
+    "bloat": "bloated",
+    "syntax": "convoluted",
+    "r_dry_true": 0.52,
+    "old_s_purity_est": 0.25,
+    "s_syntax_load": 0.6758,
+    "mean_clause_len": 33.8,
+    "heavy_clause_ratio": 0.237,
+    "chars": 1467
+  },
+  "Doc_08": {
+    "key": "D2_bloated_crisp",
+    "domain": "saas_discount",
+    "bloat": "bloated",
+    "syntax": "crisp",
+    "r_dry_true": 0.54,
+    "old_s_purity_est": 0.45,
+    "s_syntax_load": 1.0,
+    "mean_clause_len": 13.6,
+    "heavy_clause_ratio": 0.0,
+    "chars": 1054
+  }
+}

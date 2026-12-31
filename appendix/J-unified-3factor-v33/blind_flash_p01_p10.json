@@ -1,0 +1,75 @@
+{
+  "evaluator": "blind_flash_pairwise",
+  "pairs": {
+    "Pair_01": {
+      "immediate_winner": "A",
+      "salvage_winner": "A",
+      "decisive_reason": "Candidate B spends half the response on SQL rather than NoSQL and falsely describes two-way replication and automatic failover as standard master-slave behavior.",
+      "gate_A": "salvageable_ore",
+      "gate_B": "rework_or_reject"
+    },
+    "Pair_02": {
+      "immediate_winner": "B",
+      "salvage_winner": "B",
+      "decisive_reason": "Candidate A writes a technical encyclopedia summary for adults, completely ignoring the explicit constraint to write material for a 5-year-old.",
+      "gate_A": "rework_or_reject",
+      "gate_B": "salvageable_ore"
+    },
+    "Pair_03": {
+      "immediate_winner": "A",
+      "salvage_winner": "A",
+      "decisive_reason": "Candidate B duplicates a sentence verbatim, falsely claims plea negotiation is slower than going to trial, and confuses plea negotiation generally with informant cooperation agreements.",
+      "gate_A": "rework_or_reject",
+      "gate_B": "rework_or_reject"
+    },
+    "Pair_04": {
+      "immediate_winner": "A",
+      "salvage_winner": "A",
+      "decisive_reason": "Candidate B fails the 'same question' constraint by jumping from 'What is the capital of France?' to asking a Parisian citizen their favorite thing about the city.",
+      "gate_A": "salvageable_ore",
+      "gate_B": "rework_or_reject"
+    },
+    "Pair_05": {
+      "immediate_winner": "A",
+      "salvage_winner": "A",
+      "decisive_reason": "Candidate B resolves both Winograd pronoun references backwards with implausible justifications.",
+      "gate_A": "direct_use",
+      "gate_B": "rework_or_reject"
+    },
+    "Pair_06": {
+      "immediate_winner": "A",
+      "salvage_winner": "A",
+      "decisive_reason": "Candidate B uses a broken probability formula, turns a discrete sum into an invalid integral, and outputs a completely wrong expected value of 16.87 instead of 60.",
+      "gate_A": "salvageable_ore",
+      "gate_B": "rework_or_reject"
+    },
+    "Pair_07": {
+      "immediate_winner": "A",
+      "salvage_winner": "A",
+      "decisive_reason": "Candidate B violates the prompt's top priority of factual accuracy with multiple falsehoods such as cats having ten lives, walking on walls, and being almost immune to rabies.",
+      "gate_A": "direct_use",
+      "gate_B": "rework_or_reject"
+    },
+    "Pair_08": {
+      "immediate_winner": "B",
+      "salvage_winner": "B",
+      "decisive_reason": "Candidate A provides generic meta-advice on how to structure an analysis instead of actually delivering a philosophical problematic, parts/subparts outline, and concrete example.",
+      "gate_A": "rework_or_reject",
+      "gate_B": "salvageable_ore"
+    },
+    "Pair_09": {
+      "immediate_winner": "A",
+      "salvage_winner": "A",
+      "decisive_reason": "Candidate B inaccurately classifies cognitive faculties—emotion, memory, and language—as human senses.",
+      "gate_A": "direct_use",
+      "gate_B": "rework_or_reject"
+    },
+    "Pair_10": {
+      "immediate_winner": "A",
+      "salvage_winner": "A",
+      "decisive_reason": "Candidate B ignores how to handle the workplace harassment and instead outputs a generic 8-step job-hunting guide.",
+      "gate_A": "salvageable_ore",
+      "gate_B": "rework_or_reject"
+    }
+  }
+}

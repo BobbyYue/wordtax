@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="generator" content="WordTax v3.4.0 Standard Template">
+  <title>Checkout Cache Stampede Postmortem · WordTax v3.4 Diagnosis</title>
+  <style>
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: #f5f7f8; color: #161e22;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  font-size: 14px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.wt-shell {
+  /* Unified low-saturation semantic palette (1 color = 1 global meaning, 90% calm neutral surfaces):
+     - Content track: Steel Indigo (--wt-content)
+     - Expression track: Muted Teal (--wt-expr)
+     - Good / Gain / After: Sage Green (--wt-ok)
+     - Caution / Medium: Warm Ochre (--wt-warn)
+     - Loss / Severe / Error: Terracotta Red (--wt-err) */
+  --wt-bg: #f6f7f8; --wt-surface: #ffffff; --wt-soft: #f3f5f7;
+  --wt-border: #dde3e7; --wt-border-sub: #eaedf0;
+  --wt-ink: #161e22; --wt-ink-2: #2f3b42; --wt-muted: #5d6b73;
+  --wt-primary: #1d6b48; --wt-primary-fg: #ffffff; --wt-primary-soft: #f2f9f5;
+  --wt-content: #25517a; --wt-content-bg: #f2f6fa; --wt-content-bd: #bfd2e4;
+  --wt-expr: #1d6368; --wt-expr-bg: #f1f8f8; --wt-expr-bd: #b7d6d8;
+  --wt-ok: #1d6b48; --wt-ok-bg: #f2f9f5; --wt-ok-bd: #b4d6c4;
+  --wt-blue: #25517a; --wt-blue-bg: #f2f6fa; --wt-blue-bd: #bfd2e4;
+  --wt-warn: #9a5c14; --wt-warn-bg: #fcf7ee; --wt-warn-bd: #e5cca0;
+  --wt-err: #b53830; --wt-err-bg: #fcf4f4; --wt-err-bd: #e5bbb8;
+  max-width: 1080px; margin: 0 auto; padding: 22px 18px 44px;
+  background: var(--wt-bg); color: var(--wt-ink);
+}
+.wt-stack-lg > * + * { margin-top: 18px; }
+.wt-stack-md > * + * { margin-top: 14px; }
+.wt-stack-sm > * + * { margin-top: 10px; }
+.wt-stack-xs > * + * { margin-top: 6px; }
+h1 { margin: 6px 0 0; font-size: 22px; line-height: 1.32; font-weight: 800; color: var(--wt-ink); letter-spacing: -0.01em; }
+h2 { margin: 0; font-size: 15px; line-height: 1.4; font-weight: 700; color: var(--wt-ink); }
+h3 { margin: 0; font-size: 14px; line-height: 1.4; font-weight: 700; color: var(--wt-ink); }
+p { margin: 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; background: var(--wt-soft); padding: 1px 5px; border-radius: 4px; color: var(--wt-ink); }
+.wt-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.wt-flex-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.wt-flex-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.wt-grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.wt-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+.wt-pill {
+  display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; border: 1px solid var(--wt-border);
+  background: var(--wt-soft); color: var(--wt-ink-2); white-space: normal; line-height: 1.35;
+  max-width: 100%; overflow-wrap: anywhere;
+}
+.wt-pill-ok { border-color: var(--wt-ok-bd); background: var(--wt-ok-bg); color: var(--wt-ok); }
+.wt-pill-content { border-color: var(--wt-content-bd); background: var(--wt-content-bg); color: var(--wt-content); }
+.wt-pill-expr { border-color: var(--wt-expr-bd); background: var(--wt-expr-bg); color: var(--wt-expr); }
+.wt-pill-blue { border-color: var(--wt-content-bd); background: var(--wt-content-bg); color: var(--wt-content); }
+.wt-pill-warn { border-color: var(--wt-warn-bd); background: var(--wt-warn-bg); color: var(--wt-warn); }
+.wt-pill-err { border-color: var(--wt-err-bd); background: var(--wt-err-bg); color: var(--wt-err); }
+.v2-badge { display: inline-flex; align-items: center; margin: 2px 6px 2px 0; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--wt-soft); border: 1px solid var(--wt-border); color: var(--wt-ink); }
+.wt-card { background: var(--wt-surface); border: 1px solid var(--wt-border); border-radius: 12px; padding: 16px; }
+.wt-card-flush { background: var(--wt-surface); border: 1px solid var(--wt-border); border-radius: 12px; overflow: hidden; }
+.wt-card-hd { padding: 12px 16px; border-bottom: 1px solid var(--wt-border-sub); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.wt-banner { border-radius: 12px; padding: 15px 17px; border: 1px solid var(--wt-border); border-left: 4px solid var(--wt-content); background: var(--wt-surface); }
+.wt-banner-ok { border-left-color: var(--wt-ok); }
+.wt-banner-expr { border-left-color: var(--wt-expr); }
+.wt-banner-content { border-left-color: var(--wt-content); }
+.wt-banner-blue { border-left-color: var(--wt-expr); }
+.wt-banner-warn { border-left-color: var(--wt-warn); }
+.wt-banner-err { border-left-color: var(--wt-err); }
+.wt-kicker { font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; color: var(--wt-muted); }
+.wt-banner-hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.wt-banner-title { margin-top: 5px; font-size: 17px; font-weight: 800; color: var(--wt-ink); line-height: 1.4; }
+.wt-banner-lead { margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--wt-ink); line-height: 1.5; }
+.wt-banner-body { margin-top: 3px; font-size: 12.5px; color: var(--wt-muted); line-height: 1.5; }
+.wt-sum-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 12px; margin-top: 12px; }
+.wt-sum-box { background: var(--wt-soft); border: 1px solid var(--wt-border-sub); border-radius: 10px; padding: 12px 13px; }
+.wt-sum-hd { font-size: 12px; font-weight: 700; color: var(--wt-ink); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--wt-border); }
+.wt-sum-items { display: flex; flex-direction: column; gap: 8px; }
+.wt-sum-item { padding: 9px 11px; border-radius: 8px; background: var(--wt-surface); border: 1px solid var(--wt-border-sub); }
+.wt-sum-item-hd { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; line-height: 1.45; color: var(--wt-ink); }
+.wt-sum-idx { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 999px; background: #334155; color: #fff; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+.wt-sum-idx-err { background: #334155; }
+.wt-sum-jump { color: var(--wt-ink); font-weight: 700; text-decoration: none; cursor: pointer; }
+.wt-sum-jump:hover { color: var(--wt-primary); text-decoration: underline; }
+.wt-sum-sub { margin: 4px 0 0; padding-left: 16px; font-size: 12px; color: var(--wt-ink-2); line-height: 1.5; }
+.wt-sum-sub li + li { margin-top: 3px; }
+.wt-sum-sub-p { margin: 4px 0 0; font-size: 12px; color: var(--wt-ink-2); line-height: 1.5; }
+.wt-sum-keep { margin-top: 10px; padding: 9px 12px; border-radius: 8px; background: var(--wt-soft); border: 1px solid var(--wt-border-sub); border-left: 3px solid var(--wt-ok); font-size: 12.5px; color: var(--wt-ink-2); line-height: 1.5; }
+.wt-sum-keep-ul { margin: 4px 0 0; padding-left: 17px; font-size: 12px; color: var(--wt-ink-2); line-height: 1.5; }
+.wt-sum-keep-ul li + li { margin-top: 3px; }
+.wt-details { margin-top: 8px; }
+.wt-details summary { cursor: pointer; font-size: 12px; font-weight: 600; color: var(--wt-primary); user-select: none; }
+.wt-ldg-line + .wt-ldg-line { margin-top: 3px; padding-top: 3px; border-top: 1px dashed var(--wt-border-sub); color: var(--wt-muted); }
+.wt-rx-card.wt-rx-flash { box-shadow: 0 0 0 2px var(--wt-primary); }
+.wt-kpi { background: var(--wt-surface); border: 1px solid var(--wt-border); border-radius: 12px; padding: 13px 15px; }
+.wt-kpi-tax { border-color: var(--wt-border); background: var(--wt-surface); }
+.wt-kpi-tax-ok { border-color: var(--wt-border); background: var(--wt-surface); }
+.wt-kpi-label { font-size: 12px; color: var(--wt-muted); font-weight: 600; }
+.wt-kpi-row { display: flex; align-items: baseline; gap: 7px; margin-top: 4px; }
+.wt-kpi-num { font-size: 28px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--wt-ink); }
+.wt-kpi-sub { margin-top: 5px; font-size: 12px; color: var(--wt-muted); font-variant-numeric: tabular-nums; line-height: 1.45; }
+.wt-ok { color: var(--wt-ok); } .wt-content { color: var(--wt-content); } .wt-expr { color: var(--wt-expr); } .wt-blue { color: var(--wt-blue); } .wt-warn { color: var(--wt-warn); } .wt-err { color: var(--wt-err); } .wt-muted { color: var(--wt-muted); } .wt-ink2 { color: var(--wt-ink-2); }
+.wt-bold { font-weight: 700; } .wt-xs { font-size: 12px; } .wt-sm { font-size: 13px; }
+.wt-tabs {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 10px 0 11px; margin-top: 12px;
+  background: var(--wt-bg); border-bottom: 1px solid var(--wt-border);
+}
+.wt-tab-btn, .wt-flt-btn {
+  appearance: none; border: 1px solid var(--wt-border); background: var(--wt-surface); color: var(--wt-ink);
+  border-radius: 8px; padding: 7px 13px; font-size: 12.5px; font-weight: 600; font-family: inherit; cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.wt-flt-btn { padding: 5px 10px; font-size: 12px; font-weight: 500; }
+.wt-tab-btn:hover, .wt-flt-btn:hover { border-color: var(--wt-ink); color: var(--wt-ink); }
+.wt-tab-btn[aria-selected="true"], .wt-flt-btn[aria-pressed="true"] {
+  background: var(--wt-ink); color: #ffffff; border-color: var(--wt-ink);
+}
+.wt-panel[hidden] { display: none; }
+.wt-guardrail {
+  display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
+  padding: 10px 14px; border-radius: 10px; border: 1px solid var(--wt-border); background: var(--wt-surface); font-size: 12.5px; color: var(--wt-ink-2);
+}
+.wt-rx-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; border-radius: 10px; border: 1px solid var(--wt-border); background: var(--wt-surface);
+}
+.wt-rx-card {
+  background: var(--wt-surface); border: 1px solid var(--wt-border); border-radius: 12px; overflow: hidden;
+}
+.wt-rx-hd {
+  padding: 11px 16px; background: var(--wt-soft); border-bottom: 1px solid var(--wt-border-sub);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; cursor: pointer;
+}
+.wt-rx-card.wt-collapsed .wt-rx-hd { border-bottom: 0; }
+.wt-rx-card.wt-collapsed .wt-rx-body { display: none; }
+.wt-rx-hd-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.wt-rx-hd-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.wt-rx-title { font-size: 14px; font-weight: 700; color: var(--wt-ink); line-height: 1.4; }
+.wt-rx-loc { font-size: 12px; color: var(--wt-muted); line-height: 1.4; }
+.wt-rx-hd-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.wt-rx-chev { font-size: 12px; color: var(--wt-muted); width: 18px; text-align: center; transition: transform 0.15s ease; }
+.wt-rx-card.wt-collapsed .wt-rx-chev { transform: rotate(-90deg); }
+.wt-rx-body {
+  display: flex; flex-direction: column; gap: 10px; padding: 13px 15px 15px;
+}
+.wt-rx-why-bar {
+  display: flex; align-items: baseline; gap: 8px; padding: 8px 12px; border-radius: 8px;
+  background: var(--wt-soft); border: 1px solid var(--wt-border-sub); font-size: 12.5px; line-height: 1.55; color: var(--wt-ink-2);
+}
+.wt-rx-why-tag { font-size: 11.5px; font-weight: 700; color: var(--wt-muted); white-space: nowrap; flex-shrink: 0; }
+.wt-rx-why-txt { flex: 1; min-width: 0; }
+.wt-rx-pairs { display: flex; flex-direction: column; gap: 8px; }
+.wt-rx-pair-hd {
+  display: grid; grid-template-columns: 1fr 22px 1fr; gap: 8px; padding: 0 2px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.01em;
+}
+.wt-rx-pair-row {
+  display: grid; grid-template-columns: 1fr 22px 1fr; gap: 8px; align-items: stretch;
+}
+.wt-rx-arrow {
+  display: flex; align-items: center; justify-content: center;
+  color: #94a3b8; font-size: 14px; font-weight: 700; user-select: none;
+}
+.wt-rx-cell {
+  display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 8px;
+  border: 1px solid var(--wt-border-sub); background: var(--wt-soft); font-size: 13px; line-height: 1.58; color: var(--wt-ink-2);
+}
+.wt-rx-cell-txt { flex: 1; min-width: 0; }
+.wt-rx-cell-txt strong { color: var(--wt-ink); }
+.wt-rx-num {
+  display: inline-flex; align-items: center; justify-content: center; width: 19px; height: 19px;
+  border-radius: 999px; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+}
+.wt-rx-num-err { background: var(--wt-err-bg); color: var(--wt-err); border: 1px solid var(--wt-err-bd); }
+.wt-rx-num-ok { background: var(--wt-ok-bg); color: var(--wt-ok); border: 1px solid var(--wt-ok-bd); }
+.wt-rx-top {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px;
+}
+.wt-rx-box {
+  padding: 10px 13px; border-radius: 8px; border: 1px solid var(--wt-border-sub); background: var(--wt-soft);
+  font-size: 13px; line-height: 1.6;
+}
+.wt-rx-before { background: var(--wt-soft); border-color: var(--wt-border-sub); border-left: 3px solid var(--wt-err); }
+.wt-rx-why { background: var(--wt-soft); border-color: var(--wt-border-sub); }
+.wt-rx-after { background: #f5fbf8; border-color: var(--wt-ok-bd); border-left: 3px solid var(--wt-ok); }
+.wt-rx-lbl { font-size: 11.5px; font-weight: 700; letter-spacing: 0.01em; margin-bottom: 5px; }
+.wt-rx-mob-lbl { display: none; font-size: 11px; font-weight: 700; margin-bottom: 4px; }
+@media (max-width: 720px) {
+  .wt-rx-pair-hd { display: none; }
+  .wt-rx-pair-row { grid-template-columns: 1fr; gap: 4px; }
+  .wt-rx-arrow { transform: rotate(90deg); height: 18px; }
+  .wt-rx-mob-lbl { display: block; }
+}
+.wt-rx-lead { margin: 0 0 5px; font-weight: 600; color: var(--wt-ink); }
+.wt-rx-p { margin: 0; color: var(--wt-ink-2); }
+ul.wt-rx-ul, ol.wt-rx-ol { margin: 2px 0 0; padding-left: 18px; color: var(--wt-ink-2); }
+ul.wt-rx-ul li + li, ol.wt-rx-ol li + li { margin-top: 4px; }
+ul.wt-rx-ul li strong, ol.wt-rx-ol li strong { color: var(--wt-ink); }
+.wt-bar-hd { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; margin-bottom: 4px; }
+.wt-bar-track { position: relative; height: 8px; border-radius: 999px; background: #e3e8ec; overflow: hidden; }
+.wt-bar-fill { height: 100%; border-radius: 999px; background: var(--wt-ok); }
+.wt-bar-fill-warn { background: #c97a16; }
+.wt-bar-fill-err { background: var(--wt-err); }
+.wt-bar-fill-base { background: #64748b; }
+.wt-mini-bar { display: inline-flex; align-items: center; gap: 8px; min-width: 110px; }
+.wt-mini-track { flex: 1; height: 7px; border-radius: 999px; background: #e3e8ec; overflow: hidden; min-width: 56px; }
+.wt-tbl-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+thead th { padding: 9px 12px; font-weight: 700; color: var(--wt-muted); background: var(--wt-soft); border-bottom: 1px solid var(--wt-border); white-space: nowrap; }
+tbody td { padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--wt-border-sub); color: var(--wt-ink-2); line-height: 1.55; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: #f8fafb; }
+.wt-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wt-nowrap { white-space: nowrap; }
+.wt-key-sub { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; color: var(--wt-muted); margin-top: 2px; }
+.wt-val-pill { display: inline-block; min-width: 48px; text-align: center; padding: 2px 8px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.wt-val-ok { background: var(--wt-ok-bg); color: var(--wt-ok); border: 1px solid var(--wt-ok-bd); }
+.wt-val-warn { background: var(--wt-warn-bg); color: var(--wt-warn); border: 1px solid var(--wt-warn-bd); }
+.wt-val-err { background: var(--wt-err-bg); color: var(--wt-err); border: 1px solid var(--wt-err-bd); }
+.wt-fstep {
+  padding: 10px 12px; border-radius: 8px; border: 1px solid var(--wt-border-sub); background: var(--wt-soft);
+  font-size: 12.5px; line-height: 1.5;
+}
+.wt-fstep-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+.wt-fstep-sub { margin-top: 5px; font-size: 11.5px; color: var(--wt-muted); font-variant-numeric: tabular-nums; }
+.wt-fstep-hi { border-color: var(--wt-ok-bd); background: var(--wt-ok-bg); color: var(--wt-ink); }
+.wt-subbox { padding: 10px 13px; border-radius: 8px; border: 1px solid var(--wt-border-sub); background: var(--wt-soft); }
+.wt-subbox-warn { background: var(--wt-warn-bg); border-color: var(--wt-warn-bd); }
+.wt-subbox-info { background: var(--wt-expr-bg); border-color: var(--wt-expr-bd); border-left: 3px solid var(--wt-expr); }
+.wt-card-content { border-top: 3px solid var(--wt-content); }
+.wt-card-expr { border-top: 3px solid var(--wt-expr); }
+.wt-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 11.5px; color: var(--wt-muted); }
+.wt-lg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 999px; margin-right: 4px; vertical-align: middle; }
+.wt-ceiling-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 8px;
+  background: var(--wt-soft); border: 1px solid var(--wt-border-sub); font-size: 12.5px; color: var(--wt-ink-2);
+}
+.wt-ceiling-step { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.wt-ceiling-arrow { color: #94a3b8; font-weight: 700; }
+.wt-ladder-card {
+  padding: 11px 14px; border-radius: 10px; background: var(--wt-card); border: 1px solid var(--wt-border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.wt-ladder-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.wt-rung {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; border: 1px solid var(--wt-border); background: var(--wt-soft); color: var(--wt-muted);
+}
+.wt-rung-done { background: #edf7f2; border-color: var(--wt-ok-bd); color: var(--wt-ok); }
+.wt-rung-cur { background: #1e293b; border-color: #1e293b; color: #ffffff; }
+.wt-rung-tgt { border-style: dashed; border-color: #25517a; color: #25517a; background: #f0f6fb; }
+.wt-spot-card {
+  padding: 12px 15px; border-radius: 10px; border: 1px solid var(--wt-border); background: var(--wt-card);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.wt-spot-blocked { border-color: var(--wt-err-bd); border-left: 4px solid var(--wt-err); background: #fff9f9; }
+.wt-spot-ok { border-color: var(--wt-ok-bd); border-left: 4px solid var(--wt-ok); background: #f6fcf9; }
+.wt-spot-row {
+  padding: 8px 10px; border-radius: 7px; border: 1px solid var(--wt-border-sub); background: #ffffff;
+  font-size: 12.5px; line-height: 1.55; color: var(--wt-ink-2);
+}
+.wt-research-note {
+  padding: 9px 13px; border-radius: 8px; background: var(--wt-warn-bg);
+  border: 1px solid var(--wt-warn-bd); border-left: 3px solid var(--wt-warn);
+  font-size: 12.5px; color: var(--wt-ink-2); line-height: 1.55;
+}
+.wt-lens-item { padding: 11px 13px; border-radius: 8px; border: 1px solid var(--wt-border-sub); background: var(--wt-soft); display: flex; flex-direction: column; gap: 6px; }
+ul.wt-list, ol.wt-list { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--wt-ink-2); line-height: 1.58; }
+ul.wt-list li + li, ol.wt-list li + li { margin-top: 5px; }
+.wt-lg-hatch {
+  display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: middle;
+  background: repeating-linear-gradient(45deg, #ebe5de 0 2px, #b08968 2px 4px); border: 1px solid #b08968;
+}
+.wt-svg { display: block; width: 100%; height: auto; background: #ffffff; border-radius: 8px; }
+.wt-svg-base { fill: #e6ebf0; } .wt-svg-milestone { fill: #64748b; } .wt-svg-cap { fill: #25517a; }
+.wt-svg-rgap { fill: url(#wt-rgap-hatch); stroke: #b08968; stroke-width: 1; }
+.wt-svg-loss-hi { fill: #b53830; } .wt-svg-loss-md { fill: #d46b5e; } .wt-svg-loss-lo { fill: #e8bab3; } .wt-svg-gate { fill: #991b1b; }
+.wt-svg-v-ok { fill: #1d6b48; } .wt-svg-v-ink { fill: #1e293b; }
+.wt-svg-grid { stroke: #e4e9ed; stroke-width: 1; stroke-dasharray: 4,4; }
+.wt-svg-drop { stroke: #cdd6dc; stroke-width: 1; stroke-dasharray: 2,2; }
+.wt-svg-sep { stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 3,3; }
+.wt-svg-axis { stroke: #94a3b8; stroke-width: 1.2; }
+.wt-svg-t { fill: #161e22; font-size: 11.5px; font-weight: 700; font-family: inherit; }
+.wt-svg-t-cap { fill: #25517a; font-size: 11.5px; font-weight: 800; font-family: inherit; }
+.wt-svg-t-sub { fill: #475569; font-size: 11.5px; font-weight: 600; font-family: inherit; }
+.wt-svg-t-lo { fill: #64748b; font-size: 11.5px; font-weight: 500; font-family: inherit; }
+.wt-svg-sub { fill: #5d6b73; font-size: 11px; font-family: inherit; }
+.wt-svg-rgap-txt { fill: #8c5a32; font-size: 11.5px; font-weight: 700; font-family: inherit; }
+.wt-svg-loss-hi-txt { fill: #b53830; font-size: 11.5px; font-weight: 700; font-family: inherit; }
+.wt-svg-loss-md-txt { fill: #b5483d; font-size: 11.5px; font-weight: 700; font-family: inherit; }
+.wt-svg-loss-lo-txt { fill: #9b645c; font-size: 11.5px; font-weight: 600; font-family: inherit; }
+.wt-svg-err { fill: #991b1b; font-size: 11.5px; font-weight: 700; font-family: inherit; }
+.wt-svg-ok { fill: #1d6b48; font-size: 11.5px; font-weight: 700; font-family: inherit; }
+.wt-svg-ink { fill: #1e293b; font-size: 11.5px; font-weight: 800; font-family: inherit; }
+.wt-foot {
+  padding-top: 12px; border-top: 1px solid var(--wt-border-sub);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--wt-muted);
+}
+@media print { .wt-tabs, .wt-flt-btn, .wt-rx-toolbar, .wt-rx-chev { display: none; } .wt-panel[hidden] { display: block !important; } .wt-rx-card.wt-collapsed .wt-rx-body { display: flex !important; } }
+
+.wt-opening{padding:12px 16px;border:1px solid #c5dfd4;border-radius:10px;background:#f4faf7;color:#17211e;overflow-wrap:anywhere}
+.wt-opening h2,.wt-opening p{margin:0}.wt-opening h2{font-size:16px}
+.wt-opening-item{display:grid;gap:3px;margin-top:8px;padding-top:8px;border-top:1px solid #d5e7df}
+.wt-opening-loc{font-size:12px;color:#3c5d51}.wt-opening a{color:#176246;text-underline-offset:2px;justify-self:start;font-size:13px}
+</style>
+</head>
+<body>
+  <div class="wt-shell wt-stack-lg">
+    <header id="judgment" class="wt-stack-md">
+      <div class="wt-flex-between">
+        <div>
+          <div class="wt-flex-wrap"><span class="wt-pill">WordTax v3.4.0</span><span class="wt-pill">Functional Document</span><span class="wt-pill">Industry Peers / Cross-team Colleagues × Decision &amp; Review · Incident / Project Postmortem</span><span id="reader-outcome" class="wt-pill">Lite Static Estimate · Unmeasured</span></div>
+          <h1>Checkout Cache Stampede Postmortem · WordTax v3.4 Diagnosis</h1>
+        </div>
+        <div class="wt-flex-wrap">
+          <span class="wt-pill wt-pill-warn">Targeted Edits</span>
+          <span class="wt-pill wt-pill-warn">Cognitive Ladder Unverified</span>
+          
+          <span class="wt-pill wt-pill-ok">Rewrite Mode: Surgical In-Place Edit</span>
+          <span class="wt-pill wt-mono">Score per 1k: 69.43</span>
+        </div>
+      </div>
+
+      <div class="wt-banner wt-banner-ok">
+        <div class="wt-kicker">Assessment summary</div>
+        <div class="wt-banner-title wt-ok">Strong Substance &amp; High Readability</div><p class="wt-banner-lead">Sharp causal postmortem; tighten Action Item 2 ownership and remove hedged syntax</p>
+        
+        <div class="wt-sum-grid"><div class="wt-sum-box"><div class="wt-sum-hd"><span>Key Problems</span></div><div class="wt-sum-items"><div class="wt-sum-item"><div class="wt-sum-item-hd"><span class="wt-sum-idx wt-sum-idx-err">1</span><strong>Preventive Action Item 2 uses a double-negative hedge (&#x27;not unreasonable... to consider&#x27;) with no owner, deadline, or max stale window.</strong></div></div></div></div><div class="wt-sum-box"><div class="wt-sum-hd"><span>Top 3 Fixes to Do First (Click to Jump)</span></div><div class="wt-sum-items"><div class="wt-sum-item"><div class="wt-sum-item-hd"><span class="wt-sum-idx">1</span><strong>Assign a single owner, due date, and max stale-serve duration (e.g., 60s) to the stale-while-revalidate fallback item.</strong></div></div></div></div></div><div class="wt-sum-keep"><strong class="wt-ok">Worth Keeping</strong><ul class="wt-sum-keep-ul"><li>Opening 4-line summary states blast radius, root cause, rollout date, and 0.1% rollback trigger upfront.</li><li>Section 2 explicitly falsifies Redis/network failure using telemetry before blaming Postgres pool exhaustion.</li></ul></div>
+      </div>
+
+      
+
+      <div class="wt-grid-4">
+        <div class="wt-kpi">
+          <div class="wt-kpi-label">Final Score</div>
+          <div class="wt-kpi-row"><span class="wt-kpi-num wt-warn">82</span><span class="wt-xs wt-muted">/ 100</span></div>
+          <div class="wt-kpi-sub">Content 88 × Readability 94% · Rewrite Cap 97 · Surgical Target 82</div>
+        </div>
+        <div class="wt-kpi">
+          <div class="wt-kpi-label">Content Score (Max 100)</div>
+          <div class="wt-kpi-row"><span class="wt-kpi-num">88</span><span class="wt-xs wt-muted">/ 100</span></div>
+          <div class="wt-kpi-sub">Facts 42.2/44 · Mechanism 23.4/26 · Action 22.5/30</div>
+        </div>
+        <div class="wt-kpi">
+          <div class="wt-kpi-label">Readability Rate (Max 100%)</div>
+          <div class="wt-kpi-row"><span class="wt-kpi-num">94%</span></div>
+          <div class="wt-kpi-sub">Entry 26.5/28% · Struct 22.4/24% · Layout 27.2/28% · Word 18.5/20%</div>
+        </div>
+        <div class="wt-kpi wt-kpi-tax-ok">
+          <div class="wt-kpi-label">Word Tax (Content - Final)</div>
+          <div class="wt-kpi-row"><span class="wt-kpi-num wt-ok">-6</span><span class="wt-xs wt-muted">pts</span></div>
+          <div class="wt-kpi-sub">Purity 100% · Full Trust 100%</div>
+        </div>
+      </div>
+
+      <div id="cognitive-ladder" class="wt-ladder-card"><div class="wt-flex-between"><strong class="wt-sm">Cognitive Transition Ladder</strong><span class="wt-xs wt-muted">Verified: Unverified · Target: Decision</span></div><div class="wt-ladder-steps"><span class="wt-rung">Baseline</span><span class="wt-ceiling-arrow">→</span><span class="wt-rung">Facts</span><span class="wt-ceiling-arrow">→</span><span class="wt-rung">Reasoning</span><span class="wt-ceiling-arrow">→</span><span class="wt-rung wt-rung-tgt">Decision · Target</span></div><div class="wt-xs wt-warn wt-bold">No cognitive transition record was submitted; conservative cap applies under Strategy B until grounded evidence or unknown baseline is declared.</div><div class="wt-xs wt-muted"><strong>Reader Baseline (Default assumption):</strong> Assumes reader knows the routine context and headline metric, but lacks causal decomposition, alternative explanations, and decision reversal criteria.</div><div class="wt-flex-wrap"><span class="wt-pill wt-pill-warn">Cognitive ladder omitted (unverified); conservative cap applied to Judgment Clarity 9.0 -&gt; 7.5 (provide grounded cognitive_gain or declare baseline_source=&#x27;unknown&#x27;).</span></div></div>
+
+      <div class="wt-card wt-stack-xs">
+        <div class="wt-flex-between">
+          <h2>Full Score Waterfall · 100 -> Research Gap -> Rewrite Ceiling -> Content -> Final</h2>
+          <span class="wt-xs wt-muted">100 -&gt; Research -3 -&gt; Rewrite Cap 97 -&gt; Content Edit -9 -&gt; Word Tax -6 -&gt; Final 82</span>
+        </div>
+        <div class="wt-ceiling-bar"><span class="wt-ceiling-step"><span class="wt-pill wt-pill-warn">Research Value 35.0 / 38</span><span>(gap -3 -> hatched ceiling loss)</span></span><span class="wt-ceiling-arrow">→</span><span class="wt-ceiling-step"><span class="wt-pill" style="background:#25517a;color:#fff;border-color:#25517a">Rewrite Ceiling 97 / 100</span><span>(max achievable by editing alone: +15 from 82)</span></span></div>
+        <svg viewBox="0 0 800 362" class="wt-svg" role="img" aria-label="Full Score Waterfall from 100 to Final Score"><defs><pattern id="wt-rgap-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ebe5de"/><line x1="0" y1="0" x2="0" y2="6" stroke="#b08968" stroke-width="2.2"/></pattern></defs><g class="wt-svg-grid"><line x1="194.0" y1="8" x2="194.0" y2="340"/><line x1="324.0" y1="8" x2="324.0" y2="340"/><line x1="454.0" y1="8" x2="454.0" y2="340"/><line x1="584.0" y1="8" x2="584.0" y2="340"/><line x1="714.0" y1="8" x2="714.0" y2="340"/></g><line x1="194.0" y1="340" x2="714.0" y2="340" class="wt-svg-axis"/><line x1="12" y1="64" x2="788" y2="64" class="wt-svg-sep"/><line x1="12" y1="172" x2="788" y2="172" class="wt-svg-sep"/><line x1="714.0" y1="32" x2="714.0" y2="42" class="wt-svg-drop"/><line x1="698.4" y1="59" x2="698.4" y2="69" class="wt-svg-drop"/><line x1="698.4" y1="86" x2="698.4" y2="96" class="wt-svg-drop"/><line x1="691.6" y1="113" x2="691.6" y2="123" class="wt-svg-drop"/><line x1="681.2" y1="140" x2="681.2" y2="150" class="wt-svg-drop"/><line x1="651.6" y1="167" x2="651.6" y2="177" class="wt-svg-drop"/><line x1="651.6" y1="194" x2="651.6" y2="204" class="wt-svg-drop"/><line x1="642.8" y1="221" x2="642.8" y2="231" class="wt-svg-drop"/><line x1="633.4" y1="248" x2="633.4" y2="258" class="wt-svg-drop"/><line x1="628.7" y1="275" x2="628.7" y2="285" class="wt-svg-drop"/><line x1="620.4" y1="302" x2="620.4" y2="312" class="wt-svg-drop"/><text x="12" y="27" class="wt-svg-t-sub">Theoretical Ceiling</text><rect x="194.0" y="15" width="520.0" height="17" rx="3.5" class="wt-svg-base"/><text x="722.0" y="27" class="wt-svg-sub">100</text><text x="12" y="54" class="wt-svg-rgap-txt">- Research Value Gap</text><rect x="698.4" y="42" width="15.6" height="17" rx="3.5" class="wt-svg-rgap"/><text x="722.0" y="54" class="wt-svg-rgap-txt">-3</text><text x="12" y="81" class="wt-svg-t-cap">Rewrite Ceiling (No Research)</text><rect x="194.0" y="69" width="504.4" height="17" rx="3.5" class="wt-svg-cap"/><text x="706.4" y="81" class="wt-svg-t-cap">97</text><text x="12" y="108" class="wt-svg-t-lo">- Tier 1: Facts Gap</text><rect x="691.6" y="96" width="6.8" height="17" rx="3.5" class="wt-svg-loss-lo"/><text x="706.4" y="108" class="wt-svg-loss-lo-txt">-1.3</text><text x="12" y="135" class="wt-svg-t-lo">- Tier 2: Mechanism Gap</text><rect x="681.2" y="123" width="10.4" height="17" rx="3.5" class="wt-svg-loss-lo"/><text x="699.6" y="135" class="wt-svg-loss-lo-txt">-2</text><text x="12" y="162" class="wt-svg-t-sub">- Tier 3: Action Gap</text><rect x="651.6" y="150" width="29.6" height="17" rx="3.5" class="wt-svg-loss-md"/><text x="689.2" y="162" class="wt-svg-loss-md-txt">-5.7</text><text x="12" y="189" class="wt-svg-t">Content Score (Pre-tax)</text><rect x="194.0" y="177" width="457.6" height="17" rx="3.5" class="wt-svg-milestone"/><text x="659.6" y="189" class="wt-svg-t-sub">88</text><text x="12" y="216" class="wt-svg-t-lo">- Entry Tax</text><rect x="642.8" y="204" width="8.8" height="17" rx="3.5" class="wt-svg-loss-lo"/><text x="659.6" y="216" class="wt-svg-loss-lo-txt">-1.7</text><text x="12" y="243" class="wt-svg-t-lo">- Structure Tax</text><rect x="633.4" y="231" width="9.4" height="17" rx="3.5" class="wt-svg-loss-lo"/><text x="650.8" y="243" class="wt-svg-loss-lo-txt">-1.8</text><text x="12" y="270" class="wt-svg-t-lo">- Layout Tax</text><rect x="628.7" y="258" width="4.7" height="17" rx="3.5" class="wt-svg-loss-lo"/><text x="641.4" y="270" class="wt-svg-loss-lo-txt">-0.9</text><text x="12" y="297" class="wt-svg-t-lo">- Wording Tax</text><rect x="620.4" y="285" width="8.3" height="17" rx="3.5" class="wt-svg-loss-lo"/><text x="636.7" y="297" class="wt-svg-loss-lo-txt">-1.6</text><text x="12" y="324" class="wt-svg-t">Final Score</text><rect x="194.0" y="312" width="426.4" height="17" rx="3.5" class="wt-svg-v-ink"/><text x="628.4" y="324" class="wt-svg-ink">82 / 100</text><g class="wt-svg-sub" text-anchor="middle"><text x="194.0" y="356">0</text><text x="324.0" y="356">25</text><text x="454.0" y="356">50</text><text x="584.0" y="356">75</text><text x="714.0" y="356">100</text></g></svg>
+        <div class="wt-legend">
+          <span><i class="wt-lg-hatch"></i>Research Gap (Locked Ceiling)</span>
+          <span><i class="wt-lg-dot" style="background:#25517a"></i>Rewrite Ceiling</span>
+          <span><i class="wt-lg-dot" style="background:#b53830"></i><i class="wt-lg-dot" style="background:#d46b5e"></i><i class="wt-lg-dot" style="background:#e8bab3"></i>Editable Losses: High >=7 / Med 4-6.9 / Low <4</span>
+          <span><i class="wt-lg-dot" style="background:#1e293b"></i><i class="wt-lg-dot" style="background:#1d6b48"></i>Final Score (<85 Ink / >=85 Sage)</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="wt-tabs" role="tablist" aria-label="Report modules">
+      <button type="button" role="tab" aria-selected="true" data-tab="action" class="wt-tab-btn">1. Rewrite Prescriptions (1)</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="audit" class="wt-tab-btn">2. Formula & 22-Metric Ledger</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="probes" class="wt-tab-btn">3. Applicable Probes & Layout Scan</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="scope" class="wt-tab-btn">4. Routing & Scope Limits</button>
+    </nav>
+
+    <section id="panel-action" class="wt-panel wt-stack-md">
+      <section id="question-ledger" class="wt-card-flush"><div class="wt-card-hd"><h3>Core Questions × Evidence Support</h3><div class="wt-flex-wrap"><span class="wt-pill wt-pill-ok">Supported 1</span></div></div><div class="wt-tbl-wrap"><table><thead><tr><th>Question & Reader Baseline</th><th>What the Draft Supports</th><th>Next Step & Track</th></tr></thead><tbody><tr><td><div><span class="wt-pill" style="margin-right:4px">Key</span><strong>What caused the Nov 18 checkout outage and is the remediation safe to ship?</strong></div></td><td><span class="wt-pill wt-pill-ok">Supported</span><div class="wt-xs" style="margin-top:4px">“deployed jittered TTLs (`300s ± 45s`) and single-flight request coalescing to staging” ✓</div></td><td><span class="wt-pill wt-pill">Keep As Is</span></td></tr></tbody></table></div></section><div class="wt-card wt-stack-xs"><div class="wt-flex-between"><h3>Recommended Rewrite Strategy</h3><span class="wt-pill wt-pill-ok">Rewrite Mode: Surgical In-Place Edit</span></div><p class="wt-xs wt-muted">Core content (&gt;=70) and macro structure (&gt;=70%) already hold; preserve high-craft tables, short landmark headings, and prerequisite method blocks, patching only entry lead, specific conflicts, and defective visuals.</p></div><div class="wt-guardrail"><strong>Two Rewrite Guardrails</strong><span>1) Word budget <= 105% (add one, trim one)</span><span>2) Keep existing visual color anchors & whitespace</span></div><div class="wt-stack-sm wt-rx-group" id="rx-expression" data-rx-group="expression"><div class="wt-flex-between"><h2>Word Tax Fixes — Raise Readability Rate (Editable Directly)</h2><span class="wt-pill wt-pill-expr">1 items</span></div><div class="wt-rx-card" id="rx-card-1" data-track="expression"><div class="wt-rx-hd" role="button" tabindex="0" aria-expanded="true"><div class="wt-rx-hd-main"><div class="wt-rx-hd-row"><span class="wt-pill wt-pill-expr">Word Tax · E1</span><span class="wt-rx-title">Replace double-negative hedge in Action Item 2 with direct owner, deadline, and acceptance gate</span></div></div><div class="wt-rx-hd-right"><span class="wt-rx-chev" aria-hidden="true">▾</span></div></div><div class="wt-rx-body"><div class="wt-rx-why-bar"><span class="wt-rx-why-tag">Why It Pays Word Tax</span><div class="wt-rx-why-txt">Postmortem follow-ups without an owner and date routinely slip; direct active voice eliminates decoding drag.</div></div><div class="wt-rx-pairs"><div class="wt-rx-pair-hd"><span class="wt-err">Before (Original Excerpt)</span><span></span><span class="wt-ok">After (Ready-to-Use Rewrite)</span></div><div class="wt-rx-pair-row"><div class="wt-rx-box wt-rx-before"><div class="wt-rx-mob-lbl wt-err">Before (Original Excerpt)</div><p class="wt-rx-p">Regarding the secondary fallback mechanism for serving slightly stale promotional metadata during upstream database pool saturation events, it is not unreasonable for the platform team to consider implementing stale-on-error caching in a future sprint.</p></div><div class="wt-rx-arrow" aria-hidden="true">→</div><div class="wt-rx-box wt-rx-after"><div class="wt-rx-mob-lbl wt-ok">After (Ready-to-Use Rewrite)</div><p class="wt-rx-p">Serve cached promo rules up to `60s` stale when Postgres pool utilization exceeds `85%` (**Owner: Devon Patel · Due: 2026-11-28 · Gate: fault-injection test keeps checkout failure rate &lt; 0.05%**).</p></div></div></div></div></div></div><section id="roi" class="wt-card-flush"><div class="wt-card-hd"><h3>Rewrite Priority by Score Gain</h3><span class="wt-xs wt-muted">Marginal Final Score gain if each lever reaches cap</span></div><div class="wt-tbl-wrap"><table><thead><tr><th>Rank</th><th>Rewrite Lever</th><th>Current Fill</th><th class="wt-num">Current / Cap</th><th class="wt-num">Est. Score Gain</th></tr></thead><tbody><tr><td class="wt-mono wt-bold">P1</td><td class="wt-bold" style="color:var(--wt-ink)">Sharpen Tier 3: Decisions &amp; Actionability</td><td><div class="wt-mini-bar"><div class="wt-mini-track"><div class="wt-bar-fill wt-bar-fill-warn" style="width:74.9%"></div></div><span class="wt-mono wt-xs wt-muted">75%</span></div></td><td class="wt-num wt-mono wt-muted">22.5 / 30</td><td class="wt-num wt-mono wt-bold wt-ok">+8</td></tr><tr><td class="wt-mono wt-bold">P2</td><td class="wt-bold" style="color:var(--wt-ink)">Clean up Wording (sentence clarity &amp; term clarity)</td><td><div class="wt-mini-bar"><div class="wt-mini-track"><div class="wt-bar-fill" style="width:92.5%"></div></div><span class="wt-mono wt-xs wt-muted">92%</span></div></td><td class="wt-num wt-mono wt-muted">18.5 / 20</td><td class="wt-num wt-mono wt-bold wt-ok">+4</td></tr><tr><td class="wt-mono wt-bold">P3</td><td class="wt-bold" style="color:var(--wt-ink)">Deepen Tier 2: Mechanism &amp; Bounds (unlocks Action tier)</td><td><div class="wt-mini-bar"><div class="wt-mini-track"><div class="wt-bar-fill" style="width:89.8%"></div></div><span class="wt-mono wt-xs wt-muted">90%</span></div></td><td class="wt-num wt-mono wt-muted">23.4 / 26</td><td class="wt-num wt-mono wt-bold wt-ok">+4</td></tr><tr><td class="wt-mono wt-bold">P4</td><td class="wt-bold" style="color:var(--wt-ink)">Strengthen Tier 1: Facts &amp; Data (lifts base &amp; unlocks upper tiers)</td><td><div class="wt-mini-bar"><div class="wt-mini-track"><div class="wt-bar-fill" style="width:96.0%"></div></div><span class="wt-mono wt-xs wt-muted">96%</span></div></td><td class="wt-num wt-mono wt-muted">42.2 / 44</td><td class="wt-num wt-mono wt-bold wt-ok">+3</td></tr><tr><td class="wt-mono wt-bold">P5</td><td class="wt-bold" style="color:var(--wt-ink)">Improve Structure (consistency &amp; flow)</td><td><div class="wt-mini-bar"><div class="wt-mini-track"><div class="wt-bar-fill" style="width:93.2%"></div></div><span class="wt-mono wt-xs wt-muted">93%</span></div></td><td class="wt-num wt-mono wt-muted">22.4 / 24</td><td class="wt-num wt-mono wt-bold wt-ok">+2</td></tr><tr><td class="wt-mono wt-bold">P6</td><td class="wt-bold" style="color:var(--wt-ink)">Strengthen Entry (lead &amp; heading navigation)</td><td><div class="wt-mini-bar"><div class="wt-mini-track"><div class="wt-bar-fill" style="width:94.6%"></div></div><span class="wt-mono wt-xs wt-muted">95%</span></div></td><td class="wt-num wt-mono wt-muted">26.5 / 28</td><td class="wt-num wt-mono wt-bold wt-ok">+1</td></tr><tr><td class="wt-mono wt-bold">P7</td><td class="wt-bold" style="color:var(--wt-ink)">Fix Layout (break text walls &amp; add breathing room)</td><td><div class="wt-mini-bar"><div class="wt-mini-track"><div class="wt-bar-fill" style="width:97.0%"></div></div><span class="wt-mono wt-xs wt-muted">97%</span></div></td><td class="wt-num wt-mono wt-muted">27.2 / 28</td><td class="wt-num wt-mono wt-bold wt-ok">+1</td></tr></tbody></table></div></section>
+    </section>
+
+    <section id="panel-audit" class="wt-panel wt-stack-md" hidden>
+      <div class="wt-grid-2">
+        <div class="wt-card wt-card-content wt-stack-xs">
+          <h2>Content Score Step-by-Step</h2>
+          <div class="wt-fstep"><div class="wt-fstep-hd"><strong>1. Tier 1 · Facts & Data (Base)</strong><span class="wt-mono wt-bold">42.24 <span class="wt-muted" style="font-weight:400">/ 44</span></span></div><div class="wt-bar-track"><div class="wt-bar-fill" style="width:96.0%"></div></div><div class="wt-fstep-sub">Coverage 0.94×16 + Claims 0.95×8 + Numbers 0.98×20 · Base multiplier 100% (≥90% full pass-through)</div></div><div class="wt-fstep"><div class="wt-fstep-hd"><strong>2. Tier 2 · Mechanism & Bounds (× Base)</strong><span class="wt-mono wt-bold">23.36 <span class="wt-muted" style="font-weight:400">/ 26</span></span></div><div class="wt-bar-track"><div class="wt-bar-fill" style="width:89.8%"></div></div><div class="wt-fstep-sub">Mechanism/Insight 8.8×1.4 + Bounds 0.92×12 · × Base 100% · Next-tier multiplier 100%</div></div><div class="wt-fstep"><div class="wt-fstep-hd"><strong>3. Tier 3 · Decisions & Action (× Lower Tiers)</strong><span class="wt-mono wt-bold">22.46 <span class="wt-muted" style="font-weight:400">/ 30</span></span></div><div class="wt-bar-track"><div class="wt-bar-fill wt-bar-fill-warn" style="width:74.9%"></div></div><div class="wt-fstep-sub">Judgment 7.5×1.8 + Actionability 8.2×1.2 · × Lower tiers 100%</div></div><div class="wt-fstep"><div class="wt-fstep-hd"><strong>4. SNR Purity &amp; Trust Decay (v3.3 3-Factor)</strong><span class="wt-mono">Purity ×100% (Substance 93%, noise 0) · Trust ×100% (0 core)</span></div></div><div class="wt-fstep wt-fstep-hi"><div class="wt-fstep-hd"><strong>5. Content Score</strong><span class="wt-mono wt-bold">88 / 100</span></div><div class="wt-fstep-sub">Ladder 88.1 × Purity 100% × Trust 100% = 88</div></div>
+        </div>
+        <div class="wt-card wt-card-expr wt-stack-xs">
+          <h2>Readability Rate & Final Score Step-by-Step</h2>
+          <div class="wt-fstep"><div class="wt-fstep-hd"><strong>1. Entry</strong><span class="wt-mono wt-bold">26.49% <span class="wt-muted" style="font-weight:400">/ 28%</span></span></div><div class="wt-bar-track"><div class="wt-bar-fill" style="width:94.6%"></div></div><div class="wt-fstep-sub">Lead 0.98×40% + Preview 0.90×32% + Headings 0.95×28%</div></div><div class="wt-fstep"><div class="wt-fstep-hd"><strong>2. Structure</strong><span class="wt-mono wt-bold">22.37% <span class="wt-muted" style="font-weight:400">/ 24%</span></span></div><div class="wt-bar-track"><div class="wt-bar-fill" style="width:93.2%"></div></div><div class="wt-fstep-sub">Uniformity 0.90×40% + Flow 0.95×40% + Focus 0.96×20%</div></div><div class="wt-fstep"><div class="wt-fstep-hd"><strong>3. Layout</strong><span class="wt-mono wt-bold">27.17% <span class="wt-muted" style="font-weight:400">/ 28%</span></span></div><div class="wt-bar-track"><div class="wt-bar-fill" style="width:97.0%"></div></div><div class="wt-fstep-sub">No-Wall 1.00×36% + Anchors 0.95×24% + Density 0.96×24% + Visuals 1.00×16%</div></div><div class="wt-fstep"><div class="wt-fstep-hd"><strong>4. Wording</strong><span class="wt-mono wt-bold">18.5% <span class="wt-muted" style="font-weight:400">/ 20%</span></span></div><div class="wt-bar-track"><div class="wt-bar-fill" style="width:92.5%"></div></div><div class="wt-fstep-sub">Examples 1.00×30% + Clarity 0.85×40% + Terms 0.95×30%</div></div><div class="wt-fstep wt-fstep-hi"><div class="wt-fstep-hd"><strong>5. Final Totals</strong><span class="wt-mono wt-bold">Final 82 · Word Tax -6</span></div><div class="wt-fstep-sub">Top Bar 97.5% (22% wt) + Skim & Stay 100%^0.49=100% (Nav 94% / Visual 97% · Left-Edge 95%) × Decode 92.8% → (92.6%)^0.85 ≈ 94% · Content 88 × 94% ≈ 82</div></div>
+        </div>
+      </div>
+      <div class="wt-card-flush">
+        <div class="wt-card-hd">
+          <div>
+            <h3>All 22 Underlying Factors · Definitions & Sources</h3>
+            <p class="wt-xs wt-muted" style="margin-top:2px">2 Auto Formula · 7 Script + Review · 13 Semantic Probe</p>
+          </div>
+          <div class="wt-flex-wrap" role="group" aria-label="Filter by source">
+            <button type="button" class="wt-flt-btn wt-ldg-flt" data-src="all" aria-pressed="true">All (22)</button>
+            <button type="button" class="wt-flt-btn wt-ldg-flt" data-src="bottleneck" aria-pressed="false">Watchlist (1)</button>
+            <button type="button" class="wt-flt-btn wt-ldg-flt" data-src="auto" aria-pressed="false">Auto Formula (2)</button>
+            <button type="button" class="wt-flt-btn wt-ldg-flt" data-src="hybrid" aria-pressed="false">Script + Review (7)</button>
+            <button type="button" class="wt-flt-btn wt-ldg-flt" data-src="semantic" aria-pressed="false">Semantic Probe (13)</button>
+          </div>
+        </div>
+        <div class="wt-tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Factor</th>
+                <th>Weight & Rule</th>
+                <th class="wt-num">Value</th>
+                <th>Source</th>
+                <th>Basis & Notes</th>
+              </tr>
+            </thead>
+            <tbody id="wt-ledger-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-probes" class="wt-panel wt-stack-md" hidden>
+      
+      <section id="probes" class="wt-stack-sm">
+        <h2>Falsifiable Adversarial Probes</h2>
+        <div class="wt-card wt-stack-xs" style="border-left:4px solid #b53830;background:#fdf6f5"><h3>Probe Hard Ceilings Applied (1)</h3><ul class="wt-list wt-sm"><li><strong>Reader Friction</strong>（Partial）→ <strong>Actionability</strong>：8.4 → <strong>8.2</strong> · Reader Friction probe partial; Actionability capped at &lt;= 8.2 / 10</li></ul></div>
+        <div class="wt-grid-2"><div class="wt-card wt-stack-xs"><div class="wt-flex-between"><h3>What breaks if we cut this?</h3><div><span class="wt-pill wt-pill-ok" style="margin-right:6px">PASS</span><span class="wt-pill">Trim Test</span></div></div><div class="wt-sm"><p class="wt-rx-p">Every section carries quantified blast-radius numbers, Postgres saturation proof, or concrete TTL remediation gates.</p></div><ul class="wt-list wt-xs" style="margin-top:6px"><li><code>triggering `28,500 QPS` of cache-miss queries against Postgres within 2 seconds</code></li></ul></div><div class="wt-card wt-stack-xs"><div class="wt-flex-between"><h3>Is this obvious platitude?</h3><div><span class="wt-pill wt-pill-ok" style="margin-right:6px">PASS</span><span class="wt-pill">Insight Value</span></div></div><div class="wt-sm"><p class="wt-rx-p">Pinpoints synchronized cron-job fixed TTL expiration and rules out Redis hardware failure via CPU/network telemetry.</p></div><ul class="wt-list wt-xs" style="margin-top:6px"><li><code>Redis CPU stayed below `41%` with zero packet loss or failover events</code></li></ul></div><div class="wt-card wt-stack-xs"><div class="wt-flex-between"><h3>Where are the boundaries, definitions, and counterexamples?</h3><div><span class="wt-pill wt-pill-ok" style="margin-right:6px">PASS</span><span class="wt-pill">Bounds &amp; Claims</span></div></div><div class="wt-sm"><p class="wt-rx-p">Defines explicit canary rollback threshold (error rate &gt; 0.1%) and load-test acceptance gate (Postgres CPU &lt; 55% at 40k QPS).</p></div><ul class="wt-list wt-xs" style="margin-top:6px"><li><code>approve production rollout by **Nov 21** unless canary error rate exceeds **0.1%**</code></li></ul></div><div class="wt-card wt-stack-xs"><div class="wt-flex-between"><h3>Where does the reader get stuck?</h3><div><span class="wt-pill wt-pill-warn" style="margin-right:6px">PARTIAL</span><span class="wt-pill">Reader Friction</span></div></div><div class="wt-sm"><p class="wt-rx-p">Action item 2 lacks a named owner, due date, and stale-TTL bound, and wraps its proposal in a 33-word double-negative hedge.</p></div><ul class="wt-list wt-xs" style="margin-top:6px"><li><code>it is not unreasonable for the platform team to consider implementing stale-on-error caching in a future sprint</code></li></ul></div></div>
+        
+      </section>
+      <section id="scannability" class="wt-card wt-stack-sm"><div class="wt-flex-between"><h2>Static Reading Load & Visual Pacing Audit</h2><span class="wt-pill wt-pill-warn">1 Alerts</span></div><div class="wt-grid-4"><div class="wt-kpi"><div class="wt-kpi-label">Text Wall Rate</div><div class="wt-kpi-row"><span class="wt-kpi-num wt-err" style="font-size:22px">48.09%</span></div><div class="wt-kpi-sub">568 / 1181 chars</div></div><div class="wt-kpi"><div class="wt-kpi-label">Max Unbroken Text</div><div class="wt-kpi-row"><span class="wt-kpi-num wt-ok" style="font-size:22px">697</span></div><div class="wt-kpi-sub">Limit <= 4,200 chars</div></div><div class="wt-kpi"><div class="wt-kpi-label">Visual Anchors (Bold)</div><div class="wt-kpi-row"><span class="wt-kpi-num wt-ok" style="font-size:22px">22.8%</span></div><div class="wt-kpi-sub">Healthy band 5%–28%</div></div><div class="wt-kpi"><div class="wt-kpi-label">First Screen / Opening</div><div class="wt-kpi-row"><span class="wt-kpi-num wt-err" style="font-size:22px">308</span></div><div class="wt-kpi-sub">Pre-H1 &lt;= 280 · Lead 308</div></div><div class="wt-kpi"><div class="wt-kpi-label">Table Cell Avg</div><div class="wt-kpi-row"><span class="wt-kpi-num wt-ok" style="font-size:22px">9.7</span></div><div class="wt-kpi-sub">1 tables · threshold <= 20</div></div></div><div class="wt-subbox wt-subbox-warn"><div class="wt-rx-lbl wt-warn">Density Alerts</div><ul class="wt-list"><li>Heavy first screen: 308 chars before the first main section (recommended &lt;= 280).</li></ul></div><div class="wt-subbox"><div class="wt-rx-lbl wt-muted">Detected Text Wall Blocks (3)</div><ul class="wt-list"><li><span class="wt-pill wt-pill-warn" style="margin-right:6px">List item · 260 chars</span>Add circuit-breaker stale-while-revalidate: Regarding the secondary fall…</li><li><span class="wt-pill wt-pill-warn" style="margin-right:6px">List item · 161 chars</span>Deploy TTL jitter + single-flight lock: Add uniform ±15% TTL jitter and …</li><li><span class="wt-pill wt-pill-warn" style="margin-right:6px">List item · 147 chars</span>Ruled out network or Redis node failure: Redis CPU stayed below 41% with…</li></ul></div></section>
+      
+    </section>
+
+    <section id="panel-scope" class="wt-panel wt-stack-md" hidden>
+      <div class="wt-card"><section id="lenses" class="wt-stack-sm"><h2>Context Routing (Audience × Scenario)</h2><div class="wt-flex-wrap"><span class="wt-pill">Profile: Functional Document</span><span class="wt-pill">Audience: Industry Peers / Cross-team Colleagues</span><span class="wt-pill">Scenario: Decision &amp; Review</span><span class="wt-pill wt-pill-blue">Sub-scenario: Incident / Project Postmortem</span></div><p class="wt-xs wt-muted"><strong>Active Scorecard Weights (100 pts):</strong> Research Value <strong>38</strong> · Conciseness <strong>0</strong> · Rigor <strong>32</strong> · Decision &amp; Action <strong>30</strong></p><ul class="wt-list wt-xs"><li><strong>Number Accuracy</strong>: Active: decision/persuasion requires numeric rigor by default (or quantitative intent detected).</li></ul><div class="wt-flex-wrap"><span class="wt-xs wt-bold wt-muted">Active Checks:</span> <span class="wt-pill">Unattributed Passive Voice Check → Usefulness · Actionability</span><span class="wt-pill">Sentence Decoding Trap Check (Syntax Traps) → Wording · Sentence Clarity</span></div><ul class="wt-list"><li><strong>Disabled · Rare Word &amp; Term Check (TGH-3500 / NGSL / FRE)</strong>: Not required for this context (audience=Industry Peers / Cross-team Colleagues x scenario=Decision &amp; Review).</li></ul><div class="wt-stack-xs"><article class="wt-lens-item"><div class="wt-flex-between"><h3>Unattributed Passive Voice Check</h3><span class="wt-pill wt-pill-ok">0 hits · Clear</span></div><p class="wt-xs wt-muted">No unattributed passive action sentences flagged.</p></article><article class="wt-lens-item"><div class="wt-flex-between"><h3>Tangled Sentence Check</h3><span class="wt-pill wt-pill-warn">1 hotspot(s)</span></div><ul class="wt-list"><li><code>Double-negative phrasing (not unreasonable)</code> - Add circuit-breaker stale-while-revalidate: Regarding the secondary fallback mechanism for serving…</li></ul></article></div></section></div>
+      <div class="wt-card wt-stack-xs"><h2>Honest Scope & Untested Boundaries</h2><ul class="wt-list"><li><strong>Lite static estimate</strong>: Readability Rate is modeled from draft features without an independent blind-reader pass; use Strict mode for formal reader-outcome sign-off.</li><li>AI diagnostic pre-review does not replace real human reading tests or external fact-checking.</li><li>Unbound external links and desktop/mobile line-wrapping geometry are outside this static scan scope.</li></ul></div>
+    </section>
+
+    <footer class="wt-foot">
+      <span>WordTax Diagnostic Report · Print or export to PDF directly</span>
+      <span>Self-contained offline HTML</span>
+    </footer>
+  </div>
+
+  <script>
+    const wtLedger = [{"layer": "C", "group": "Tier 1 · Facts", "name": "Answer Coverage", "key": "cov_req", "spec": "[0,1] · 16/44 pts of Tier 1 Facts", "val": "0.94", "health": "ok", "src": "semantic", "srcLabel": "Semantic Probe", "note": "Substantive coverage of required reader questions.", "noteHtml": "<div class=\"wt-ldg-line\">Substantive coverage of required reader questions.<\/div>"}, {"layer": "C", "group": "Tier 1 · Facts", "name": "Source Backing", "key": "r_claim", "spec": "[0,1] · 8/44 pts of Tier 1 Facts (incl. traceability)", "val": "0.95", "health": "ok", "src": "semantic", "srcLabel": "Semantic Probe", "note": "Share of key factual claims backed by verifiable, traceable sources (merged with Source Traceability to eliminate double-counting).", "noteHtml": "<div class=\"wt-ldg-line\">Share of key factual claims backed by verifiable, traceable sources (merged with Source Traceability to eliminate double-counting).<\/div>"}, {"layer": "C", "group": "Tier 1 · Facts", "name": "Number Accuracy", "key": "r_numeric", "spec": "[0,1] · 20/44 pts of Tier 1 Facts", "val": "0.98", "health": "ok", "src": "semantic", "srcLabel": "Semantic Probe", "note": "Arithmetic closure and unit/baseline alignment across text and visuals.", "noteHtml": "<div class=\"wt-ldg-line\">Arithmetic closure and unit/baseline alignment across text and visuals.<\/div>"}, {"layer": "C", "group": "Tier 2 · Mechanism", "name": "Mechanism / Insight Depth", "key": "s_insight", "spec": "[0,10] · x1.4 (14/26 pts of Tier 2 Mechanism)", "val": "8.8", "health": "ok", "src": "semantic", "srcLabel": "Semantic Probe", "note": "Causal mechanism depth and non-obvious insight beyond generic platitudes.", "noteHtml": "<div class=\"wt-ldg-line\">Causal mechanism depth and non-obvious insight beyond generic platitudes.<\/div>"}, {"layer": "C", "group": "Tier 2 · Mechanism", "name": "Boundary Honesty", "key": "r_boundary", "spec": "[0,1] · 12/26 pts of Tier 2 · Mechanism", "val": "0.92", "health": "ok", "src": "semantic", "srcLabel": "Semantic Probe", "note": "Honest disclosure of thresholds, limits, and counterexamples.", "noteHtml": "<div class=\"wt-ldg-line\">Honest disclosure of thresholds, limits, and counterexamples.<\/div>"}, {"layer": "C", "group": "Tier 3 · Action", "name": "Judgment Clarity", "key": "s_judgment", "spec": "[0,10] · x1.8 (18/30 pts of Tier 3 Action)", "val": "7.5", "health": "warn", "src": "semantic", "srcLabel": "Semantic Probe", "note": "Clear recommendations, trade-offs, and reversal criteria instead of vague hedging.", "noteHtml": "<div class=\"wt-ldg-line\">Clear recommendations, trade-offs, and reversal criteria instead of vague hedging.<\/div>"}, {"layer": "C", "group": "Tier 3 · Action", "name": "Actionability", "key": "s_action", "spec": "[0,10] · x1.2 (12/30 pts of Tier 3 Action)", "val": "8.2", "health": "ok", "src": "hybrid", "srcLabel": "Script + Review", "note": "Checked via unattributed passive scan and Action Gap probe.", "noteHtml": "<div class=\"wt-ldg-line\">Checked via unattributed passive scan and Action Gap probe.<\/div>"}, {"layer": "C", "group": "Purity Gate", "name": "Substance Ratio", "key": "r_dry", "spec": "[0,1] · Cross-cutting Purity Gate (<=10% fluff free, 35% -16 pts, max -41)", "val": "0.93", "health": "ok", "src": "semantic", "srcLabel": "Semantic Probe", "note": "Estimated share of non-fluff value via the delete-impact probe.", "noteHtml": "<div class=\"wt-ldg-line\">Estimated share of non-fluff value via the delete-impact probe.<\/div>"}, {"layer": "C", "group": "Accuracy Gate", "name": "Accuracy Cap", "key": "truth_gate", "spec": "Core-only 5-step decay (100/83/58/37/22/0; fabricated=0)", "val": "≤100", "health": "ok", "src": "semantic", "srcLabel": "Semantic Probe", "note": "All latency, failure rate, and QPS metrics reconcile cleanly.", "noteHtml": "<div class=\"wt-ldg-line\">All latency, failure rate, and QPS metrics reconcile cleanly.<\/div>"}, {"layer": "E1", "group": "Entry", "name": "Lead Clarity", "key": "lead_hit", "spec": "[0,1] · 40% of Entry", "val": "0.98", "health": "ok", "src": "semantic", "srcLabel": "Semantic Probe", "note": "Lead length 308 chars; assesses upfront conclusion clarity.", "noteHtml": "<div class=\"wt-ldg-line\">Lead length 308 chars; assesses upfront conclusion clarity.<\/div>"}, {"layer": "E1", "group": "Entry", "name": "Structure Preview", "key": "roadmap_preview", "spec": "[0,1] · 32% of Entry", "val": "0.90", "health": "ok", "src": "semantic", "srcLabel": "Semantic Probe", "note": "Whether opening previews sections and jump paths for busy readers.", "noteHtml": "<div class=\"wt-ldg-line\">Whether opening previews sections and jump paths for busy readers.<\/div>"}, {"layer": "E1", "group": "Entry", "name": "Heading Navigation", "key": "heading_nav", "spec": "[0,1] · 28% of Entry", "val": "0.95", "health": "ok", "src": "hybrid", "srcLabel": "Script + Review", "note": "Scanned H1=1, H2=3; evaluates heading hierarchy.", "noteHtml": "<div class=\"wt-ldg-line\">Scanned H1=1, H2=3; evaluates heading hierarchy.<\/div>"}, {"layer": "E2", "group": "Structure", "name": "Format Consistency", "key": "r_uniform", "spec": "[0,1] · 40% of Structure", "val": "0.90", "health": "ok", "src": "hybrid", "srcLabel": "Script + Review", "note": "Parallel sub-label scan plus cross-section format uniformity.", "noteHtml": "<div class=\"wt-ldg-line\">Parallel sub-label scan plus cross-section format uniformity.<\/div>"}, {"layer": "E2", "group": "Structure", "name": "Logical Flow", "key": "r_coherence", "spec": "[0,1] · 40% of Structure", "val": "0.95", "health": "ok", "src": "semantic", "srcLabel": "Semantic Probe", "note": "Progression order, causal links, consistency, and clear references (cross-section repetition is scored solely in Substance Ratio).", "noteHtml": "<div class=\"wt-ldg-line\">Progression order, causal links, consistency, and clear references (cross-section repetition is scored solely in Substance Ratio).<\/div>"}, {"layer": "E2", "group": "Structure", "name": "Section Focus", "key": "r_one_job", "spec": "[0,1] · 20% of Structure", "val": "0.96", "health": "ok", "src": "semantic", "srcLabel": "Semantic Probe", "note": "Each section focuses on one clear job without overloading.", "noteHtml": "<div class=\"wt-ldg-line\">Each section focuses on one clear job without overloading.<\/div>"}, {"layer": "E3", "group": "Layout", "name": "Text Wall Rate", "key": "r_wall", "spec": "[0,1] · (1-r_wall) x 36% of Layout", "val": "0.00", "health": "ok", "src": "auto", "srcLabel": "Auto Formula", "note": "Automated denoised scan: Text Wall Rate 48.09% (lower is better; 0% = full score).", "noteHtml": "<div class=\"wt-ldg-line\"><strong>Automated denoised scan<\/strong>: Text Wall Rate 48.09% (lower is better<\/div><div class=\"wt-ldg-line\">0% = full score).<\/div>"}, {"layer": "E3", "group": "Layout", "name": "Visual Anchors", "key": "s_anchor", "spec": "[0,1] · 24% of Layout", "val": "0.95", "health": "ok", "src": "auto", "srcLabel": "Auto Formula", "note": "Automated scan: bold density 22.78% (healthy band 5%–28%).", "noteHtml": "<div class=\"wt-ldg-line\"><strong>Automated scan<\/strong>: bold density 22.78% (healthy band 5%–28%).<\/div>"}, {"layer": "E3", "group": "Layout", "name": "Layout Density", "key": "s_layout", "spec": "[0,1] · 24% of Layout", "val": "0.96", "health": "ok", "src": "hybrid", "srcLabel": "Script + Review", "note": "Scanned first screen 308 chars, avg table cell 9.7 chars, max unbroken text run 697 chars; evaluates visual pacing.", "noteHtml": "<div class=\"wt-ldg-line\">Scanned first screen 308 chars, avg table cell 9.7 chars, max unbroken text run 697 chars<\/div><div class=\"wt-ldg-line\">evaluates visual pacing.<\/div>"}, {"layer": "E3", "group": "Layout", "name": "Visuals & Page", "key": "s_page", "spec": "[0,1] · 16% of Layout", "val": "1.00", "health": "ok", "src": "semantic", "srcLabel": "Semantic Probe", "note": "4-point visual asset audit plus style/breathing-room preservation.", "noteHtml": "<div class=\"wt-ldg-line\">4-point visual asset audit plus style/breathing-room preservation.<\/div>"}, {"layer": "E4", "group": "Wording", "name": "Example Discipline", "key": "r_example_sub", "spec": "[0,1] · 30% of Wording", "val": "1.00", "health": "ok", "src": "hybrid", "srcLabel": "Script + Review", "note": "Example ratio signal plus review that examples stay subordinate to rules.", "noteHtml": "<div class=\"wt-ldg-line\">Example ratio signal plus review that examples stay subordinate to rules.<\/div>"}, {"layer": "E4", "group": "Wording", "name": "Sentence Clarity", "key": "s_purity", "spec": "[0,1] · 40% of Wording", "val": "0.85", "health": "ok", "src": "hybrid", "srcLabel": "Script + Review", "note": "Scanned 0 clause-level syntax/hedging candidates; checks nested clauses, double negatives, spelled-out numbers, and tangled syntax (macro fluff belongs solely to Substance Ratio).", "noteHtml": "<div class=\"wt-ldg-line\">Scanned 0 clause-level syntax/hedging candidates<\/div><div class=\"wt-ldg-line\">checks nested clauses, double negatives, spelled-out numbers, and tangled syntax (macro fluff belongs solely to Substance Ratio).<\/div>"}, {"layer": "E4", "group": "Wording", "name": "Term Clarity", "key": "r_term", "spec": "[0,1] · 30% of Wording", "val": "0.95", "health": "ok", "src": "hybrid", "srcLabel": "Script + Review", "note": "Rare word/NGSL scan plus inline definition check on first mention.", "noteHtml": "<div class=\"wt-ldg-line\">Rare word/NGSL scan plus inline definition check on first mention.<\/div>"}];
+    function renderWtLedger(srcFilter) {
+      const rows = srcFilter === 'all'
+        ? wtLedger
+        : srcFilter === 'bottleneck'
+          ? wtLedger.filter(x => x.health === 'warn')
+          : wtLedger.filter(x => x.src === srcFilter);
+      const clsMap = { auto: 'wt-pill', hybrid: 'wt-pill', semantic: 'wt-pill' };
+      const valMap = { ok: 'wt-val-pill wt-val-ok', warn: 'wt-val-pill wt-val-warn', err: 'wt-val-pill wt-val-err' };
+      document.getElementById('wt-ledger-body').innerHTML = rows.map(r => `
+        <tr>
+          <td class="wt-nowrap"><div class="wt-bold" style="color:var(--wt-ink)">${r.group} · ${r.name}</div><div class="wt-key-sub">${r.key}</div></td>
+          <td class="wt-xs wt-muted">${r.spec}</td>
+          <td class="wt-num"><span class="${valMap[r.health] || 'wt-val-pill'}">${r.val}</span></td>
+          <td class="wt-nowrap"><span class="${clsMap[r.src] || 'wt-pill'}">${r.srcLabel}</span></td>
+          <td class="wt-xs wt-ink2">${r.noteHtml || r.note}</td>
+        </tr>
+      `).join('');
+    }
+    renderWtLedger('all');
+    document.querySelectorAll('.wt-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.wt-tab-btn').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+        document.querySelectorAll('.wt-panel').forEach(p => { p.hidden = (p.id !== 'panel-' + btn.dataset.tab); });
+      });
+    });
+    document.querySelectorAll('.wt-spot-jump').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const probesTab = document.querySelector('.wt-tab-btn[data-tab="probes"]');
+        if (probesTab) probesTab.click();
+        const target = document.getElementById('spot-check-panel');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    document.querySelectorAll('.wt-ldg-flt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.wt-ldg-flt').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        renderWtLedger(btn.dataset.src);
+      });
+    });
+    document.querySelectorAll('.wt-rx-flt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.rx;
+        document.querySelectorAll('.wt-rx-flt').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        document.querySelectorAll('.wt-rx-group').forEach(g => {
+          g.hidden = (mode !== 'all' && g.dataset.rxGroup !== mode);
+        });
+      });
+    });
+    function toggleRxCard(card, forceCollapsed) {
+      const collapsed = typeof forceCollapsed === 'boolean' ? forceCollapsed : !card.classList.contains('wt-collapsed');
+      card.classList.toggle('wt-collapsed', collapsed);
+      const hd = card.querySelector('.wt-rx-hd');
+      if (hd) hd.setAttribute('aria-expanded', String(!collapsed));
+    }
+    document.querySelectorAll('.wt-rx-hd').forEach(hd => {
+      const card = hd.closest('.wt-rx-card');
+      hd.addEventListener('click', () => toggleRxCard(card));
+      hd.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleRxCard(card); }
+      });
+    });
+    const rxToggleBtn = document.getElementById('wt-rx-toggle-all');
+    if (rxToggleBtn) {
+      rxToggleBtn.addEventListener('click', () => {
+        const nextCollapsed = rxToggleBtn.dataset.collapsed !== 'true';
+        rxToggleBtn.dataset.collapsed = String(nextCollapsed);
+        rxToggleBtn.textContent = nextCollapsed
+          ? 'Expand All'
+          : 'Collapse All';
+        document.querySelectorAll('.wt-rx-card').forEach(c => toggleRxCard(c, nextCollapsed));
+      });
+    }
+    document.querySelectorAll('.wt-sum-jump').forEach(link => {
+      link.addEventListener('click', e => {
+        const id = link.dataset.rxJump;
+        const card = id ? document.getElementById(id) : null;
+        if (!card) return;
+        e.preventDefault();
+        const actionTab = document.querySelector('.wt-tab-btn[data-tab="action"]');
+        if (actionTab) actionTab.click();
+        const grp = card.closest('.wt-rx-group');
+        if (grp && grp.hidden) {
+          const allFlt = document.querySelector('.wt-rx-flt[data-rx="all"]');
+          if (allFlt) allFlt.click();
+        }
+        toggleRxCard(card, false);
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('wt-rx-flash');
+        setTimeout(() => card.classList.remove('wt-rx-flash'), 1500);
+      });
+    });
+  </script>
+</body>
+</html>

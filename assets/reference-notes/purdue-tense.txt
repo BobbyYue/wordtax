@@ -1,0 +1,7 @@
+Purdue OWL — Verb Tense Consistency
+原始网址：https://owl.purdue.edu/owl/general_writing/grammar/verb_tenses/verb_tense_consistency.html
+核对时间：2026-11-02T09:52:50Z；已读取原页相关正文，非仅核对目录。
+章节：Controlling shifts in verb tense；Controlling shifts in a paragraph or essay。
+短引：Do shift tense to indicate a change in time frame from one action or state to another.
+方法概括：先确定叙述的主要时间参照，再判断事件之间的时间关系。同一时间范围内避免无理由换时态；时间范围变化时允许相应切换。
+范围：英文时间关系检查。不是中文语法标准，也不能证明事件真实发生；此文件是相关段落的短引与概括，不是全文。

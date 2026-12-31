@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-04",
+  "policy": "Recover exact original passages first; independent replacements retain their own attribution. Local excerpts are not full documents and do not automatically validate claims.",
+  "review_methods": {
+    "tense-consistency": {
+      "path": "references/methods/tense.md",
+      "sha256": "34bde80f7511d682b023c3aab3a76a869b5de71cff70baaa9c91032dfc59802a",
+      "profiles": ["functional", "message", "literary", "creative"],
+      "language": "english_prose",
+      "basis_source": "purdue-verb-tense",
+      "metric_ids": ["tense", "event_facts"]
+    },
+    "chinese-grammar": {
+      "path": "references/methods/chinese-grammar.md",
+      "sha256": "cb1edee6113b42bd8dc68b175007b5ab0a6df54db53fca929e7a34c8c45ed834",
+      "profiles": ["functional", "message", "literary", "creative"],
+      "language": "han",
+      "basis_source": "cged-2020",
+      "metric_ids": ["grammar", "copyediting"]
+    },
+    "reader-outcomes": {
+      "path": "references/methods/reader-outcomes.md",
+      "sha256": "198caa79fc49bb71260a9e1144fe0343d4223c39ec142a9b0edcc3581fd2758d",
+      "profiles": ["functional", "message"],
+      "language": "any",
+      "basis_source": "iso-9241-11-2018",
+      "metric_ids": ["reader_tasks", "reading_burden", "human_completion", "human_effort"]
+    }
+  },
+  "hanzi": {
+    "path": "assets/hanzi/tgh-2013.tsv",
+    "sha256": "52d84065f94939ef975b617bae39fe241c5a1b42681f02e0485e7817b9875178",
+    "provenance": "assets/hanzi/provenance.json",
+    "provenance_sha256": "7bdc07658e193268a6c990fbfe91af3881778ba2e890851ba381fe5d954c448f",
+    "original_url": "https://jjb.gdou.edu.cn/__local/9/34/DE/D45D09CF6B8FE05626DE644DACE_3D41F2C3_D5C600.doc?e=.doc",
+    "original_sha256": "431a81208cbd066629e443d352d98d9688b805739b8f95d7a0fe1aec6decb1a8",
+    "original_format": "Word with embedded scanned table pages",
+    "original_inspection": "Front matter and explanation, level boundaries and final entries visually sampled; not a character-by-character transcription audit",
+    "machine_mapping": "Unicode Unihan 17.0.0 kTGH 2013 serial numbers",
+    "license": "Unicode License V3; see assets/hanzi/UNICODE-LICENSE.txt"
+  },
+  "sources": {
+    "cged-2020": {
+      "title": "Overview of NLPTEA-2020 Shared Task for Chinese Grammatical Error Diagnosis",
+      "url": "https://aclanthology.org/2020.nlptea-1.4.pdf",
+      "role": "original_document_excerpt",
+      "note_path": "assets/reference-notes/cged-2020.txt",
+      "note_sha256": "2288b89e5551f90295894b7081b66d4686b8fd61c1d067a8e6a84a6201220b75",
+      "anchors": ["NLPTEA-2020", "Redundant", "Word Ordering"],
+      "supports": ["grammar", "中文二语病句四类辅助标注"],
+      "does_not_establish": ["母语写作所有错误类型", "通用通过阈值", "自动确认单句有错"],
+      "observed_at": "2026-11-04T15:09:14.486737Z",
+      "observed_raw_sha256": "1a20eb41b93929b0a6c20fda37985fd1097067fcae833a865d2e927d868eac93",
+      "observation": "Public PDF downloaded and section 2 read; local note is a scope-limited summary."
+    },
+    "w3c-clreq": {
+      "title": "Requirements for Chinese Text Layout",
+      "url": "https://www.w3.org/TR/clreq/",
+      "role": "independent_alternative",
+      "note_path": "assets/reference-notes/w3c-clreq.txt",
+      "note_sha256": "86f6635aff0944866e1c2b76a686a16eaa973aafb1ecbf13a354d1f252c7cf4b",
+      "anchors": ["Requirements for Chinese Text Layout", "punctuation", "regional differences"],
+      "supports": ["copyediting", "spacing", "visual_obstacles", "混排标点字形、位置与排版"],
+      "replacement_for": ["与原国标 PDF 不同来源；只用于中文混排和标点排版的同类可核指导"],
+      "does_not_establish": ["GB/T 15834-2011 全文内容", "所有语法或编校规则", "本轮原页已实测"],
+      "observed_at": "2026-11-04T15:08:31.926539Z",
+      "observed_raw_sha256": "94fca95d8d2dc1415411bd4666226bd86427a97202535dc17ad6db201f4887fb"
+    },
+    "flesch-1948": {
+      "title": "A New Readability Yardstick",
+      "url": "https://files.eric.ed.gov/fulltext/ED506404.pdf",
+      "role": "original_document_excerpt",
+      "note_path": "assets/reference-notes/flesch-1948.txt",
+      "note_sha256": "760a6111c9bc3819662126320aefb4b3acdc3327e8575fb5fdb8619a42ebd5e1",
+      "anchors": ["A New Readability Yardstick", "Reading Ease", "syllables"],
+      "supports": ["readability", "Flesch Reading Ease 的英文词、句与音节输入"],
+      "does_not_establish": ["通用质量阈值", "中文阅读难度", "当前稿件的读者理解"],
+      "observed_at": "2026-11-04T15:12:11.808935Z",
+      "observed_raw_sha256": "da3bc17caea284c8f9ca67f68899038c9967c92089cd42c06cd148b2fa5c1ff8"
+    },
+    "purdue-verb-tense": {
+      "title": "Verb Tense Consistency",
+      "url": "https://owl.purdue.edu/owl/general_writing/grammar/verb_tenses/verb_tense_consistency.html",
+      "role": "original_document_excerpt",
+      "note_path": "assets/reference-notes/purdue-tense.txt",
+      "note_sha256": "066f00eb8fabe141a3f6d38f152b9dcd940e1770885b45c85a85e550abac3de5",
+      "anchors": ["Purdue OWL", "Verb Tense Consistency", "Do shift tense to indicate a change in time frame"],
+      "supports": ["tense", "英文叙述时间参照与合理时态切换；相关原出处"],
+      "does_not_establish": ["全文必须采用同一时态", "中文语法标准", "事件真实发生"],
+      "observed_at": "2026-11-02T09:52:50Z",
+      "observation": "Original page body read using web.open after user confirmed current access; relevant sections only are retained as a short quotation and summary."
+    },
+    "iso-9241-11-2018": {
+      "title": "ISO 9241-11:2018 — Usability: Definitions and concepts",
+      "url": "https://www.iso.org/standard/63500.html",
+      "role": "original_standard_preview_excerpt",
+      "note_path": "assets/reference-notes/iso-usability.txt",
+      "note_sha256": "750899c90020d669886cb999e8f01b7b994ffe6f294fef7635f765fa046f29cb",
+      "anchors": ["ISO 9241-11:2018", "2018-03", "explains that usability is an outcome of use"],
+      "supports": ["reader_tasks", "reading_burden", "按指定用户、目标和情境理解可用性；以使用结果评价的概念"],
+      "does_not_establish": ["标准全文已核验", "30秒、百分制、AI试读及轮次由ISO规定", "文学审美评分方法", "真人阅读效果已经测得"],
+      "observed_at": "2026-11-02T09:52:50Z",
+      "observed_url": "https://preview.sist.si/sist-preview/63500/33c267a5a7564f298f02bbd65721a181/ISO-9241-11-2018.pdf",
+      "observation": "Read original-standard public preview: Introduction, Scope and 3.1.1; second edition 2018-03."
+    },
+    "purdue-subject-agreement": {
+      "title": "Making Subjects and Verbs Agree",
+      "url": "https://owl.purdue.edu/owl/general_writing/grammar/subject_verb_agreement.html",
+      "role": "original_document_excerpt",
+      "note_path": "assets/reference-notes/purdue-agreement.txt",
+      "note_sha256": "76c7fc6ab3560999e66df3d41c7967bc8d3452b697fbef0b478fd42c5156a2f7",
+      "anchors": [
+        "Purdue OWL",
+        "Making Subjects and Verbs Agree",
+        "require a singular verb"
+      ],
+      "supports": [
+        "grammar",
+        "英文主谓一致的相关规则及原出处"
+      ],
+      "does_not_establish": [
+        "Purdue其他页面已读",
+        "全部病句类型",
+        "中文语法"
+      ],
+      "observed_at": "2026-11-02T08:23:12.119894+00:00",
+      "observed_text_sha256": "8c6b02d8b77121bcb439029708025480d3f0e1b78c13a310073388dced4b83a1",
+      "observed_raw_sha256": "e30fe5d12dab1c51d6c594bb23e76afbacbed4a8a23af242281ca6e8b4abb1e7"
+    },
+    "purdue-sentence-fragments": {
+      "title": "Sentence Fragments",
+      "url": "https://owl.purdue.edu/owl/general_writing/mechanics/sentence_fragments.html",
+      "role": "original_document_excerpt",
+      "note_path": "assets/reference-notes/purdue-fragments.txt",
+      "note_sha256": "3e216d86609e7d6afee8f06671c476105cbace0cf1a06e3d9c5a63bedc29f14e",
+      "anchors": [
+        "Purdue OWL",
+        "Sentence Fragments",
+        "Fragments are incomplete sentences"
+      ],
+      "supports": [
+        "grammar",
+        "英文残句及报刊与正式写作的差异"
+      ],
+      "does_not_establish": [
+        "Purdue时态页面已读",
+        "所有文学省略都正确",
+        "中文语法"
+      ],
+      "observed_at": "2026-11-02T08:23:16.354261+00:00",
+      "observed_text_sha256": "71820f597ed696ec8c8e7217e7ad832d417c6d1e7fcf9f56148f196edd77fd1c",
+      "observed_raw_sha256": "4321317e2632fe38642799d2960a5e6a8e0693334813aa8ae4cd109a29d4a823"
+    },
+    "samr-gbt-15834-2011": {
+      "title": "GB/T 15834-2011 标点符号用法官方元数据",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=22EA6D162E4110E752259661E1A0D0A8",
+      "role": "original_metadata_excerpt",
+      "note_path": "assets/reference-notes/samr-punctuation.txt",
+      "note_sha256": "2fad4c39c376d8a520830ede3c985a0fcd23b80b5748c9cc6433fcf0caf0ccb2",
+      "anchors": [
+        "GB/T 15834-2011",
+        "标点符号用法",
+        "2011-12-30",
+        "2012-06-01"
+      ],
+      "supports": [
+        "copyediting",
+        "标准名称、编号、版次与日期"
+      ],
+      "does_not_establish": [
+        "标准全文已核验",
+        "计数算法或项目阈值由标准规定"
+      ],
+      "observed_at": "2026-11-02T08:22:05.620378+00:00",
+      "observed_text_sha256": "28a6b7189ad12390539e10fd8c7dbabd25de13cd58f72d43b9f527d7736f5e90",
+      "observed_raw_sha256": "46c3e78da86167161ddb0263d45e9112de1802c623a5bb1ae45821703d8cf583"
+    },
+    "tgh-2013-explanation": {
+      "title": "通用规范汉字表2013说明",
+      "url": "https://jjb.gdou.edu.cn/__local/9/34/DE/D45D09CF6B8FE05626DE644DACE_3D41F2C3_D5C600.doc?e=.doc",
+      "role": "original_document_excerpt",
+      "note_path": "assets/reference-notes/tgh-2013.txt",
+      "note_sha256": "958fbf71f599b1444081b2ee83eda3a92dcfdbb14cb1f57f32d2d00fdcf6e939",
+      "anchors": [
+        "通用规范汉字表",
+        "8105",
+        "3500",
+        "6500",
+        "1605"
+      ],
+      "supports": [
+        "zh_char",
+        "2013字表层级数量与用途"
+      ],
+      "does_not_establish": [
+        "读者实际认识哪些字",
+        "Word扫描页逐字提取已完成",
+        "中文词语频率"
+      ]
+    },
+    "uw-subject-agreement": {
+      "title": "Subject-verb Agreement",
+      "url": "https://writing.wisc.edu/handbook/grammarandstyle/subjectverb/",
+      "role": "independent_alternative",
+      "note_path": "assets/reference-notes/uw-agreement.txt",
+      "note_sha256": "7ba8602c78481b0c10e96c1cd1cfe5ba8e227dde0040bc27e0752ec353c295a4",
+      "observed_text_sha256": "2d93ff4f01963ed6ead27c4e2de03fcd3849f5b65967f79b18b0487ab2fb2938",
+      "anchors": [
+        "Subject-verb Agreement",
+        "take singular verbs"
+      ],
+      "supports": [
+        "grammar",
+        "英文主谓一致的相关情形"
+      ],
+      "replacement_for": [
+        "Purdue主谓一致指南不可读时的同类规则依据"
+      ],
+      "does_not_establish": [
+        "Purdue原文内容",
+        "全部病句类型",
+        "中文语法"
+      ],
+      "observed_at": "2026-11-02T07:14:09.586613+00:00",
+      "observed_raw_sha256": "3f924f889bb7edb3e96af3993f4258573e6a8ba2fb5410b5454eff8f439eb06b"
+    },
+    "uw-sentence-fragments": {
+      "title": "Twelve Common Errors — Sentence Fragments",
+      "url": "https://writing.wisc.edu/handbook/processandstructure/commonerrors/",
+      "role": "independent_alternative",
+      "note_path": "assets/reference-notes/uw-fragments.txt",
+      "note_sha256": "2eea9d99ffa12b55a8e23b3ff18877d3c0ed5d27f682f1e7532d6b0983e97aa7",
+      "observed_text_sha256": "70892b2c3656563e9f0e6d667b09dc91701c6ec8a5395e47964f7ec80ea629a5",
+      "anchors": [
+        "Sentence Fragments",
+        "grammatically complete and independent thought"
+      ],
+      "supports": [
+        "grammar",
+        "英文残句复核"
+      ],
+      "replacement_for": [
+        "Purdue残句指南不可读时的同类规则依据"
+      ],
+      "does_not_establish": [
+        "Purdue原文内容",
+        "文学省略必然错误",
+        "所有中文病句规则"
+      ],
+      "observed_at": "2026-11-02T07:14:36.177762+00:00",
+      "observed_raw_sha256": "5e17b43d72c233bf923bfaa4625c6b6e7ece254335a8104f24160e9230523fda"
+    },
+    "gmu-verb-tense": {
+      "title": "The Three Common Tenses Used in Academic Writing",
+      "url": "https://writingcenter.gmu.edu/writing-resources/grammar-style/the-three-common-tenses-used-in-academic-writing",
+      "role": "independent_alternative",
+      "note_path": "assets/reference-notes/gmu-tense.txt",
+      "note_sha256": "08ba1df358e3254b9a8077ac49c45a5c3d35f6881b63d260cdb0b9d67ccbe98a",
+      "observed_text_sha256": "11283f3f3d012482618746d7319af44ad72c13c2e9b79d9b6420a2461c665975",
+      "anchors": [
+        "The Three Common Tenses Used in Academic Writing",
+        "a shift in time"
+      ],
+      "supports": [
+        "tense",
+        "英文学术写作的时态用途与合理切换"
+      ],
+      "replacement_for": [
+        "Purdue时态一致性指南不可读时的相关方法依据"
+      ],
+      "does_not_establish": [
+        "Purdue原文内容",
+        "中文时态检查标准",
+        "历史事件是否发生"
+      ],
+      "observed_at": "2026-11-02T07:14:40.905407+00:00",
+      "observed_raw_sha256": "d1ea871320785896e52f19ab7f51eaa4268010417076a13849ea207978c9cc46"
+    },
+    "nist-usability": {
+      "title": "Usability — NIST CSRC Glossary",
+      "url": "https://csrc.nist.gov/glossary/term/Usability",
+      "role": "independent_alternative",
+      "note_path": "assets/reference-notes/nist-usability.txt",
+      "note_sha256": "8119420f276d6305a5104a27aca263cd48d1aeecd6dad2b80edb86111902c010",
+      "observed_text_sha256": "da047f4c646246de02609ca7f73b0963d4315dc869beda6ef4e45af3ba0db2b3",
+      "anchors": [
+        "Usability",
+        "effectiveness, efficiency, and satisfaction",
+        "specified context of use"
+      ],
+      "supports": [
+        "reader_tasks",
+        "reading_burden",
+        "human_completion",
+        "human_effort",
+        "按指定用户、目标与情境评价可用性"
+      ],
+      "replacement_for": [
+        "ISO全文不可读时，可用性概念的公开替代依据"
+      ],
+      "does_not_establish": [
+        "ISO标准全文已核验",
+        "30秒等项目阈值是行业标准",
+        "AI试读等同真人实验"
+      ],
+      "observed_at": "2026-11-02T07:14:45.728412+00:00",
+      "observed_raw_sha256": "11e3e190851d6a96897c806a13ce04f0c696c36e0a21083dc2d6a02780d368bc"
+    },
+    "gbt-government-excerpt": {
+      "title": "GB/T 15834-2011 标点符号用法：政府公开条文",
+      "url": "https://www.zhangye.gov.cn/szb/dzdt/zsbx/201811/t20181129_138125.html",
+      "role": "government_republication_excerpt",
+      "note_path": "assets/reference-notes/gbt-government.txt",
+      "note_sha256": "afc36d45ffd9cc9f4ab3832f9a1e5ce8c54169392d97bf7bfd469c16df887e43",
+      "observed_text_sha256": "c24c49a25a23768e573e0c2fffa8a91cb6a205aed4187e88dc4cc4e55542a726",
+      "anchors": [
+        "GB/T 15834-2011",
+        "标点符号用法",
+        "4.1.3.1",
+        "4.9.3.6"
+      ],
+      "supports": [
+        "copyediting",
+        "句号与括号相关条文的语境复核"
+      ],
+      "replacement_for": [
+        "标准PDF传输不可用时的相关公开条文摘录"
+      ],
+      "does_not_establish": [
+        "原PDF已核验",
+        "全标准转录完整且无误",
+        "括号命中自动算编校错误"
+      ],
+      "observed_at": "2026-11-02T07:28:25.429694+00:00",
+      "observed_raw_sha256": "5c9259e160c3d74ac0ae28c273572d7bac86fefa7b23378d7636f0f6efc4b8ee"
+    },
+    "gbt-15834-2011": {
+      "title": "GB/T 15834—2011 标点符号用法",
+      "url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/13/20150113091548267.pdf",
+      "role": "located_original_requires_native_extraction",
+      "anchors": [
+        "标点符号用法",
+        "15834",
+        "2011"
+      ],
+      "supports": [
+        "copyediting",
+        "中文标点规则"
+      ],
+      "does_not_establish": [
+        "当前已取得可读全文",
+        "括号提示自动等于编校错误"
+      ],
+      "retrieval_issue": "2026-11-02 HTTPS响应302转向HTTP；本读取器未降级或绕过限制"
+    }
+  }
+}

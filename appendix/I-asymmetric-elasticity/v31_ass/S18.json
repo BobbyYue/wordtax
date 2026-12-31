@@ -1,0 +1,85 @@
+{
+  "content": {
+    "cov_req": 0.94,
+    "r_dry": 0.95,
+    "r_claim": 0.92,
+    "r_numeric": 0.95,
+    "r_boundary": 0.94,
+    "s_judgment": 9.2,
+    "s_action": 9.0,
+    "s_insight": 8.8,
+    "flaws_local": 0,
+    "flaws_core": 0,
+    "flaws_fabricated": 0,
+    "accuracy_cap_reason": "核心硬伤 0 条，局部瑕疵 0 条（受控对照样本）"
+  },
+  "readability": {
+    "entry_ledger": {
+      "c1_core_conclusion": 0,
+      "c2_action_or_impact": 0,
+      "c3_scope_or_subject": 1,
+      "has_section_order": 0,
+      "has_jump_path": 0,
+      "headings_total": 1,
+      "headings_informative": 0
+    },
+    "structure_ledger": {
+      "parallel_total": 3,
+      "parallel_consistent": 0,
+      "coherence_breaks": 0,
+      "sections_total": 1,
+      "sections_focused": 1
+    },
+    "layout_ledger": {
+      "first_screen_clean": 0,
+      "tables_compact": 0,
+      "breathing_rhythm": 0,
+      "visual_hierarchy": 0,
+      "visuals_total": 0,
+      "visuals_passed": 0,
+      "r_wall": 0.9867,
+      "s_anchor": 0.0
+    },
+    "wording_ledger": {
+      "bloated_examples": 0,
+      "filler_hits": 0,
+      "jargon_total": 5,
+      "jargon_explained": 4
+    }
+  },
+  "probes": [
+    {
+      "id": "delete_impact",
+      "verdict": "pass",
+      "finding": "auto"
+    },
+    {
+      "id": "non_obvious",
+      "verdict": "pass",
+      "finding": "auto"
+    },
+    {
+      "id": "boundary_counterexample",
+      "verdict": "pass",
+      "finding": "auto"
+    },
+    {
+      "id": "reader_bottleneck",
+      "verdict": "fail",
+      "finding": "auto"
+    }
+  ],
+  "cognitive_gain": {
+    "baseline_assumption": "默认读者了解B2B 工业软件大客户续约方案背景，尚不知具体量化结论、机制与取舍边界。",
+    "baseline_source": "inferred",
+    "target_rung": "D",
+    "reached_rung": "D",
+    "evidence": {
+      "mechanism_quote": "实际切换将触发至少640万元的隐性迁移与停产风险成本",
+      "alternative_ruled_out": "排除直觉默认假设并给出量化机制",
+      "decision_quote": "最优解不是推倒重来，而是续约原底座叠加轻量化二期质量追溯升级",
+      "alternative_option": "备选方案对比",
+      "reversal_condition": "含明确边界与改判条件"
+    }
+  }
+}

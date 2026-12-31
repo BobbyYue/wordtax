@@ -1,0 +1,222 @@
+{
+  "docs": [
+    {
+      "cal_id": "Cal_01",
+      "domain": "D4_supply_chain",
+      "variant": "V2_2core",
+      "n_core": 2,
+      "n_over": 0,
+      "chars": 535
+    },
+    {
+      "cal_id": "Cal_02",
+      "domain": "D4_supply_chain",
+      "variant": "V4_2over",
+      "n_core": 0,
+      "n_over": 2,
+      "chars": 514
+    },
+    {
+      "cal_id": "Cal_03",
+      "domain": "D4_supply_chain",
+      "variant": "V3_1over",
+      "n_core": 0,
+      "n_over": 1,
+      "chars": 475
+    },
+    {
+      "cal_id": "Cal_04",
+      "domain": "D4_supply_chain",
+      "variant": "V0_clean",
+      "n_core": 0,
+      "n_over": 0,
+      "chars": 551
+    },
+    {
+      "cal_id": "Cal_05",
+      "domain": "D2_eng_capacity",
+      "variant": "V0_clean",
+      "n_core": 0,
+      "n_over": 0,
+      "chars": 553
+    },
+    {
+      "cal_id": "Cal_06",
+      "domain": "D3_clinical_brief",
+      "variant": "V3_1over",
+      "n_core": 0,
+      "n_over": 1,
+      "chars": 421
+    },
+    {
+      "cal_id": "Cal_07",
+      "domain": "D3_clinical_brief",
+      "variant": "V1_1core",
+      "n_core": 1,
+      "n_over": 0,
+      "chars": 521
+    },
+    {
+      "cal_id": "Cal_08",
+      "domain": "D3_clinical_brief",
+      "variant": "V4_2over",
+      "n_core": 0,
+      "n_over": 2,
+      "chars": 450
+    },
+    {
+      "cal_id": "Cal_09",
+      "domain": "D1_marketing_ab",
+      "variant": "V0_clean",
+      "n_core": 0,
+      "n_over": 0,
+      "chars": 558
+    },
+    {
+      "cal_id": "Cal_10",
+      "domain": "D1_marketing_ab",
+      "variant": "V3_1over",
+      "n_core": 0,
+      "n_over": 1,
+      "chars": 540
+    },
+    {
+      "cal_id": "Cal_11",
+      "domain": "D1_marketing_ab",
+      "variant": "V2_2core",
+      "n_core": 2,
+      "n_over": 0,
+      "chars": 544
+    },
+    {
+      "cal_id": "Cal_12",
+      "domain": "D2_eng_capacity",
+      "variant": "V4_2over",
+      "n_core": 0,
+      "n_over": 2,
+      "chars": 496
+    },
+    {
+      "cal_id": "Cal_13",
+      "domain": "D2_eng_capacity",
+      "variant": "V1_1core",
+      "n_core": 1,
+      "n_over": 0,
+      "chars": 565
+    },
+    {
+      "cal_id": "Cal_14",
+      "domain": "D4_supply_chain",
+      "variant": "V1_1core",
+      "n_core": 1,
+      "n_over": 0,
+      "chars": 535
+    },
+    {
+      "cal_id": "Cal_15",
+      "domain": "D2_eng_capacity",
+      "variant": "V2_2core",
+      "n_core": 2,
+      "n_over": 0,
+      "chars": 583
+    },
+    {
+      "cal_id": "Cal_16",
+      "domain": "D1_marketing_ab",
+      "variant": "V1_1core",
+      "n_core": 1,
+      "n_over": 0,
+      "chars": 561
+    },
+    {
+      "cal_id": "Cal_17",
+      "domain": "D3_clinical_brief",
+      "variant": "V0_clean",
+      "n_core": 0,
+      "n_over": 0,
+      "chars": 521
+    },
+    {
+      "cal_id": "Cal_18",
+      "domain": "D2_eng_capacity",
+      "variant": "V3_1over",
+      "n_core": 0,
+      "n_over": 1,
+      "chars": 470
+    },
+    {
+      "cal_id": "Cal_19",
+      "domain": "D3_clinical_brief",
+      "variant": "V2_2core",
+      "n_core": 2,
+      "n_over": 0,
+      "chars": 515
+    },
+    {
+      "cal_id": "Cal_20",
+      "domain": "D1_marketing_ab",
+      "variant": "V4_2over",
+      "n_core": 0,
+      "n_over": 2,
+      "chars": 585
+    }
+  ],
+  "pairs": [
+    {
+      "pair_id": "H2H_01",
+      "domain": "D1_marketing_ab",
+      "level": "1_vs_1",
+      "A_variant": "V1_1core",
+      "B_variant": "V3_1over"
+    },
+    {
+      "pair_id": "H2H_02",
+      "domain": "D1_marketing_ab",
+      "level": "2_vs_2",
+      "A_variant": "V2_2core",
+      "B_variant": "V4_2over"
+    },
+    {
+      "pair_id": "H2H_03",
+      "domain": "D2_eng_capacity",
+      "level": "1_vs_1",
+      "A_variant": "V1_1core",
+      "B_variant": "V3_1over"
+    },
+    {
+      "pair_id": "H2H_04",
+      "domain": "D2_eng_capacity",
+      "level": "2_vs_2",
+      "A_variant": "V2_2core",
+      "B_variant": "V4_2over"
+    },
+    {
+      "pair_id": "H2H_05",
+      "domain": "D3_clinical_brief",
+      "level": "1_vs_1",
+      "A_variant": "V3_1over",
+      "B_variant": "V1_1core"
+    },
+    {
+      "pair_id": "H2H_06",
+      "domain": "D3_clinical_brief",
+      "level": "2_vs_2",
+      "A_variant": "V2_2core",
+      "B_variant": "V4_2over"
+    },
+    {
+      "pair_id": "H2H_07",
+      "domain": "D4_supply_chain",
+      "level": "1_vs_1",
+      "A_variant": "V3_1over",
+      "B_variant": "V1_1core"
+    },
+    {
+      "pair_id": "H2H_08",
+      "domain": "D4_supply_chain",
+      "level": "2_vs_2",
+      "A_variant": "V2_2core",
+      "B_variant": "V4_2over"
+    }
+  ]
+}

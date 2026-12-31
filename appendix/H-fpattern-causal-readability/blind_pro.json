@@ -1,0 +1,82 @@
+[
+  {
+    "code": "Doc_01",
+    "top_15s_yield": 46,
+    "stay_prob": 44,
+    "skim_locate": 66,
+    "decode_clarity": 24,
+    "effective_readability": 30
+  },
+  {
+    "code": "Doc_02",
+    "top_15s_yield": 95,
+    "stay_prob": 95,
+    "skim_locate": 96,
+    "decode_clarity": 94,
+    "effective_readability": 95
+  },
+  {
+    "code": "Doc_03",
+    "top_15s_yield": 34,
+    "stay_prob": 74,
+    "skim_locate": 74,
+    "decode_clarity": 90,
+    "effective_readability": 72
+  },
+  {
+    "code": "Doc_04",
+    "top_15s_yield": 93,
+    "stay_prob": 92,
+    "skim_locate": 97,
+    "decode_clarity": 95,
+    "effective_readability": 95
+  },
+  {
+    "code": "Doc_05",
+    "top_15s_yield": 26,
+    "stay_prob": 40,
+    "skim_locate": 32,
+    "decode_clarity": 82,
+    "effective_readability": 46
+  },
+  {
+    "code": "Doc_06",
+    "top_15s_yield": 42,
+    "stay_prob": 84,
+    "skim_locate": 90,
+    "decode_clarity": 93,
+    "effective_readability": 80
+  },
+  {
+    "code": "Doc_07",
+    "top_15s_yield": 74,
+    "stay_prob": 54,
+    "skim_locate": 46,
+    "decode_clarity": 38,
+    "effective_readability": 52
+  },
+  {
+    "code": "Doc_08",
+    "top_15s_yield": 22,
+    "stay_prob": 30,
+    "skim_locate": 26,
+    "decode_clarity": 86,
+    "effective_readability": 42
+  },
+  {
+    "code": "Doc_09",
+    "top_15s_yield": 54,
+    "stay_prob": 58,
+    "skim_locate": 50,
+    "decode_clarity": 76,
+    "effective_readability": 58
+  },
+  {
+    "code": "Doc_10",
+    "top_15s_yield": 94,
+    "stay_prob": 94,
+    "skim_locate": 96,
+    "decode_clarity": 95,
+    "effective_readability": 96
+  }
+]

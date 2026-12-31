@@ -1,0 +1,161 @@
+{
+  "scenario": "decision",
+  "sub_scenario": "incident_postmortem",
+  "audience": "peer",
+  "disabled_items": [],
+  "probes": [
+    {
+      "id": "delete_impact",
+      "verdict": "pass",
+      "finding": "Every section carries quantified blast-radius numbers, Postgres saturation proof, or concrete TTL remediation gates.",
+      "evidence": [
+        "triggering `28,500 QPS` of cache-miss queries against Postgres within 2 seconds"
+      ]
+    },
+    {
+      "id": "non_obvious",
+      "verdict": "pass",
+      "finding": "Pinpoints synchronized cron-job fixed TTL expiration and rules out Redis hardware failure via CPU/network telemetry.",
+      "evidence": [
+        "Redis CPU stayed below `41%` with zero packet loss or failover events"
+      ]
+    },
+    {
+      "id": "boundary_counterexample",
+      "verdict": "pass",
+      "finding": "Defines explicit canary rollback threshold (error rate > 0.1%) and load-test acceptance gate (Postgres CPU < 55% at 40k QPS).",
+      "evidence": [
+        "approve production rollout by **Nov 21** unless canary error rate exceeds **0.1%**"
+      ]
+    },
+    {
+      "id": "reader_bottleneck",
+      "verdict": "partial",
+      "finding": "Action item 2 lacks a named owner, due date, and stale-TTL bound, and wraps its proposal in a 33-word double-negative hedge.",
+      "evidence": [
+        "it is not unreasonable for the platform team to consider implementing stale-on-error caching in a future sprint"
+      ]
+    }
+  ],
+  "cognitive_gain": {
+    "reader_baseline": "Peers know checkout p99 spiked on Nov 18, but need the exact stampede mechanism, ruled-out Redis hypothesis, and safe rollout gate.",
+    "claimed_rung": "D",
+    "evidence": {
+      "mechanism_quote": "The hourly cron job `sync_promo_rules` wrote all `120,000` SKU keys with a fixed `3600s` TTL, triggering `28,500 QPS` of cache-miss queries against Postgres within 2 seconds.",
+      "alternative_ruled_out": "Redis CPU stayed below `41%` with zero packet loss or failover events; all errors originated from Postgres connection-pool exhaustion",
+      "decision_quote": "approve production rollout by **Nov 21** unless canary error rate exceeds **0.1%**",
+      "alternative_option": "Scaling Postgres read replicas without fixing synchronized TTL expiration",
+      "reversal_condition": "unless canary error rate exceeds **0.1%**"
+    }
+  },
+  "question_ledger": [
+    {
+      "id": "Q1",
+      "question": "What caused the Nov 18 checkout outage and is the remediation safe to ship?",
+      "critical": true,
+      "support_status": "supported",
+      "evidence_quote": "deployed jittered TTLs (`300s ± 45s`) and single-flight request coalescing to staging"
+    }
+  ],
+  "content": {
+    "cov_req": 0.94,
+    "r_dry": 0.93,
+    "r_claim": 0.95,
+    "r_numeric": 0.98,
+    "r_boundary": 0.92,
+    "s_judgment": 9.0,
+    "s_action": 8.4,
+    "s_insight": 8.8,
+    "accuracy_flaws": [],
+    "accuracy_cap_reason": "All latency, failure rate, and QPS metrics reconcile cleanly."
+  },
+  "entry_ledger": {
+    "c1_core_conclusion": 1,
+    "c2_action_or_impact": 1,
+    "c3_scope_or_subject": 1,
+    "has_section_order": 1,
+    "has_jump_path": 0,
+    "headings_total": 4,
+    "headings_informative": 4
+  },
+  "structure_ledger": {
+    "parallel_total": 1,
+    "parallel_consistent": 1,
+    "coherence_breaks": 0,
+    "sections_total": 3,
+    "sections_focused": 3
+  },
+  "layout_ledger": {
+    "first_screen_clean": 1,
+    "tables_compact": 1,
+    "breathing_rhythm": 1,
+    "visual_hierarchy": 1,
+    "visuals_total": 0,
+    "visuals_passed": 0
+  },
+  "wording_ledger": {
+    "bloated_examples": 0,
+    "syntax_traps": 1,
+    "jargon_total": 3,
+    "jargon_explained": 3
+  },
+  "readability": {
+    "E1": {
+      "lead_hit": 0.98,
+      "roadmap_preview": 0.9,
+      "heading_nav": 0.95
+    },
+    "E2": {
+      "r_uniform": 0.9,
+      "r_coherence": 0.95,
+      "r_one_job": 0.96
+    },
+    "E3": {
+      "r_wall": 0.0,
+      "s_anchor": 0.95,
+      "s_layout": 0.96,
+      "s_page": 1.0,
+      "f_left_edge": 0.95
+    },
+    "E4": {
+      "r_example_sub": 1.0,
+      "s_syntax": 0.85,
+      "r_term": 0.95
+    }
+  },
+  "defect_ledger": [
+    {
+      "span": "it is not unreasonable for the platform team to consider implementing stale-on-error caching in a future sprint",
+      "dimension": "E4",
+      "metric": "s_syntax",
+      "reason": "Double-negative bureaucratic hedge ('not unreasonable... to consider') obscures ownership and commitment"
+    }
+  ],
+  "executive_summary": {
+    "headline": "Sharp causal postmortem; tighten Action Item 2 ownership and remove hedged syntax",
+    "core_issues": [
+      "Preventive Action Item 2 uses a double-negative hedge ('not unreasonable... to consider') with no owner, deadline, or max stale window."
+    ],
+    "top_actions": [
+      "Assign a single owner, due date, and max stale-serve duration (e.g., 60s) to the stale-while-revalidate fallback item."
+    ],
+    "keep": [
+      "Opening 4-line summary states blast radius, root cause, rollout date, and 0.1% rollback trigger upfront.",
+      "Section 2 explicitly falsifies Redis/network failure using telemetry before blaming Postgres pool exhaustion."
+    ]
+  },
+  "prescriptions": [
+    {
+      "track": "expression",
+      "title": "Replace double-negative hedge in Action Item 2 with direct owner, deadline, and acceptance gate",
+      "where": "Section 3, Bullet 2",
+      "why": "Postmortem follow-ups without an owner and date routinely slip; direct active voice eliminates decoding drag.",
+      "before": [
+        "Regarding the secondary fallback mechanism for serving slightly stale promotional metadata during upstream database pool saturation events, it is not unreasonable for the platform team to consider implementing stale-on-error caching in a future sprint."
+      ],
+      "after": [
+        "Serve cached promo rules up to `60s` stale when Postgres pool utilization exceeds `85%` (**Owner: Devon Patel · Due: 2026-11-28 · Gate: fault-injection test keeps checkout failure rate < 0.05%**)."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+Purdue OWL：Sentence Fragments
+来源：https://owl.purdue.edu/owl/general_writing/mechanics/sentence_fragments.html
+核对时间：2026-11-02；本次成功读取原页面正文。此文件仅保留相关短引与摘要，不是整页副本。
+原文短引：“Fragments are incomplete sentences”。
+规则摘要：残句可能缺少主句、主语或主要动词。原文区分报刊为强调而采用的片段写法，与学术或其他更正式写作的要求；不能一概把所有体裁中的独立片段判成错误。
+适用范围：英文残句及报刊与正式写作的差异。不据此推出所有文学、口语省略都正确；具体用途仍按语境复核。

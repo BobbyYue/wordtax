@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WordTax 表达四维权重盲测实验设计、计算全过程与迭代方法论</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #f5f7f6; --surface: #ffffff; --soft: #eff4f1;
+      --border: #d2ddd6; --border-sub: #e3ebe6;
+      --ink: #17211e; --muted: #50605a;
+      --primary: #176246; --primary-soft: #e8f5ee;
+      --ok: #157347; --ok-bg: #ecf8f1; --ok-bd: #8cd0ad;
+      --warn: #9a5b13; --warn-bg: #fef7e8; --warn-bd: #e7c985;
+      --err: #bd2c27; --err-bg: #fef2f2; --err-bd: #efb4b1;
+      --blue: #1e5aa8; --blue-bg: #eef4fc; --blue-bd: #a9c7ee;
+    }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      font-size: 14px; line-height: 1.7; -webkit-font-smoothing: antialiased;
+    }
+    .shell { max-width: 1120px; margin: 0 auto; padding: 24px 20px 60px; }
+    .hero {
+      background: linear-gradient(135deg, #134b36 0%, #1c6a4d 100%);
+      color: #fff; border-radius: 16px; padding: 28px 30px; margin-bottom: 18px;
+    }
+    .hero-eyebrow {
+      display: inline-block; padding: 3px 10px; border-radius: 99px;
+      background: rgba(255,255,255,.16); font-size: 12px; font-weight: 600; margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: 24px; line-height: 1.3; }
+    .hero-lead { margin: 0 0 16px; font-size: 14.5px; color: rgba(255,255,255,.92); max-width: 880px; }
+    .hero-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 780px) { .hero-kpis { grid-template-columns: repeat(2, 1fr); } }
+    .hkpi { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; padding: 12px 14px; }
+    .hkpi-v { font-size: 20px; font-weight: 800; line-height: 1.25; }
+    .hkpi-l { font-size: 12px; color: rgba(255,255,255,.84); margin-top: 3px; }
+
+    .toc {
+      position: sticky; top: 10px; z-index: 20; background: rgba(255,255,255,.94);
+      backdrop-filter: blur(8px); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 14px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    }
+    .toc a {
+      text-decoration: none; color: var(--ink); font-size: 13px; font-weight: 600;
+      padding: 5px 11px; border-radius: 8px; background: var(--soft); transition: .15s;
+    }
+    .toc a:hover { background: var(--primary); color: #fff; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px 24px; margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 10px; font-size: 18px; color: #103a2a;
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .card h3 { margin: 18px 0 8px; font-size: 15px; color: #194f3b; }
+    .pill {
+      display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 11.5px; font-weight: 700;
+      background: var(--primary-soft); color: var(--primary);
+    }
+    .pill-warn { background: var(--warn-bg); color: var(--warn); }
+    .pill-err { background: var(--err-bg); color: var(--err); }
+    .pill-blue { background: var(--blue-bg); color: var(--blue); }
+
+    .callout { border-radius: 10px; padding: 12px 16px; margin: 12px 0; font-size: 13.5px; border-left: 4px solid var(--primary); background: var(--primary-soft); }
+    .callout-warn { border-left-color: var(--warn); background: var(--warn-bg); }
+    .callout-err { border-left-color: var(--err); background: var(--err-bg); }
+    .callout-blue { border-left-color: var(--blue); background: var(--blue-bg); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .box { background: var(--soft); border: 1px solid var(--border-sub); border-radius: 10px; padding: 14px 16px; }
+    .formula-box {
+      background: #13221d; color: #e8f5ee; border-radius: 10px; padding: 14px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px; line-height: 1.75; overflow-x: auto; margin: 10px 0;
+    }
+    .formula-box .hl { color: #7ae5b1; font-weight: 700; }
+    .formula-box .cm { color: #8da89d; }
+
+    .tbl-wrap { overflow-x: auto; margin: 10px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--border-sub); padding: 9px 10px; text-align: left; vertical-align: top; }
+    th { background: #f1f6f3; font-weight: 700; color: #16362b; }
+    .num { text-align: right !important; font-variant-numeric: tabular-nums; }
+    .bold { font-weight: 700; }
+    .muted { color: var(--muted); }
+    .ok { color: var(--ok); font-weight: 700; }
+    .err { color: var(--err); font-weight: 700; }
+    .warn { color: var(--warn); font-weight: 700; }
+
+    .svg-card { background: #fbfdfb; border: 1px solid var(--border-sub); border-radius: 10px; padding: 12px; margin: 12px 0; overflow-x: auto; }
+    svg text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+
+    .sim-panel { background: #f8fbf9; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-top: 12px; }
+    .sim-controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 14px; }
+    .sim-controls label { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .bar-row { margin: 8px 0; }
+    .bar-hd { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+    .bar-tr { height: 11px; background: #e2ece7; border-radius: 99px; overflow: hidden; }
+    .bar-fl { height: 100%; border-radius: 99px; transition: width .2s; }
+    ul { margin: 6px 0 10px; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code { background: #edf3ef; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+    .footer { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 24px; }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-eyebrow">WordTax v2.4.2 方法论专题 · 实验设计与统计复盘</div>
+    <h1>表达四维权重盲测实验：设计原理、计算全过程与迭代蓝图</h1>
+    <p class="hero-lead">
+      <strong>核心结论</strong>：直接拿自然历史文档做回归会因严重多重共线性（结构与文字相关性 0.905）算不出独立权重；通过「同底稿单维退化 + 位置平衡两两盲排 + 协变量条件 Logit 回归」，我们证实了<strong>版面与入口在真实人眼速读中高于文字</strong>（已温和落地为 <code>入口 28% / 结构 24% / 版面 28% / 文字 20%</code>），同时也精准复盘了第一轮实验「短文 + 零和单维对决 + L2 正则收缩」导致结构/文字归零的失真机理，并给出 v2 严格可识别迭代方案。
+    </p>
+    <div class="hero-kpis">
+      <div class="hkpi"><div class="hkpi-v">0.905 → 正交</div><div class="hkpi-l">单维退化打破四维共线性（操纵检出 r=0.992）</div></div>
+      <div class="hkpi"><div class="hkpi-v">96 + 12 场</div><div class="hkpi-l">跨模型位置平衡盲排（100% 互换一致）+ 人工盲排</div></div>
+      <div class="hkpi"><div class="hkpi-v">100% 弃选</div><div class="hkpi-l">纯文字墙（伤版面）在人眼 6/6、AI 对文字 16/16 全败</div></div>
+      <div class="hkpi"><div class="hkpi-v">28 / 24 / 28 / 20</div><div class="hkpi-l">v2.4.2 功能文档温和落地权重（保留 +25% 短板封顶）</div></div>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <span class="muted" style="font-size:12.5px;font-weight:700">快速跳转：</span>
+    <a href="#s1">1. 为什么必须做正交盲排</a>
+    <a href="#s2">2. 四步实验架构</a>
+    <a href="#s3">3. 数学模型与计算全过程</a>
+    <a href="#s4">4. 实证结果：AI vs 真人</a>
+    <a href="#s5">5. 踩坑复盘与交互演示器</a>
+    <a href="#s6">6. v2 迭代升级蓝图</a>
+  </nav>
+
+  <!-- SECTION 1 -->
+  <section id="s1" class="card">
+    <h2>一、问题起点：为什么自然历史文档无法直接回归出四维权重？ <span class="pill">设计原理</span></h2>
+    <p>WordTax 表达层（有效读懂率）包含 4 个维度：<strong>入口</strong>（开头结论 / 结构导览 / 目录跳读）、<strong>结构</strong>（格式统一 / 逻辑连贯 / 一节一事）、<strong>版面</strong>（无文字墙 / 视觉锚点 / 版面密度 / 图表实页）、<strong>文字</strong>（例子从属 / 文字纯度 / 术语易懂）。要检验「入口与版面的真实权重是否高于文字」，最直观的想法是拿历史评过的 19 份真实文档做回归，但这在统计上行不通。</p>
+
+    <div class="grid-2">
+      <div class="box">
+        <h3 style="margin-top:0">自然文档的致命问题：多重共线性</h3>
+        <p class="muted" style="margin-top:0">真实改稿时，作者通常会一次性把标题、结构、表格和措辞全部改好，导致 4 个维度在样本里「同涨同跌」：</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>维度相关性矩阵（19 份历史实稿）</th><th class="num">入口</th><th class="num">结构</th><th class="num">版面</th><th class="num">文字</th></tr></thead>
+            <tbody>
+              <tr><td class="bold">入口</td><td class="num">1.000</td><td class="num warn">0.848</td><td class="num">0.528</td><td class="num">0.696</td></tr>
+              <tr><td class="bold">结构</td><td class="num warn">0.848</td><td class="num">1.000</td><td class="num warn">0.781</td><td class="num err">0.905</td></tr>
+              <tr><td class="bold">版面</td><td class="num">0.528</td><td class="num warn">0.781</td><td class="num">1.000</td><td class="num err">0.834</td></tr>
+              <tr><td class="bold">文字</td><td class="num">0.696</td><td class="num err">0.905</td><td class="num err">0.834</td><td class="num">1.000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted" style="margin:6px 0 0;font-size:12.5px">方差膨胀因子 VIF 高达 8–12：好比 4 个评委永远同时举手、同时放手，数学上无法分辨到底是谁决定了读者偏好。</p>
+      </div>
+      <div class="box">
+        <h3 style="margin-top:0">破局核心：控制变量单维退化（Orthogonal Knockout）</h3>
+        <p style="margin-top:0">把「观察性数据」改成「受控对照实验」——锁定内容事实 100% 相同，强行让 4 个维度彼此独立变化：</p>
+        <ul>
+          <li><strong>锁定内容变量</strong>：取 4 篇真实高分业务文档（经营分析、技术架构、行业研报、工具手册），每篇复制 4 份，<strong>数字、结论、证据一字不差</strong>，彻底剥离「内容分」干扰。</li>
+          <li><strong>每次只破坏 1 个维度</strong>：只伤入口 / 只伤结构 / 只伤版面 / 只伤文字，另外 3 维保持高分原貌。</li>
+          <li><strong>两两强制二选一</strong>：让完全不知晓 WordTax 和研究假设的盲读者在「伤 A vs 伤 B」之间二选一，直接暴露“哪种缺陷更让读者弃读”。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section id="s2" class="card">
+    <h2>二、实验总体架构：4 步零泄密流水线 <span class="pill pill-blue">工程闭环</span></h2>
+
+    <div class="svg-card">
+      <svg viewBox="0 0 1020 210" width="100%" height="auto" role="img" aria-label="四步盲排实验流水线">
+        <defs>
+          <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,1 L9,5 L0,9 z" fill="#176246"/>
+          </marker>
+        </defs>
+        <rect x="8" y="20" width="225" height="170" rx="12" fill="#ecf8f1" stroke="#8cd0ad" stroke-width="1.5"/>
+        <text x="22" y="45" font-size="13.5" font-weight="700" fill="#124d37">Step 1 · 真实底稿单维构造</text>
+        <text x="22" y="68" font-size="12" fill="#32473f">• 4 篇真实业务实稿（跨 4 体裁）</text>
+        <text x="22" y="88" font-size="12" fill="#32473f">• 每篇生成 4 个单维退化变体</text>
+        <text x="22" y="108" font-size="12" fill="#32473f">• 静态扫描核验零串扰：</text>
+        <text x="22" y="126" font-size="11.5" fill="#157347" font-weight="700">  12 个非版面稿文字墙率 = 0%</text>
+        <text x="22" y="144" font-size="11.5" fill="#bd2c27" font-weight="700">  4 个伤版面稿文字墙率 = 100%</text>
+        <text x="22" y="172" font-size="11" fill="#50605a">输出：16 份正交变体 Markdown</text>
+
+        <line x1="233" y1="105" x2="263" y2="105" stroke="#176246" stroke-width="2" marker-end="url(#arw)"/>
+
+        <rect x="268" y="20" width="225" height="170" rx="12" fill="#eef4fc" stroke="#a9c7ee" stroke-width="1.5"/>
+        <text x="282" y="45" font-size="13.5" font-weight="700" fill="#1e5aa8">Step 2 · 独立盲态操纵检验</text>
+        <text x="282" y="68" font-size="12" fill="#32473f">• 16 篇彻底打乱匿名编号 S01–S16</text>
+        <text x="282" y="88" font-size="12" fill="#32473f">• Flash + Pro 双路独立打四维分</text>
+        <text x="282" y="108" font-size="12" fill="#32473f">• 跨模型一致性 r = 0.9916</text>
+        <text x="282" y="128" font-size="11.5" fill="#1e5aa8" font-weight="700">• 得到每篇实测四维向量 E_i</text>
+        <text x="282" y="148" font-size="11.5" fill="#50605a">• 消除“下手轻重不同”量纲偏差</text>
+        <text x="282" y="172" font-size="11" fill="#50605a">输出：16 × 4 协变量矩阵</text>
+
+        <line x1="493" y1="105" x2="523" y2="105" stroke="#176246" stroke-width="2" marker-end="url(#arw)"/>
+
+        <rect x="528" y="20" width="225" height="170" rx="12" fill="#fef7e8" stroke="#e7c985" stroke-width="1.5"/>
+        <text x="542" y="45" font-size="13.5" font-weight="700" fill="#9a5b13">Step 3 · 位置平衡两两盲排</text>
+        <text x="542" y="68" font-size="12" fill="#32473f">• 每篇 C(4,2)=6 对 × 正反互换 = 12 场</text>
+        <text x="542" y="88" font-size="12" fill="#32473f">• AI：4 篇 × 12 × 2 模型 = 96 场</text>
+        <text x="542" y="108" font-size="12" fill="#32473f">• 真人：离线盲排台 12 场快测</text>
+        <text x="542" y="128" font-size="11.5" fill="#9a5b13" font-weight="700">• 全程隐去维度名与研究假设</text>
+        <text x="542" y="148" font-size="11.5" fill="#157347">• AB/BA 互换一致率 48/48 = 100%</text>
+        <text x="542" y="172" font-size="11" fill="#50605a">输出：强制二选一 + 强度(1–3)</text>
+
+        <line x1="753" y1="105" x2="783" y2="105" stroke="#176246" stroke-width="2" marker-end="url(#arw)"/>
+
+        <rect x="788" y="20" width="224" height="170" rx="12" fill="#f3f0fb" stroke="#c3b4e8" stroke-width="1.5"/>
+        <text x="802" y="45" font-size="13.5" font-weight="700" fill="#4f3596">Step 4 · 回归拟合与统计检验</text>
+        <text x="802" y="68" font-size="12" fill="#32473f">• 协变量 Bradley-Terry 最大似然</text>
+        <text x="802" y="88" font-size="12" fill="#32473f">• 似然比检验 LRT vs 25/25/25/25</text>
+        <text x="802" y="108" font-size="12" fill="#32473f">• Wald 对比检验（入口/版面 vs 文字）</text>
+        <text x="802" y="128" font-size="12" fill="#32473f">• 24 聚类 Bootstrap 95% 置信区间</text>
+        <text x="802" y="148" font-size="11.5" fill="#4f3596" font-weight="700">• 对比 AI vs 真人 + 敏感度诊断</text>
+        <text x="802" y="172" font-size="11" fill="#50605a">输出：权重决策与迭代清单</text>
+      </svg>
+    </div>
+
+    <h3>操纵检验实测矩阵：验证 4 个维度确实被独立拆开</h3>
+    <p class="muted" style="margin-top:0">两路完全隔离的测量员（Flash 与 Pro）在匿名编号 <code>S01–S16</code> 下独立打分，64 项打分的跨模型相关系数高达 <strong>0.9916</strong>（平均绝对差仅 <code>0.034</code>），均分矩阵呈高度清晰的「对角塌陷」：</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>退化条件（各含 4 篇真实底稿）</th><th class="num">实测「入口」</th><th class="num">实测「结构」</th><th class="num">实测「版面」</th><th class="num">实测「文字」</th><th>具体退化手法</th></tr></thead>
+        <tbody>
+          <tr><td class="bold">只伤入口</td><td class="num err">0.075</td><td class="num">0.826</td><td class="num">0.968</td><td class="num">0.959</td><td>结论埋至文末「小结」、删除导览跳读、标题泛化为“背景/明细/其他”</td></tr>
+          <tr><td class="bold">只伤结构</td><td class="num">0.848</td><td class="num err">0.126</td><td class="num">0.937</td><td class="num">0.936</td><td>混用列表/问答/散文格式、跨节打补丁、一节塞入无关话题</td></tr>
+          <tr><td class="bold">只伤版面</td><td class="num">0.872</td><td class="num">0.830</td><td class="num err">0.069</td><td class="num">0.950</td><td>删除表格/分点/加粗，揉成 350–500 字密排纯文字墙（静态文字墙率 100%）</td></tr>
+          <tr><td class="bold">只伤文字</td><td class="num">0.968</td><td class="num">0.946</td><td class="num">0.956</td><td class="num err">0.188</td><td>加入官僚防御套话、未解释内部缩写/英文黑话、喧宾夺主的长比喻</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section id="s3" class="card">
+    <h2>三、数学建模与计算全过程（可完全复现） <span class="pill">核心算法</span></h2>
+
+    <h3>Step A · 效用函数与协变量 Bradley-Terry（条件 Logit）模型</h3>
+    <p>对第 <i>m</i> 场盲排对决（左篇 <i>A</i> 对右篇 <i>B</i>），设文档的真实阅读体验效用为四个表达维度的线性加权：<code>U(X) = Σ β<sub>k</sub> · E<sub>k</sub>(X)</code>（<i>k</i> = 1..4）。因为两篇内容分完全相同，内容项在相减时精确抵消，读者选择 <i>A</i> 优于 <i>B</i> 的概率由四维实测分差 <code>ΔE<sub>mk</sub> = E<sub>k</sub>(A<sub>m</sub>) − E<sub>k</sub>(B<sub>m</sub>)</code> 决定：</p>
+    <div class="formula-box">
+<span class="hl">P(A ≻ B | ΔE_m) = σ(η_m) = 1 / (1 + exp(−η_m))</span>,    其中  η_m = β_入口·ΔE_m1 + β_结构·ΔE_m2 + β_版面·ΔE_m3 + β_文字·ΔE_m4
+
+<span class="cm"># 为什么必须带入 ΔE 而不是直接比胜率？</span>
+<span class="cm"># 上表实测中，「伤版面」降幅约 −0.89，而「伤文字」降幅约 −0.77；</span>
+<span class="cm"># 代入精确分差 ΔE 后，β_k 表示「该维度每变化 1 个单位带来的对数胜率增益」，自动消除了构造下手轻重的偏差。</span>
+    </div>
+
+    <h3>Step B · 对数似然、Newton-Raphson 求解与权重归一化</h3>
+    <p>记 <code>y<sub>m</sub> ∈ {1, 0}</code>（选左篇 <i>A</i> 为 1，选右篇 <i>B</i> 为 0），观察权重 <code>s<sub>m</sub> = 1</code>（二元模型）或 <code>s<sub>m</sub> ∈ {1, 2, 3}</code>（强度加权模型），最大化对数似然函数 <code>ℓ(β)</code>：</p>
+    <div class="formula-box">
+<span class="hl">ℓ(β) = Σ_m s_m · [ y_m · ln(p_m) + (1 − y_m) · ln(1 − p_m) ]</span>
+
+梯度向量： g_i = ∂ℓ/∂β_i = Σ_m s_m · (y_m − p_m) · ΔE_mi
+海森矩阵： H_ij = ∂²ℓ/(∂β_i ∂β_j) = −Σ_m s_m · p_m(1 − p_m) · ΔE_mi · ΔE_mj
+
+<span class="cm"># Newton-Raphson 迭代直至步长 &lt; 1e-9：</span>
+β^(t+1) = β^(t) + (−H)^(−1) · g
+
+<span class="cm"># 最终标准化为和为 100% 的表达四维权重：</span>
+<span class="hl">w_k = β_k / (β_1 + β_2 + β_3 + β_4)</span>
+    </div>
+
+    <h3>Step C · 三类统计显著性检验</h3>
+    <div class="grid-3">
+      <div class="box">
+        <div class="bold">1. 似然比检验（LRT vs 25% 等权）</div>
+        <p style="font-size:12.5px;margin:6px 0 0">同时拟合无约束模型（4 个独立 β<sub>k</sub>，对数似然 ℓ<sub>full</sub>）与等权零假设模型（约束 β<sub>1</sub>=β<sub>2</sub>=β<sub>3</sub>=β<sub>4</sub>=β<sub>0</sub>，对数似然 ℓ<sub>0</sub>），计算 <code>G² = 2(ℓ<sub>full</sub> − ℓ<sub>0</sub>) ~ χ²(df=3)</code>，直接回答「是否显著偏离 25/25/25/25」。</p>
+      </div>
+      <div class="box">
+        <div class="bold">2. 配对 Wald 对比检验</div>
+        <p style="font-size:12.5px;margin:6px 0 0">由 Fisher 信息逆矩阵 <code>Σ = (−H)⁻¹</code> 取出协方差，检验任意两维之差（如版面 vs 文字）：<code>z = (β<sub>i</sub> − β<sub>j</sub>) / √(Σ<sub>ii</sub> + Σ<sub>jj</sub> − 2Σ<sub>ij</sub>)</code>，计算单侧与双侧 <i>p</i> 值。</p>
+      </div>
+      <div class="box">
+        <div class="bold">3. 聚类自助法（Cluster Bootstrap）</div>
+        <p style="font-size:12.5px;margin:6px 0 0">因为同一文档的同一对变体做了 AB/BA 互换及双模型复测，观测之间存在组内相关。按 24 个独立「文档×无序对」聚类有放回重抽 2,000 次，得到不虚夸样本量的保守 95% 置信区间。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section id="s4" class="card">
+    <h2>四、实证结果全景：AI 96 场盲排 vs 你的真实人眼 12 场盲排 <span class="pill">实证数据</span></h2>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>数据来源 / 模型</th>
+            <th class="num">入口</th>
+            <th class="num">结构</th>
+            <th class="num">版面</th>
+            <th class="num">文字</th>
+            <th>关键检验与观察</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="bold">AI 96 场 · 原始弃选率（越低越不痛）</td>
+            <td class="num">33.3% (16/48)</td>
+            <td class="num">50.0% (24/48)</td>
+            <td class="num err">87.5% (42/48)</td>
+            <td class="num">29.2% (14/48)</td>
+            <td>伤版面 vs 伤文字 <strong>16/16 全败</strong>；伤入口 vs 伤文字 8/16 平手</td>
+          </tr>
+          <tr>
+            <td class="bold">AI 96 场 · 二元条件 Logit</td>
+            <td class="num">19.6%</td>
+            <td class="num">24.1%</td>
+            <td class="num ok">31.8%</td>
+            <td class="num">24.5%</td>
+            <td>LRT χ²(3) = 16.04, <i>p</i> = 0.0011（拒绝等权）；版面 &gt; 入口 <i>p</i> = 0.0003</td>
+          </tr>
+          <tr>
+            <td class="bold">AI 96 场 · 强度加权 Logit</td>
+            <td class="num">18.0%</td>
+            <td class="num">24.9%</td>
+            <td class="num ok">33.9%</td>
+            <td class="num">23.3%</td>
+            <td>LRT χ²(3) = 38.88, <i>p</i> &lt; 0.0001；<strong>版面 &gt; 文字单侧 <i>p</i> = 0.0266 显著</strong></td>
+          </tr>
+          <tr>
+            <td class="bold">AI 子组拆解：Flash vs Pro</td>
+            <td class="num">Pro 20.7%</td>
+            <td class="num">Pro 27.7%</td>
+            <td class="num">Flash 100% / Pro 25.7%</td>
+            <td class="num">Pro 25.9%</td>
+            <td>Flash 24/24 零容忍文字墙；Pro 抗文字墙极强（<i>p</i> = 0.129 近等权）</td>
+          </tr>
+          <tr style="background:#ecf8f1">
+            <td class="bold">你的真实人眼 12 场 · 原始弃选率（累计痛感）</td>
+            <td class="num warn">66.7% (7分)</td>
+            <td class="num">16.7% (1分)</td>
+            <td class="num err">100.0% (14分)</td>
+            <td class="num">16.7% (1分)</td>
+            <td><strong>人眼排序：版面 &gt; 入口 &gt;&gt; 结构 = 文字</strong>；伤入口对结构/文字 <strong>4/4 全败</strong></td>
+          </tr>
+          <tr style="background:#eef4fc">
+            <td class="bold">v2.4.2 最终落地权重（功能文档默认）</td>
+            <td class="num ok">28%</td>
+            <td class="num bold">24%</td>
+            <td class="num ok">28%</td>
+            <td class="num bold">20%</td>
+            <td>综合 AI + 人眼定性共识做温和非对称调整，且保留 <code>+25%</code> 短板宽容带封顶兜底</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>AI 与人眼的最大分歧：为什么 AI 轻视了「入口」？</h3>
+    <ul>
+      <li><strong>生理视觉机制差异</strong>：大模型一次吞入整篇 800 字上下文，把结论放在第 4 段对它几乎零翻页成本（所以 630 字工具手册里 AI 对伤入口弃选率是 0%）；但<strong>真实人眼按从上往下扫读</strong>，在你的 12 组盲排里，只要结论埋在末尾，面对「伤结构」和「伤文字」全部被弃选（4/4）。</li>
+      <li><strong>业务体裁差异</strong>：即便在 AI 96 场里，一到<strong>经营数据分析（决策汇报 D1）</strong>，伤入口弃选率立刻飙到 <strong>83%</strong>（远超文字的 17%）；而在<strong>操作手册（D4）</strong>里则是结构（83%）和版面（83%）并列第一。</li>
+    </ul>
+  </section>
+
+  <!-- SECTION 5 -->
+  <section id="s5" class="card">
+    <h2>五、深度复盘：为什么第一轮人眼实时拟合会算出离谱的「31 / 0 / 69 / 0」？ <span class="pill pill-err">关键踩坑与交互演示</span></h2>
+
+    <div class="callout callout-err">
+      <strong>复盘核心结论</strong>：你的 12 组人工投票本身高度一致、毫无问题；失真来自两个叠加错误——<strong>① 实验材料偏短且结构破坏偏轻</strong>（800 字内靠表格和标题仍可速拼主线），以及 <strong>② 零和单维对决 + L2 正则向 0 收缩导致的数学识别崩溃</strong>。
+    </div>
+
+    <div class="grid-2">
+      <div class="box">
+        <h3 style="margin-top:0">坑 1：零和设计导致「平移不可识别」</h3>
+        <p style="font-size:13px;margin:0">每场对决都是「左篇少 1 维 vs 右篇少另 1 维」，因此四维分差之和几乎恒为 0：</p>
+        <div class="formula-box" style="font-size:12px">
+ΔE_1 + ΔE_2 + ΔE_3 + ΔE_4 ≈ 0
+
+⇒ 把全部系数同时加一个常数 c：
+   Σ(β_k + c)·ΔE_k = Σβ_k·ΔE_k + c·(ΣΔE_k) ≈ Σβ_k·ΔE_k
+<span class="cm"># 似然函数对整体平移 c 几乎不敏感！</span>
+        </div>
+        <p style="font-size:12.5px;margin:0" class="muted">浏览器拟合器为了防完全分离加了 L2 惩罚 <code>−λ·Σβ_k²</code>。L2 惩罚会把 4 个系数强行以 <strong>0 为中心对称摆放</strong>（均值≈0），导致排后两位的「结构（−1.42）」和「文字（−1.26）」掉进负数区，随后又被 <code>max(0, β)</code> 粗暴砍成 <strong>0.0%</strong>！</p>
+      </div>
+      <div class="box">
+        <h3 style="margin-top:0">坑 2：样本篇幅与退化强度边界</h3>
+        <ul style="font-size:13px">
+          <li><strong>篇幅仅 ~800 字（1.5 屏）</strong>：短文里调换段落顺序（「伤结构」）在有开头结论与表格护航时，人眼仍能 10 秒看懂，实际感受更像「轻微不便」而非「逻辑迷路」。</li>
+          <li><strong>文字退化可被扫读绕过</strong>：「伤文字」虽然有官僚套话与长比喻，但因为保留了加粗和表格，人眼只扫加粗关键词就跳过了废话。</li>
+          <li><strong>纯单维对决无法校准绝对比例</strong>：12 组快测对 4 个参数且存在 6/6 完全分离，仅能确定<strong>相对名次</strong>（版面 &gt; 入口 &gt;&gt; 结构 ≈ 文字），无法稳定估计绝对百分比。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Interactive Demonstrator -->
+    <div class="sim-panel">
+      <h3 style="margin:0 0 6px">交互诊断器：拖动 L2 正则强度 λ，亲眼看你的 12 组投票如何被正则扭曲</h3>
+      <p class="muted" style="margin:0 0 12px;font-size:12.5px">基于你真实导出的 12 组盲排数据实时计算：当 λ 增大时，无锚点零和矩阵会如何把「结构」「文字」压成负系数并截断为 0%；同时对照「纯非负约束 / 加入假想完好锚点对比」的稳健修复效果。</p>
+      <div class="sim-controls">
+        <label>L2 正则强度 λ：<input id="sim-ridge" type="range" min="0.001" max="0.500" step="0.001" value="0.050"><span id="sim-ridge-val" class="bold" style="min-width:46px">0.050</span></label>
+        <label><input id="sim-anchor" type="checkbox"> 模拟加入「完好原稿 vs 单维退化」锚点（打破 ΣΔE ≈ 0 零和约束）</label>
+        <label><input id="sim-str" type="checkbox"> 启用强度加权 (1/2/3)</label>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="bold" style="font-size:13px;margin-bottom:6px">原始系数 β（注意负值如何出现）</div>
+          <div id="sim-betas" class="tbl-wrap"></div>
+        </div>
+        <div>
+          <div class="bold" style="font-size:13px;margin-bottom:6px">归一化权重（%）</div>
+          <div id="sim-bars"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6 -->
+  <section id="s6" class="card">
+    <h2>六、v2 迭代蓝图：如果要做下一轮严谨人工校准，怎么升级实验？ <span class="pill pill-warn">可落地路线图</span></h2>
+    <p>若后续希望用真实团队众包数据进一步精细化权重（例如区分「决策汇报」与「操作手册」两套表达权重），v2 实验只需做 <strong>4 项定点升级</strong>即可彻底根治 v1 的全部缺陷：</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:18%">升级维度</th><th style="width:36%">v1（本轮）的局限</th><th style="width:46%">v2 迭代升级方案</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="bold">1. 打破零和识别漏洞</td>
+            <td>全是「单维 vs 单维」对决（<code>ΣΔE ≈ 0</code>），系数可任意平移，L2 正则会把弱项压成 0%</td>
+            <td><strong>混入 30% 锚点题</strong>：①「完好原稿 vs 单维退化」（<code>ΣΔE ≈ +0.85</code>）；②「单维重度退化 vs 双维中度退化」（如版面降 0.70 vs 结构与文字各降 0.35），直接锁死绝对比例与标尺。</td>
+          </tr>
+          <tr>
+            <td class="bold">2. 修复统计求解器</td>
+            <td>无约束 L2 正则 + 事后 <code>max(0, β)</code> 截断</td>
+            <td>改用 <strong>Firth 偏置修正 / 单纯形非负约束 MLE</strong>（强制 <code>β<sub>k</sub> ≥ 0</code> 且以「完好原稿效用差」定标），或以<strong>先验中心为等权均值</strong>的惩罚 <code>−λ·Σ(β<sub>k</sub> − β̄)²</code>（只防发散、绝不往 0 拉偏！）。</td>
+          </tr>
+          <tr>
+            <td class="bold">3. 升级样本真实度</td>
+            <td>单篇 630–1,190 字（1.5 屏），短文掩盖了「结构混乱」和「长文无入口」的真实痛感</td>
+            <td>采用 <strong>2,500–4,000 字</strong>真实长业务文档（4–6 屏）；「伤结构」升级为真正的<strong>逻辑因果倒置 + 跨章指标失联 + 多主题混写</strong>；加测<strong>限时 90 秒速答正确率</strong>（客观行为指标交叉验证主观偏好）。</td>
+          </tr>
+          <tr>
+            <td class="bold">4. 样本量与多人众包</td>
+            <td>单人 12 组快测（仅够排相对名次，95% 置信区间极宽）</td>
+            <td>按效应量 <code>Δw = 8pp</code>、检验效能 80% 估算：需 <strong>6–10 位真实业务/研发同事 × 每人 18–24 组 = 150–200 场人工盲排</strong>（每人耗时 4–5 分钟），汇总 JSON 跑混合效应 Logit（含评审员随机截距）。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>当前阶段最务实的工程状态（WordTax v2.4.2 历史记录）</strong>：无需等待大规模众包即可先收获红利——线上功能文档默认权重已温和调整为 <strong><code>入口 28% / 结构 24% / 版面 28% / 文字 20%</code></strong>（实测 16 份历史报告仅 5 份初评小幅波动 ±1 分、全部终版零变动、150 项单测全绿）；当任意单维真的崩盘时，已标定的 <strong><code>+25%</code> 短板宽容带封顶 + 1.5 次方弃读曲线</strong>会自动接管拦截。待未来收集齐 150+ 场多人长文档盲排 JSON 后，可一键复用本套方法论进入 v2 精校准。
+    </div>
+    <div class="callout" style="margin-top:12px;border-left:4px solid #0f766e">
+      <strong>v3.3.0 延续状态说明（2026-12-17）</strong>：本实验确立的「4 步零泄密盲测流水线 + 镜像去序偏 + Flash/Pro 双盲信度核验」已成为 WordTax 后续全部核心参数标定的标准范式；<code>28 / 24 / 28 / 20</code> 四维权重继续沿用，而旧版 <code>+25% 短板封顶 + 1.5 次方弃读曲线</code> 已在 <code>v3.1–v3.3</code> 升级为<strong>「两层因果分解动态柯布-道格拉斯读懂率 + 三因子统一内容公式（信噪比 λ=1.5 经 16 篇样本外双盲 R²=+0.9946，越界权重 w_over=1.8 经 20 篇+8 对双盲 R²=+0.9475）」</strong>。完整最新架构请见同目录 <code>wordtax_math_principles.html</code> 与 <code>wordtax_guide.html</code>。
+    </div>
+  </section>
+
+  <div class="footer">WordTax v2.4.2 历史标定归档（已标注 v3.3.0 延续状态） · 表达四维权重盲排实验设计、计算全过程与迭代方法论</div>
+</div>
+
+<script>
+const HUMAN_OBS = [
+  { id: 'H01', doc: 'D1', y: 1, s: 3, dx: [ 0.096,  0.116,  0.887, -0.762] },
+  { id: 'H02', doc: 'D1', y: 0, s: 1, dx: [-0.893, -0.120,  0.012,  0.771] },
+  { id: 'H03', doc: 'D2', y: 1, s: 2, dx: [ 0.096,  0.116,  0.887, -0.762] },
+  { id: 'H04', doc: 'D1', y: 1, s: 3, dx: [ 0.773, -0.700, -0.031, -0.023] },
+  { id: 'H05', doc: 'D3', y: 0, s: 1, dx: [ 0.120,  0.820,  0.019, -0.748] },
+  { id: 'H06', doc: 'D4', y: 1, s: 1, dx: [ 0.120,  0.820,  0.019, -0.748] },
+  { id: 'H07', doc: 'D4', y: 1, s: 2, dx: [-0.024, -0.704,  0.868, -0.014] },
+  { id: 'H08', doc: 'D4', y: 1, s: 1, dx: [ 0.773, -0.700, -0.031, -0.023] },
+  { id: 'H09', doc: 'D3', y: 1, s: 1, dx: [-0.797, -0.004,  0.899,  0.009] },
+  { id: 'H10', doc: 'D3', y: 0, s: 2, dx: [-0.893, -0.120,  0.012,  0.771] },
+  { id: 'H11', doc: 'D2', y: 1, s: 3, dx: [-0.797, -0.004,  0.899,  0.009] },
+  { id: 'H12', doc: 'D2', y: 1, s: 3, dx: [-0.024, -0.704,  0.868, -0.014] },
+];
+
+// Hypothetical clean-base anchor pairs (Clean Base 0.96 all-round beats each degraded variant, breaking sum(dx)=0)
+const ANCHOR_OBS = [
+  { id: 'A1', y: 1, s: 2, dx: [ 0.88,  0.13,  0.00,  0.00] },
+  { id: 'A2', y: 1, s: 1, dx: [ 0.11,  0.83,  0.02,  0.02] },
+  { id: 'A3', y: 1, s: 3, dx: [ 0.09,  0.13,  0.89,  0.01] },
+  { id: 'A4', y: 1, s: 1, dx: [ 0.00,  0.01,  0.00,  0.77] },
+];
+
+const NAMES = ['入口', '结构', '版面', '文字'];
+const COLORS = ['#176246', '#1e5aa8', '#c05621', '#6b46c1'];
+
+function matInv(A) {
+  const n = A.length;
+  const M = A.map((row, i) => [...row, ...Array.from({length: n}, (_, j) => i === j ? 1 : 0)]);
+  for (let col = 0; col < n; col++) {
+    let piv = col;
+    for (let r = col + 1; r < n; r++) if (Math.abs(M[r][col]) > Math.abs(M[piv][col])) piv = r;
+    [M[col], M[piv]] = [M[piv], M[col]];
+    const div = M[col][col] || 1e-12;
+    M[col] = M[col].map(x => x / div);
+    for (let r = 0; r < n; r++) {
+      if (r === col) continue;
+      const fac = M[r][col];
+      for (let j = 0; j < 2 * n; j++) M[r][j] -= fac * M[col][j];
+    }
+  }
+  return M.map(row => row.slice(n));
+}
+
+function fit(obs, ridge, useStr) {
+  let beta = [1, 1, 1, 1];
+  for (let it = 0; it < 50; it++) {
+    const g = beta.map(b => -ridge * b);
+    const H = Array.from({length: 4}, (_, i) => Array.from({length: 4}, (_, j) => i === j ? -ridge : 0));
+    for (const o of obs) {
+      const w = useStr ? o.s : 1;
+      const eta = Math.max(-25, Math.min(25, beta.reduce((acc, b, i) => acc + b * o.dx[i], 0)));
+      const p = 1 / (1 + Math.exp(-eta));
+      const diff = w * (o.y - p), pq = w * p * (1 - p);
+      for (let i = 0; i < 4; i++) {
+        g[i] += diff * o.dx[i];
+        for (let j = 0; j < 4; j++) H[i][j] -= pq * o.dx[i] * o.dx[j];
+      }
+    }
+    const cov = matInv(H.map(r => r.map(x => -x)));
+    const step = cov.map(row => row.reduce((acc, v, j) => acc + v * g[j], 0));
+    beta = beta.map((b, i) => b + step[i]);
+    if (Math.max(...step.map(Math.abs)) < 1e-8) break;
+  }
+  const pos = beta.map(b => Math.max(0, b));
+  const sp = pos.reduce((a, b) => a + b, 0) || 1;
+  return { beta, weights: pos.map(x => x / sp) };
+}
+
+function updateSim() {
+  const ridge = parseFloat(document.getElementById('sim-ridge').value);
+  const addAnchor = document.getElementById('sim-anchor').checked;
+  const useStr = document.getElementById('sim-str').checked;
+  document.getElementById('sim-ridge-val').textContent = ridge.toFixed(3);
+  const obs = addAnchor ? [...HUMAN_OBS, ...ANCHOR_OBS] : HUMAN_OBS;
+  const res = fit(obs, ridge, useStr);
+
+  document.getElementById('sim-betas').innerHTML = `
+    <table>
+      <thead><tr><th>维度</th><th class="num">原始 β</th><th class="num">截断后权重</th><th>状态</th></tr></thead>
+      <tbody>
+        ${NAMES.map((n, i) => {
+          const b = res.beta[i];
+          const neg = b < 0;
+          return `<tr>
+            <td class="bold">${n}</td>
+            <td class="num ${neg ? 'err' : 'ok'}">${b >= 0 ? '+' : ''}${b.toFixed(2)}</td>
+            <td class="num bold">${(res.weights[i] * 100).toFixed(1)}%</td>
+            <td>${neg ? '<span class="err">被 L2 拉负截零</span>' : '<span class="ok">正常正系数</span>'}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  `;
+  document.getElementById('sim-bars').innerHTML = NAMES.map((n, i) => `
+    <div class="bar-row">
+      <div class="bar-hd"><span>${n}</span><span>${(res.weights[i] * 100).toFixed(1)}%</span></div>
+      <div class="bar-tr"><div class="bar-fl" style="width:${(res.weights[i] * 100).toFixed(1)}%;background:${COLORS[i]}"></div></div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('sim-ridge').addEventListener('input', updateSim);
+document.getElementById('sim-anchor').addEventListener('change', updateSim);
+document.getElementById('sim-str').addEventListener('change', updateSim);
+updateSim();
+</script>
+</body>
+</html>

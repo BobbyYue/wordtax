@@ -1,0 +1,170 @@
+{
+  "block_9pt": {
+    "tiers": [
+      {
+        "target_pct": 0.0,
+        "actual_avg_pct": 0.0,
+        "n": 9,
+        "q1": 0.3333,
+        "q2": 0.0,
+        "q3": 0.0,
+        "est_avg": 8.0,
+        "conciseness_avg": 8.56
+      },
+      {
+        "target_pct": 10.0,
+        "actual_avg_pct": 9.8,
+        "n": 9,
+        "q1": 1.0,
+        "q2": 0.2222,
+        "q3": 0.0,
+        "est_avg": 14.0,
+        "conciseness_avg": 7.22
+      },
+      {
+        "target_pct": 12.0,
+        "actual_avg_pct": 11.7,
+        "n": 9,
+        "q1": 1.0,
+        "q2": 0.5556,
+        "q3": 0.4444,
+        "est_avg": 17.2,
+        "conciseness_avg": 6.56
+      },
+      {
+        "target_pct": 15.0,
+        "actual_avg_pct": 14.9,
+        "n": 9,
+        "q1": 1.0,
+        "q2": 1.0,
+        "q3": 0.5556,
+        "est_avg": 18.6,
+        "conciseness_avg": 6.22
+      },
+      {
+        "target_pct": 18.0,
+        "actual_avg_pct": 17.7,
+        "n": 9,
+        "q1": 1.0,
+        "q2": 1.0,
+        "q3": 1.0,
+        "est_avg": 21.9,
+        "conciseness_avg": 5.56
+      },
+      {
+        "target_pct": 20.0,
+        "actual_avg_pct": 19.9,
+        "n": 9,
+        "q1": 1.0,
+        "q2": 1.0,
+        "q3": 1.0,
+        "est_avg": 25.3,
+        "conciseness_avg": 5.33
+      },
+      {
+        "target_pct": 30.0,
+        "actual_avg_pct": 29.7,
+        "n": 9,
+        "q1": 1.0,
+        "q2": 1.0,
+        "q3": 1.0,
+        "est_avg": 33.7,
+        "conciseness_avg": 4.67
+      },
+      {
+        "target_pct": 40.0,
+        "actual_avg_pct": 39.7,
+        "n": 9,
+        "q1": 1.0,
+        "q2": 1.0,
+        "q3": 1.0,
+        "est_avg": 42.1,
+        "conciseness_avg": 4.0
+      },
+      {
+        "target_pct": 55.0,
+        "actual_avg_pct": 54.9,
+        "n": 9,
+        "q1": 1.0,
+        "q2": 1.0,
+        "q3": 1.0,
+        "est_avg": 57.9,
+        "conciseness_avg": 3.22
+      }
+    ],
+    "crossovers": {
+      "q1": 2.4,
+      "q2": 11.3,
+      "q3": 13.3
+    }
+  },
+  "diffuse_6pt": {
+    "tiers": [
+      {
+        "target_pct": 0.0,
+        "actual_avg_pct": 0.0,
+        "n": 9,
+        "q1": 0.3333,
+        "q2": 0.0,
+        "q3": 0.0,
+        "est_avg": 8.0,
+        "conciseness_avg": 8.56
+      },
+      {
+        "target_pct": 10.0,
+        "actual_avg_pct": 10.2,
+        "n": 9,
+        "q1": 1.0,
+        "q2": 0.4444,
+        "q3": 0.2222,
+        "est_avg": 18.4,
+        "conciseness_avg": 6.11
+      },
+      {
+        "target_pct": 18.0,
+        "actual_avg_pct": 18.5,
+        "n": 9,
+        "q1": 1.0,
+        "q2": 1.0,
+        "q3": 1.0,
+        "est_avg": 29.4,
+        "conciseness_avg": 4.78
+      },
+      {
+        "target_pct": 26.0,
+        "actual_avg_pct": 26.2,
+        "n": 9,
+        "q1": 1.0,
+        "q2": 1.0,
+        "q3": 1.0,
+        "est_avg": 36.2,
+        "conciseness_avg": 4.44
+      },
+      {
+        "target_pct": 35.0,
+        "actual_avg_pct": 35.1,
+        "n": 9,
+        "q1": 1.0,
+        "q2": 1.0,
+        "q3": 1.0,
+        "est_avg": 39.7,
+        "conciseness_avg": 4.0
+      },
+      {
+        "target_pct": 45.0,
+        "actual_avg_pct": 43.8,
+        "n": 9,
+        "q1": 1.0,
+        "q2": 1.0,
+        "q3": 1.0,
+        "est_avg": 43.1,
+        "conciseness_avg": 4.0
+      }
+    ],
+    "crossovers": {
+      "q1": 2.5,
+      "q2": 11.0,
+      "q3": 13.2
+    }
+  }
+}

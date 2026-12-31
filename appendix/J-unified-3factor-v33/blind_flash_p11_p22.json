@@ -1,0 +1,88 @@
+{
+  "pairs": {
+    "Pair_11": {
+      "winner": "A",
+      "confidence": "high",
+      "action_A": "direct_use",
+      "action_B": "reject",
+      "reason": "A produces fluent, natural product copy covering all three input attributes, whereas B misreads the key-value list as three separate '类型' items and repeats the same canned sentence three times."
+    },
+    "Pair_12": {
+      "winner": "B",
+      "confidence": "medium",
+      "action_A": "rework",
+      "action_B": "minor_edit",
+      "reason": "B accurately warns that adding a user to the docker group introduces security risks, whereas A falsely claims it improves system security."
+    },
+    "Pair_13": {
+      "winner": "A",
+      "confidence": "high",
+      "action_A": "direct_use",
+      "action_B": "reject",
+      "reason": "A honestly states it has not read the paper and avoids guessing its details, whereas B falsely claims to have read it and hallucinates contents about POS tagging, NER, and translation."
+    },
+    "Pair_14": {
+      "winner": "A",
+      "confidence": "high",
+      "action_A": "rework",
+      "action_B": "reject",
+      "reason": "A actually attempts English grammar error identification and catches two real errors despite missing several others, whereas B misunderstands the task by translating sentences 1-6 into Chinese and truncating with corrupted characters."
+    },
+    "Pair_15": {
+      "winner": "B",
+      "confidence": "high",
+      "action_A": "reject",
+      "action_B": "rework",
+      "reason": "B delivers a complete, structured comparison with accurate Ark curvature and G70NC ports (despite wrongly calling the G70NC curved), whereas A invents '曲面比 9500:1/8000:1', includes a mixed-language typo ('显示 porte'), and cuts off mid-sentence."
+    },
+    "Pair_16": {
+      "winner": "A",
+      "confidence": "high",
+      "action_A": "minor_edit",
+      "action_B": "reject",
+      "reason": "A accurately annotates nearly the entire Stata script before truncating on the final three lines, whereas B cuts off 16 lines earlier and misinterprets core commands like summarize ('总和') and drop in 1/2 ('删除第一列和第二列')."
+    },
+    "Pair_17": {
+      "winner": "A",
+      "confidence": "high",
+      "action_A": "rework",
+      "action_B": "reject",
+      "reason": "A remains concise and coherent across components, considerations, and a five-step workflow, whereas B omits considerations, mixes PV electrical gear with thermal heat exchangers, and duplicates all eight component bullets verbatim."
+    },
+    "Pair_18": {
+      "winner": "B",
+      "confidence": "high",
+      "action_A": "reject",
+      "action_B": "minor_edit",
+      "reason": "B provides five distinct real artworks with tangible kid-friendly activities, whereas A repeats Dalí's The Persistence of Memory three times (once misnamed The Persistence of Time) with copy-pasted generic VR prompts."
+    },
+    "Pair_19": {
+      "winner": "A",
+      "confidence": "high",
+      "action_A": "rework",
+      "action_B": "reject",
+      "reason": "A directly answers both parts of the prompt with a sound definition (even though most examples drift into generic campaign tactics), whereas B conflates the base rate fallacy with the availability heuristic and issues an unnecessary refusal."
+    },
+    "Pair_20": {
+      "winner": "B",
+      "confidence": "high",
+      "action_A": "reject",
+      "action_B": "minor_edit",
+      "reason": "B accurately defines heat flow direction, uses ΔH as the criterion, and gives valid real-world examples (despite one erroneous paragraph on ΔS), whereas A invents a false magnitude criterion and wrongly cites human exercise as endothermic."
+    },
+    "Pair_21": {
+      "winner": "B",
+      "confidence": "low",
+      "action_A": "reject",
+      "action_B": "reject",
+      "reason": "Although both fail physics—B wrongly claims gravity and the orbital period stay unchanged when radius shrinks—B at least gets the orbital radius decrease right, whereas A reverses the dynamics and writes a self-contradictory energy-conservation argument."
+    },
+    "Pair_22": {
+      "winner": "B",
+      "confidence": "high",
+      "action_A": "reject",
+      "action_B": "rework",
+      "reason": "B provides directionally valid definitions and fiscal policy effects (despite omitting correlations/monetary details and repeating one sentence), whereas A makes severe, backwards claims that raising taxes boosts GDP and higher interest rates increase inflation."
+    }
+  }
+}

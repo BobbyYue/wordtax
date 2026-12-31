@@ -1,0 +1,204 @@
+{
+  "scenario": "decision",
+  "sub_scenario": "proposal_prd",
+  "audience": "peer",
+  "disabled_items": [],
+  "probes": [
+    {
+      "id": "delete_impact",
+      "verdict": "pass",
+      "finding": "全文句句带财务测算与敏感性边界，删去任一成本或爬坡约束均会改变选型结论。",
+      "evidence": [
+        "自建仓盈亏平衡点卡在年单量64万单，一旦明年跨境关税上调导致美区订单跌幅超过22%，自建仓单均成本就会反超到4.39美元"
+      ]
+    },
+    {
+      "id": "non_obvious",
+      "verdict": "pass",
+      "finding": "跳出“自建单均更便宜就立刻自建”的直觉，算清64万单盈亏平衡线与4个月招工爬坡错过黑五的隐性约束。",
+      "evidence": [
+        "招满18名熟手仓管至少要四个月爬坡期，根本赶不上今年黑五备货窗口"
+      ]
+    },
+    {
+      "id": "boundary_counterexample",
+      "verdict": "pass",
+      "finding": "明确给出反转触发线：明年Q2年化单量站稳95万单以上再转自建，订单跌超22%自建反亏。",
+      "evidence": [
+        "等明年Q2实际年化单量站稳95万单以上再启动自建仓选址"
+      ]
+    },
+    {
+      "id": "reader_bottleneck",
+      "verdict": "fail",
+      "finding": "全文600余字一逗到底无分段、无标题、核心建议埋在最后110字，且夹杂45字长定语与双重否定，决策者首屏15秒内找不到拍板结论。",
+      "evidence": [
+        "就目前洛杉矶合作三方仓在十到十二月旺季期间所暴露出的爆仓积压与单均操作费连续上调的运行态势而言",
+        "并非不能不警惕单量回落的反噬风险"
+      ]
+    }
+  ],
+  "cognitive_gain": {
+    "reader_baseline": "熟悉跨境仓配常规报价，但不清楚美西自建仓的盈亏平衡单量与黑五前招工爬坡约束。",
+    "claimed_rung": "D",
+    "evidence": {
+      "mechanism_quote": "自建仓盈亏平衡点卡在年单量64万单，一旦明年跨境关税上调导致美区订单跌幅超过22%，自建仓单均成本就会反超到4.39美元",
+      "alternative_ruled_out": "招满18名熟手仓管至少要四个月爬坡期，根本赶不上今年黑五备货窗口",
+      "decision_quote": "先和当地头部仓源签两年期半托管保底库容协议把单均锁在3.68美元并写入旺季低于92%上网率双倍免租赔付条款，由供应链负责人张伟在10月18日前完成法务终审与签约",
+      "alternative_option": "在安大略市自建一个12万平方英尺的独立仓",
+      "reversal_condition": "等明年Q2实际年化单量站稳95万单以上再启动自建仓选址"
+    }
+  },
+  "question_ledger": [
+    {
+      "id": "Q1",
+      "question": "美西仓明年应续约三方仓、立即自建还是签半托管保底仓？",
+      "critical": true,
+      "support_status": "supported",
+      "evidence_quote": "先和当地头部仓源签两年期半托管保底库容协议把单均锁在3.68美元"
+    }
+  ],
+  "content": {
+    "cov_req": 0.96,
+    "r_dry": 0.95,
+    "r_claim": 0.94,
+    "r_numeric": 0.96,
+    "r_boundary": 0.95,
+    "s_judgment": 9.2,
+    "s_action": 9.2,
+    "s_insight": 9.0,
+    "accuracy_flaws": [],
+    "accuracy_cap_reason": "成本摊销、盈亏平衡点与责任人闭环自洽，无事实硬伤。"
+  },
+  "entry_ledger": {
+    "c1_core_conclusion": 0,
+    "c2_action_or_impact": 0,
+    "c3_scope_or_subject": 1,
+    "has_section_order": 0,
+    "has_jump_path": 0,
+    "headings_total": 0,
+    "headings_informative": 0
+  },
+  "structure_ledger": {
+    "parallel_total": 0,
+    "parallel_consistent": 0,
+    "coherence_breaks": 1,
+    "sections_total": 1,
+    "sections_focused": 0
+  },
+  "layout_ledger": {
+    "first_screen_clean": 0,
+    "tables_compact": 0,
+    "breathing_rhythm": 0,
+    "visual_hierarchy": 0,
+    "visuals_total": 0,
+    "visuals_passed": 0
+  },
+  "wording_ledger": {
+    "bloated_examples": 0,
+    "syntax_traps": 3,
+    "jargon_total": 2,
+    "jargon_explained": 2
+  },
+  "readability": {
+    "E1": {
+      "lead_hit": 0.15,
+      "roadmap_preview": 0.2,
+      "heading_nav": 0.2
+    },
+    "E2": {
+      "r_uniform": 0.5,
+      "r_coherence": 0.68,
+      "r_one_job": 0.35
+    },
+    "E3": {
+      "r_wall": 1.0,
+      "s_anchor": 0.0,
+      "s_layout": 0.3,
+      "s_page": 0.65,
+      "f_left_edge": 0.1
+    },
+    "E4": {
+      "r_example_sub": 1.0,
+      "s_syntax": 0.35,
+      "r_term": 0.92
+    }
+  },
+  "defect_ledger": [
+    {
+      "span": "关于美西履约仓明年合约怎么签的事我把近十二个月的物流台账和财务赔付明细全部拉通算了一遍",
+      "dimension": "E1",
+      "metric": "lead_hit",
+      "reason": "首屏未前置拍板结论，核心建议埋在文末最后一句"
+    },
+    {
+      "span": "每年固定成本要背240.1万美元，在当前年单量82万单的基数下折算单均履约成本是3.61美元",
+      "dimension": "E3",
+      "metric": "r_wall",
+      "reason": "600余字整段一逗到底无分段，三套方案成本与风险指标挤在纯文本字墙内"
+    },
+    {
+      "span": "并非不能不警惕单量回落的反噬风险",
+      "dimension": "E4",
+      "metric": "s_syntax",
+      "reason": "双重否定叠床架屋，且前文含45字多层定语长分句，显著拖慢逐句解码"
+    }
+  ],
+  "executive_summary": {
+    "headline": "测算与风控极扎实，但被600字一逗到底字墙埋没",
+    "core_issues": [
+      "拍板结论（签两年半托管保底仓）藏在全文末尾，管理层扫读首屏无法获知决策方向。",
+      "三套方案的成本、盈亏平衡点与爬坡周期全部糊在同一自然段内，缺少横向对比表。",
+      "存在45字长定语嵌套与“并非不能不警惕”双重否定绕弯分句。"
+    ],
+    "top_actions": [
+      "将“推荐签两年半托管保底仓 + 10月18日签约 + 95万单转自建触发线”提至首段前3行。",
+      "把现三方仓、全资自建仓、半托管保底仓拆成4列对比表，一眼看清成本与抗跌边界。",
+      "拆开长定语并把双重否定改为直陈句“必须警惕订单回落风险”。"
+    ],
+    "keep": [
+      "保留82万单基数、64万单盈亏平衡线与关税跌量22%反亏的完整财务推演。",
+      "保留驻美团队4个月招工爬坡赶不上黑五的落地执行约束。"
+    ]
+  },
+  "prescriptions": [
+    {
+      "track": "expression",
+      "title": "前置拍板结论与反转触发条件",
+      "where": "全文首段",
+      "why": "决策评审首屏需在10秒内交代选哪个方案、谁在何时前落地、什么条件下改主意。",
+      "before": [
+        "关于美西履约仓明年合约怎么签的事我把近十二个月的物流台账和财务赔付明细全部拉通算了一遍……所以综合算下来今年最稳妥的拍板动作是先和当地头部仓源签两年期半托管保底库容协议"
+      ],
+      "after": [
+        "**拍板建议**：暂缓全资自建，先签**两年期半托管保底仓**（单均锁死 `$3.68`，旺季 48h 上网率 `<92%` 双倍免租赔付），由**张伟于 10 月 18 日前**完成法务终审与签约；待明年 Q2 年化单量站稳 **95 万单**后再启动自建选址。"
+      ]
+    },
+    {
+      "track": "expression",
+      "title": "将600字逗号字墙拆为三方案对照表 + 风险边界清单",
+      "where": "正文主体",
+      "why": "多方案财务与时效指标并排入表，可消除读者在字墙里来回心算的眼动损耗。",
+      "before": [
+        "单均操作费已经涨到3.82美元……在当前年单量82万单的基数下折算单均履约成本是3.61美元，加上省下的超时赔付全年净省59.0万美元"
+      ],
+      "after": [
+        "用「现三方仓 / 全资自建仓 / 半托管保底仓」对比表并排展示单均成本、旺季保障、年净省金额与黑五前就绪周期，下方用2条短列表单列64万单盈亏平衡线与18人团队爬坡约束。"
+      ]
+    },
+    {
+      "track": "expression",
+      "title": "消除长定语包裹与双重否定绕弯句",
+      "where": "原因与敏感性分析句",
+      "why": "拆短超过32字的状语套定语分句并改双重否定为主动直陈，可直接解除句法解码瓶颈。",
+      "before": [
+        "就目前洛杉矶合作三方仓在十到十二月旺季期间所暴露出的爆仓积压与单均操作费连续上调的运行态势而言",
+        "并非不能不警惕单量回落的反噬风险"
+      ],
+      "after": [
+        "洛杉矶现三方仓单均操作费已涨至 `$3.82`，且 10–12 月旺季严重爆仓",
+        "必须警惕订单回落对固定租金的反噬风险"
+      ]
+    }
+  ]
+}

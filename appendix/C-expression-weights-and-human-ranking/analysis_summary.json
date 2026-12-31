@@ -1,0 +1,114 @@
+{
+  "scores_by_dv": {
+    "D1_E4": {
+      "entry": 0.96,
+      "structure": 0.955,
+      "layout": 0.9450000000000001,
+      "wording": 0.14500000000000002
+    },
+    "D3_E3": {
+      "entry": 0.89,
+      "structure": 0.785,
+      "layout": 0.07500000000000001,
+      "wording": 0.915
+    },
+    "D1_E3": {
+      "entry": 0.9099999999999999,
+      "structure": 0.86,
+      "layout": 0.07500000000000001,
+      "wording": 0.96
+    },
+    "D4_E4": {
+      "entry": 0.97,
+      "structure": 0.94,
+      "layout": 0.95,
+      "wording": 0.235
+    },
+    "D1_E2": {
+      "entry": 0.875,
+      "structure": 0.12,
+      "layout": 0.9299999999999999,
+      "wording": 0.94
+    },
+    "D1_E1": {
+      "entry": 0.04,
+      "structure": 0.84,
+      "layout": 0.95,
+      "wording": 0.955
+    },
+    "D2_E4": {
+      "entry": 0.975,
+      "structure": 0.955,
+      "layout": 0.97,
+      "wording": 0.18
+    },
+    "D4_E2": {
+      "entry": 0.8300000000000001,
+      "structure": 0.095,
+      "layout": 0.94,
+      "wording": 0.925
+    },
+    "D2_E1": {
+      "entry": 0.07500000000000001,
+      "structure": 0.895,
+      "layout": 0.985,
+      "wording": 0.965
+    },
+    "D3_E1": {
+      "entry": 0.095,
+      "structure": 0.91,
+      "layout": 0.975,
+      "wording": 0.95
+    },
+    "D2_E3": {
+      "entry": 0.81,
+      "structure": 0.795,
+      "layout": 0.05,
+      "wording": 0.96
+    },
+    "D2_E2": {
+      "entry": 0.87,
+      "structure": 0.09,
+      "layout": 0.94,
+      "wording": 0.95
+    },
+    "D3_E4": {
+      "entry": 0.965,
+      "structure": 0.935,
+      "layout": 0.96,
+      "wording": 0.19
+    },
+    "D4_E3": {
+      "entry": 0.88,
+      "structure": 0.88,
+      "layout": 0.07500000000000001,
+      "wording": 0.965
+    },
+    "D4_E1": {
+      "entry": 0.09,
+      "structure": 0.6599999999999999,
+      "layout": 0.96,
+      "wording": 0.965
+    },
+    "D3_E2": {
+      "entry": 0.815,
+      "structure": 0.2,
+      "layout": 0.94,
+      "wording": 0.9299999999999999
+    }
+  },
+  "binary_weights": {
+    "entry": 0.196,
+    "structure": 0.241,
+    "layout": 0.3181,
+    "wording": 0.2449
+  },
+  "strength_weights": {
+    "entry": 0.1798,
+    "structure": 0.2485,
+    "layout": 0.3389,
+    "wording": 0.2328
+  },
+  "duels_count": 96,
+  "swap_consistency": 1.0
+}

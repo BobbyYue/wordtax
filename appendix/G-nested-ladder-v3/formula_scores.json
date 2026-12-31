@@ -1,0 +1,74 @@
+{
+  "Doc_F": {
+    "name": "S1 · 真决策强稿",
+    "scenario": "decision",
+    "v27": 95,
+    "pure_prod": 83,
+    "v30": 94,
+    "c_lad": 94.0,
+    "p_bloat": 0.0
+  },
+  "Doc_C": {
+    "name": "S2 · 扎实矿石稿(缺行动)",
+    "scenario": "decision",
+    "v27": 80,
+    "pure_prod": 40,
+    "v30": 77,
+    "c_lad": 77.5,
+    "p_bloat": 0.0
+  },
+  "Doc_H": {
+    "name": "S3 · 工整只堆数据(事实层)",
+    "scenario": "decision",
+    "v27": 69,
+    "pure_prod": 9,
+    "v30": 50,
+    "c_lad": 51.4,
+    "p_bloat": 1.0
+  },
+  "Doc_A": {
+    "name": "S4 · 工整结论越界(乱发补贴)",
+    "scenario": "decision",
+    "v27": 75,
+    "pure_prod": 11,
+    "v30": 47,
+    "c_lad": 47.0,
+    "p_bloat": 0.0
+  },
+  "Doc_E": {
+    "name": "S5 · 空中楼阁(事实差+强拍板)",
+    "scenario": "decision",
+    "v27": 44,
+    "pure_prod": 0,
+    "v30": 17,
+    "c_lad": 19.4,
+    "p_bloat": 2.9
+  },
+  "Doc_B": {
+    "name": "S6 · 深度原理科普(无决策)",
+    "scenario": "comprehension",
+    "v27": 95,
+    "pure_prod": 88,
+    "v30": 94,
+    "c_lad": 93.7,
+    "p_bloat": 0.0
+  },
+  "Doc_G": {
+    "name": "S7 · 操作手册SOP(无洞见)",
+    "scenario": "execution",
+    "v27": 96,
+    "pure_prod": 90,
+    "v30": 95,
+    "c_lad": 94.8,
+    "p_bloat": 0.0
+  },
+  "Doc_D": {
+    "name": "S8 · 注水稀释稿(48%废话)",
+    "scenario": "decision",
+    "v27": 62,
+    "pure_prod": 42,
+    "v30": 59,
+    "c_lad": 89.4,
+    "p_bloat": 30.0
+  }
+}

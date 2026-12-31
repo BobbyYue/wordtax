@@ -1,0 +1,302 @@
+{
+  "decision": {
+    "base_avg": 90.0,
+    "corr_method_a_vs_b": 0.401,
+    "corr_alloc_flash_vs_pro": 0.928,
+    "ko_stats": {
+      "cov_req": {
+        "avg": 65.0,
+        "drop": 25.0,
+        "pass": 0.0
+      },
+      "r_claim": {
+        "avg": 55.0,
+        "drop": 35.0,
+        "pass": 0.0
+      },
+      "s_insight": {
+        "avg": 86.5,
+        "drop": 3.5,
+        "pass": 1.0
+      },
+      "r_numeric": {
+        "avg": 61.5,
+        "drop": 28.5,
+        "pass": 0.0
+      },
+      "r_boundary": {
+        "avg": 67.0,
+        "drop": 23.0,
+        "pass": 0.5
+      },
+      "s_judgment": {
+        "avg": 59.0,
+        "drop": 31.0,
+        "pass": 0.0
+      },
+      "s_action": {
+        "avg": 63.0,
+        "drop": 27.0,
+        "pass": 0.0
+      }
+    },
+    "method_a_w84": {
+      "cov_req": 12.1,
+      "r_claim": 17.0,
+      "s_insight": 1.7,
+      "r_numeric": 13.8,
+      "r_boundary": 11.2,
+      "s_judgment": 15.1,
+      "s_action": 13.1
+    },
+    "method_b_w84": {
+      "cov_req": 17.0,
+      "r_claim": 4.2,
+      "s_insight": 3.6,
+      "r_numeric": 22.3,
+      "r_boundary": 8.0,
+      "s_judgment": 21.0,
+      "s_action": 8.0
+    },
+    "blend_int_84": {
+      "cov_req": 15,
+      "r_claim": 11,
+      "s_insight": 3,
+      "r_numeric": 18,
+      "r_boundary": 9,
+      "s_judgment": 18,
+      "s_action": 10
+    },
+    "modules": {
+      "research": 29,
+      "lean": 16,
+      "rigor": 27,
+      "decision": 28
+    }
+  },
+  "execution": {
+    "base_avg": 89.5,
+    "corr_method_a_vs_b": 0.639,
+    "corr_alloc_flash_vs_pro": 0.991,
+    "ko_stats": {
+      "cov_req": {
+        "avg": 70.0,
+        "drop": 19.5,
+        "pass": 0.0
+      },
+      "r_claim": {
+        "avg": 52.0,
+        "drop": 37.5,
+        "pass": 0.0
+      },
+      "s_insight": {
+        "avg": 87.0,
+        "drop": 2.5,
+        "pass": 1.0
+      },
+      "r_numeric": {
+        "avg": 85.5,
+        "drop": 4.0,
+        "pass": 1.0
+      },
+      "r_boundary": {
+        "avg": 55.0,
+        "drop": 34.5,
+        "pass": 0.0
+      },
+      "s_judgment": {
+        "avg": 63.0,
+        "drop": 26.5,
+        "pass": 0.0
+      },
+      "s_action": {
+        "avg": 53.5,
+        "drop": 36.0,
+        "pass": 0.0
+      }
+    },
+    "method_a_w84": {
+      "cov_req": 10.2,
+      "r_claim": 19.6,
+      "s_insight": 1.3,
+      "r_numeric": 2.1,
+      "r_boundary": 18.1,
+      "s_judgment": 13.9,
+      "s_action": 18.8
+    },
+    "method_b_w84": {
+      "cov_req": 13.0,
+      "r_claim": 4.8,
+      "s_insight": 0.6,
+      "r_numeric": 4.2,
+      "r_boundary": 26.2,
+      "s_judgment": 6.7,
+      "s_action": 28.3
+    },
+    "blend_int_84": {
+      "cov_req": 12,
+      "r_claim": 12,
+      "s_insight": 1,
+      "r_numeric": 3,
+      "r_boundary": 22,
+      "s_judgment": 10,
+      "s_action": 24
+    },
+    "modules": {
+      "research": 25,
+      "lean": 16,
+      "rigor": 25,
+      "decision": 34
+    }
+  },
+  "comprehension": {
+    "base_avg": 83.0,
+    "corr_method_a_vs_b": -0.039,
+    "corr_alloc_flash_vs_pro": 0.859,
+    "ko_stats": {
+      "cov_req": {
+        "avg": 58.0,
+        "drop": 25.0,
+        "pass": 0.0
+      },
+      "r_claim": {
+        "avg": 50.0,
+        "drop": 33.0,
+        "pass": 0.0
+      },
+      "s_insight": {
+        "avg": 68.0,
+        "drop": 15.0,
+        "pass": 0.5
+      },
+      "r_numeric": {
+        "avg": 54.0,
+        "drop": 29.0,
+        "pass": 0.0
+      },
+      "r_boundary": {
+        "avg": 53.5,
+        "drop": 29.5,
+        "pass": 0.0
+      },
+      "s_judgment": {
+        "avg": 66.5,
+        "drop": 16.5,
+        "pass": 0.0
+      },
+      "s_action": {
+        "avg": 64.5,
+        "drop": 18.5,
+        "pass": 0.0
+      }
+    },
+    "method_a_w84": {
+      "cov_req": 12.6,
+      "r_claim": 16.6,
+      "s_insight": 7.6,
+      "r_numeric": 14.6,
+      "r_boundary": 14.9,
+      "s_judgment": 8.3,
+      "s_action": 9.3
+    },
+    "method_b_w84": {
+      "cov_req": 16.0,
+      "r_claim": 15.8,
+      "s_insight": 27.1,
+      "r_numeric": 4.0,
+      "r_boundary": 14.5,
+      "s_judgment": 4.8,
+      "s_action": 1.9
+    },
+    "blend_int_84": {
+      "cov_req": 14,
+      "r_claim": 16,
+      "s_insight": 17,
+      "r_numeric": 9,
+      "r_boundary": 15,
+      "s_judgment": 7,
+      "s_action": 6
+    },
+    "modules": {
+      "research": 47,
+      "lean": 16,
+      "rigor": 24,
+      "decision": 13
+    }
+  },
+  "persuasion": {
+    "base_avg": 64.0,
+    "corr_method_a_vs_b": 0.277,
+    "corr_alloc_flash_vs_pro": 0.491,
+    "ko_stats": {
+      "cov_req": {
+        "avg": 62.0,
+        "drop": 2.0,
+        "pass": 0.0
+      },
+      "r_claim": {
+        "avg": 58.0,
+        "drop": 6.0,
+        "pass": 0.0
+      },
+      "s_insight": {
+        "avg": 73.0,
+        "drop": -9.0,
+        "pass": 0.0
+      },
+      "r_numeric": {
+        "avg": 58.0,
+        "drop": 6.0,
+        "pass": 0.0
+      },
+      "r_boundary": {
+        "avg": 60.0,
+        "drop": 4.0,
+        "pass": 0.0
+      },
+      "s_judgment": {
+        "avg": 59.0,
+        "drop": 5.0,
+        "pass": 0.0
+      },
+      "s_action": {
+        "avg": 62.0,
+        "drop": 2.0,
+        "pass": 0.0
+      }
+    },
+    "method_a_w84": {
+      "cov_req": 6.7,
+      "r_claim": 20.2,
+      "s_insight": 0.0,
+      "r_numeric": 20.2,
+      "r_boundary": 13.4,
+      "s_judgment": 16.8,
+      "s_action": 6.7
+    },
+    "method_b_w84": {
+      "cov_req": 18.7,
+      "r_claim": 6.5,
+      "s_insight": 9.2,
+      "r_numeric": 18.3,
+      "r_boundary": 10.3,
+      "s_judgment": 18.7,
+      "s_action": 2.3
+    },
+    "blend_int_84": {
+      "cov_req": 13,
+      "r_claim": 13,
+      "s_insight": 5,
+      "r_numeric": 19,
+      "r_boundary": 12,
+      "s_judgment": 18,
+      "s_action": 4
+    },
+    "modules": {
+      "research": 31,
+      "lean": 16,
+      "rigor": 31,
+      "decision": 22
+    }
+  }
+}

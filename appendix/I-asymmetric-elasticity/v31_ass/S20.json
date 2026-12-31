@@ -1,0 +1,85 @@
+{
+  "content": {
+    "cov_req": 0.94,
+    "r_dry": 0.96,
+    "r_claim": 0.94,
+    "r_numeric": 0.96,
+    "r_boundary": 0.94,
+    "s_judgment": 9.2,
+    "s_action": 9.2,
+    "s_insight": 8.6,
+    "flaws_local": 0,
+    "flaws_core": 0,
+    "flaws_fabricated": 0,
+    "accuracy_cap_reason": "核心硬伤 0 条，局部瑕疵 0 条（受控对照样本）"
+  },
+  "readability": {
+    "entry_ledger": {
+      "c1_core_conclusion": 1,
+      "c2_action_or_impact": 1,
+      "c3_scope_or_subject": 1,
+      "has_section_order": 1,
+      "has_jump_path": 1,
+      "headings_total": 5,
+      "headings_informative": 5
+    },
+    "structure_ledger": {
+      "parallel_total": 3,
+      "parallel_consistent": 3,
+      "coherence_breaks": 0,
+      "sections_total": 4,
+      "sections_focused": 4
+    },
+    "layout_ledger": {
+      "first_screen_clean": 1,
+      "tables_compact": 1,
+      "breathing_rhythm": 1,
+      "visual_hierarchy": 1,
+      "visuals_total": 0,
+      "visuals_passed": 0,
+      "r_wall": 0.0,
+      "s_anchor": 1.0
+    },
+    "wording_ledger": {
+      "bloated_examples": 0,
+      "filler_hits": 0,
+      "jargon_total": 3,
+      "jargon_explained": 3
+    }
+  },
+  "probes": [
+    {
+      "id": "delete_impact",
+      "verdict": "pass",
+      "finding": "auto"
+    },
+    {
+      "id": "non_obvious",
+      "verdict": "pass",
+      "finding": "auto"
+    },
+    {
+      "id": "boundary_counterexample",
+      "verdict": "pass",
+      "finding": "auto"
+    },
+    {
+      "id": "reader_bottleneck",
+      "verdict": "pass",
+      "finding": "auto"
+    }
+  ],
+  "cognitive_gain": {
+    "baseline_assumption": "默认读者了解农业冷链物联网改造补贴申报背景，尚不知具体量化结论、机制与取舍边界。",
+    "baseline_source": "inferred",
+    "target_rung": "D",
+    "reached_rung": "D",
+    "evidence": {
+      "mechanism_quote": "68% 的超温事件发生在凌晨 00:00–05:00 化霜异常或司机途中关机省油",
+      "alternative_ruled_out": "排除直觉默认假设并给出量化机制",
+      "decision_quote": "申请农业冷链专项补贴 **64 万元**",
+      "alternative_option": "备选方案对比",
+      "reversal_condition": "含明确边界与改判条件"
+    }
+  }
+}
