@@ -1,24 +1,24 @@
-# WordTax (v3.4.0)
+# WordTax
 
 [简体中文](README.md) · **English**
 
 **Document value grading, Word Tax diagnosis, surgical `Judge → Fix` rewriting, and low-tax authoring skill** for Codex, Claude Code, Cursor, Antigravity, and any `SKILL.md`-compatible AI agent.
 
-Strong substance still fails if busy readers cannot locate the decision in 15 seconds or get bogged down in dense text walls and nested bureaucratic clauses. WordTax separates **what the substance is worth (`Content Score C`)** from **how much of it the target audience actually absorbs (`Effective Readability E_eff`)**, quantifies the value lost to poor delivery (**`Word Tax = C − C × E_eff`**), and ranks concrete 1-to-1 rewrites by counterfactual score gain (`ΔV`).
+Strong substance still fails if busy readers cannot locate the decision in 15 seconds or stall inside dense text walls and hedged clauses. WordTax separates **what the substance is worth (`Content Score`)** from **how much of it the target audience actually absorbs (`Effective Readability`)**:
+
+> **`Final Score = Content Score × Effective Readability`**　|　**`Word Tax = Content Score − Final Score`**
 
 ---
 
-## Live Examples & Interactive Textbooks
+## Live Examples
 
-Every report and textbook is a **zero-CDN, single-file offline HTML** document—download and open directly in any browser:
+Every report is a **zero-CDN, single-file offline HTML** document—download and open in any browser to inspect the score waterfall, 22-metric audit ledger, and 1-to-1 rewrites ranked by score gain:
 
-- **[`examples/zh-warehouse-decision/`](examples/zh-warehouse-decision/)**: *High Ore, Heavy Shell → Surgical `Judge → Fix` Revision* — Draft scores `V = 39` (`C = 87 × E = 45%`, Word Tax `−48`); structure-only revision with zero invented facts recovers **`+47 pts`** to `V = 86` (`C = 89 × E = 97%`, Word Tax `−3`).
-- **[`examples/zh-pretty-slop-trap/`](examples/zh-pretty-slop-trap/)**: *Pretty Shell, Empty/Flawed Ore (Anti-Gaming)* — Crisp Markdown tables and bold anchors (`E = 92%`) hiding a subtraction error, an unverified single-cause overclaim, and empty buzzwords get pierced down to `C = 1.9, V = 1.8` (`Hold Publication`).
-- **[`examples/en-cache-postmortem/`](examples/en-cache-postmortem/)**: *English Incident Postmortem (`--lang en`)* — Evaluates a Redis/Postgres cache-stampede postmortem (`C = 88, E = 94%, V = 82`), flagging a double-negative bureaucratic hedge (`"not unreasonable... to consider"`) and missing action-item deadlines.
-- **Flagship HTML Textbooks (`appendix/reports/`)**:
-  - [`wordtax_guide.html`](appendix/reports/wordtax_guide.html) — Full architectural & CLI user guide.
-  - [`wordtax_math_principles.html`](appendix/reports/wordtax_math_principles.html) — Complete mathematical derivations, RLHF/RLVR training critique, interactive calculator, and falsifiable probe design.
-  - [`wordtax_orthogonality_collinearity_textbook.html`](appendix/reports/wordtax_orthogonality_collinearity_textbook.html) — Covariance, inner products, FWL partial correlation, VIF, distance correlation (`dCor`), KSG mutual information, and the v3.4.0 orthogonality audit.
+| Scenario | What Happened | Score Breakdown (`Final = Content × Readability`) | Draft & Offline HTML Reports |
+| :--- | :--- | :--- | :--- |
+| **[High Ore, Heavy Shell · Surgical Revision](examples/zh-warehouse-decision/)** | Solid financial & sensitivity analysis buried inside a 600-char comma wall with a buried decision and double negatives; structure-only revision with zero invented facts recovers **`+47 pts`** | Draft: `87` × `45%` → **`39`** (Tax `−48`)<br>Revised: `89` × `97%` → **`86`** (Tax `−3`) | [Draft](examples/zh-warehouse-decision/draft.md) · [Revised](examples/zh-warehouse-decision/revised.md)<br>[Draft HTML](https://raw.githubusercontent.com/BobbyYue/wordtax/main/examples/zh-warehouse-decision/draft-diagnosis.html) · [Revision Diff HTML](https://raw.githubusercontent.com/BobbyYue/wordtax/main/examples/zh-warehouse-decision/revision-comparison.html) |
+| **[Pretty Shell, Flawed Ore · Anti-Gaming](examples/zh-pretty-slop-trap/)** | Crisp Markdown tables and bold anchors (`92%` readability) hiding a subtraction error, an unverified single-cause overclaim, and empty buzzwords | `1.9` × `92%` → **`1.8`** (1-decimal low-end gradient; `Hold Publication`) | [Sample](examples/zh-pretty-slop-trap/document.md)<br>[Anti-Gaming HTML](https://raw.githubusercontent.com/BobbyYue/wordtax/main/examples/zh-pretty-slop-trap/diagnosis-report.html) |
+| **[English Incident Postmortem (`--lang en`)](examples/en-cache-postmortem/)** | Clear cache-stampede causal proof and telemetry falsification; pinpoints a double-negative bureaucratic hedge (`not unreasonable... to consider`) and missing action deadline | `88` × `94%` → **`82`** (Tax `−6`) | [Postmortem](examples/en-cache-postmortem/document.md)<br>[English Diagnosis HTML](https://raw.githubusercontent.com/BobbyYue/wordtax/main/examples/en-cache-postmortem/diagnosis-report.html) |
 
 ---
 
@@ -33,44 +33,36 @@ git clone https://github.com/BobbyYue/wordtax.git ~/.agents/skills/wordtax
 
 > Using a host-specific skill folder? Clone or symlink into `~/.claude/skills/wordtax`, `~/.codex/skills/wordtax`, or `.cursor/skills/wordtax`.
 
-Then ask your agent in plain English (or Chinese—report language automatically matches your prompt):
+Ask your agent directly in natural language (report language automatically matches your prompt):
 
 ```text
 Use wordtax to grade this RFC for engineering peers, generate the offline HTML diagnosis report, and list the top 2 edits with the highest score gain.
 ```
 
-To verify locally from the terminal without an LLM:
+---
 
-```bash
-python3 -B scripts/grader.py list-scenarios
-python3 -B evals/benchmark.py controls
-python3 -B -m unittest discover -s tests -p 'test_*.py'
-python3 -B tools/check_repository.py
-```
+## Common Workflows
+
+| Goal | What to Tell Your Agent | Workflow Triggered |
+| :--- | :--- | :--- |
+| **Grade & diagnose an existing draft** | "Use `wordtax` to score this proposal for cross-team peers and output an HTML diagnosis report." | **Single-pass Lite**: deterministic layout/math scan → verbatim-quoted probes → Python scoring & ROI ranking |
+| **Surgical `Judge → Fix` rewrite & diff** | "Rewrite this draft following the `wordtax` prescriptions without inventing facts, and generate a before/after HTML comparison." | **`Judge → Fix` loop**: enforces `≤ 1.05×` length budget, blocks ungrounded content-score inflation, and checks table/style preservation |
+| **Draft low-tax docs from scratch** | "Use `wordtax` standards to turn these experiment notes into an executive decision memo, and self-check before delivering." | **Pre-write guide + post-write gate**: loads [authoring-checklist.md](references/authoring-checklist.md) then verifies via `lite-score` |
+| **Counterfactual fluff deletion or blind reader test** | "Run a `wordtax` physical ablation test (or 3-tier blind spot-check) on this long report." | **Isolated subagent blind test**: deletes suspected fluff blocks and tests an isolated blind reader to empirically cap substance scores |
 
 ---
 
 ## Why WordTax Resists Score Inflation & Gaming
 
-1. **LLM Extracts Evidence; Python Owns All Math**:
-   - Progressive disclosure keeps [SKILL.md](SKILL.md) under **7.5 KB (81 lines)**.
-   - `grader.py lite-scan` deterministically measures F-pattern layout geometry, table/inline arithmetic closure, and breath-clause syntax hotspots, emitting a tailored single-scenario **`jit_contract`**.
-   - The LLM fills verbatim-quoted probes and objective counting ledgers (`assessment.json`); [scripts/scoring.py](scripts/scoring.py) deterministically computes all weights, caps, final scores, and counterfactual `ΔV` rewrite rankings.
-2. **Unified 3-Factor Multiplicative Content Formula**:
-
-   $$C = \operatorname{round}\!\left(C_{\text{ladder}} \times G_{\text{purity}} \times G_{\text{trust}}\right)$$
-
-   - **3-Tier Nested Conditional Ladder ($C_{\text{ladder}}$)** blocks insight padding when baseline task coverage fails, while saturating at a 90% excellence plateau.
-   - **SNR Purity Gate ($G_{\text{purity}}$)** exempts `≤ 10%` natural transitions and decays macro bloat smoothly ($\lambda = 1.5$).
-   - **Continuous Trust Decay ($G_{\text{trust}}$)** unifies factual errors and unverified causal overclaims ($w_{\text{over}} = 1.8$), preserving smooth positive gradients even below 10 points (`21/21` dual-blind pairwise agreement across 44 public documents).
-3. **Clause-Level Syntax Decoupling & Dynamic Asymmetric Readability (`v3.4.0`)**:
-   - Macro paragraph fluff belongs exclusively to `content.r_dry`; **`Sentence Clarity (E4.s_syntax)`** counts only breath-clause decoding traps (nested modifier chains, double negatives, unscannable spelled-out numerals) and enforces a rigid `s_syntax + 0.25` cap on $P_{\text{decode}}$.
-   - Cross-module correlation dropped from `+0.947` to **`+0.162`** (all 4-factor log-linear `VIF < 5.0`, 2×2 orthogonal double-blind `r = 0.9886`).
-4. **Verbatim Quote & Single-Attribution Guardrails**:
-   - Claiming high cognitive rungs (`Attribution R` / `Decision D`) or `pass` probe verdicts without exact substring quotes in the source text triggers automatic code-level downgrades; blaming the same span across multiple dimensions raises an immediate validation error.
+- **LLM Extracts Evidence; Python Owns All Math**: [SKILL.md](SKILL.md) stays under 7.5 KB. `grader.py lite-scan` measures layout geometry, table/inline arithmetic closure, and clause-level syntax traps locally, emitting a single-scenario checklist. The LLM only logs verbatim quotes and objective counts; Python deterministically computes every weight, cap, score, and rewrite ROI simulation.
+- **Three-Gate Content Scoring**: Content combines a conditional task ladder, a signal-to-noise purity gate, and continuous factual/overclaim trust decay. Pretty Markdown formatting cannot rescue missing baseline answers, arithmetic errors, or unverified causal claims, while low-scoring drafts retain smooth positive gradients instead of collapsing to zero.
+- **Orthogonal Macro Fluff vs. Micro Syntax**: Whole-paragraph fluff is penalized once under content purity, while **Sentence Clarity** counts only breath-clause decoding traps (deeply nested modifiers, double negatives, spelled-out decision numerals) and caps decoding speed directly. Blaming the same text span twice across modules raises a hard validation error.
+- **Substring-Verified High Scores**: Claiming high analytical depth requires exact verbatim quotes in the source text for causal mechanism, ruled-out alternatives, and decision reversal conditions; unverified claims are automatically downgraded in code.
 
 ---
 
-## License
+## References & License
 
-Original code, scoring formulas, and documentation are released under the [MIT License](LICENSE). Bundled public linguistic reference tables under `assets/` retain their respective upstream licenses (`UNICODE-LICENSE.txt`, `NGSL-NOTICE.txt`, `CMUDICT-LICENSE.txt`, `NLTK-MODEL-LICENSE.txt`).
+[Skill Entry](SKILL.md) · [Scoring Specification](references/grading.md) · [Glossary](references/glossary.md) · [Authoring Checklist](references/authoring-checklist.md) · [Rewrite & Fidelity Rules](references/rewrite-and-feishu.md) · [Ablation & Blind Spot-Check](references/ablation-and-spotcheck.md) · [Benchmark Protocol](evals/README.md) · [Math Derivations & Empirical Archive](appendix/README.md) · [Changelog](CHANGELOG.md)
+
+Original code, scoring formulas, and documentation are released under the [MIT License](LICENSE). Bundled public linguistic reference tables under `assets/` retain their respective upstream licenses.

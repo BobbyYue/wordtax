@@ -42,9 +42,8 @@ REQUIRED_FILES = [
     "examples/zh-pretty-slop-trap/diagnosis-report.html",
     "examples/en-cache-postmortem/diagnosis-report.html",
     "appendix/README.md",
-    "appendix/reports/wordtax_guide.html",
-    "appendix/reports/wordtax_math_principles.html",
-    "appendix/reports/wordtax_orthogonality_collinearity_textbook.html",
+    "appendix/archive/wordtax_math_principles.html",
+    "appendix/archive/wordtax_orthogonality_collinearity_textbook.html",
 ]
 
 
@@ -58,6 +57,9 @@ def check_versions(errors):
         errors.append(f"SKILL.md does not mention current version v{version}")
     if len(skill_txt) > 4500:
         errors.append(f"SKILL.md exceeds progressive-disclosure budget: {len(skill_txt)} > 4500 chars")
+    readme_txt = (ROOT / "README.md").read_text(encoding="utf-8")
+    if "appendix/archive/" in readme_txt or "appendix/reports/" in readme_txt:
+        errors.append("README.md front page must not link deep archived HTML textbooks directly; route through appendix/README.md")
 
 
 def check_markdown_links(errors):

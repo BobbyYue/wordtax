@@ -17,7 +17,7 @@ All notable architectural, mathematical, and engineering changes to **WordTax** 
   - Slimmed `SKILL.md` by `-82.4%` (`22.5 KB → 4.4 KB`, `81` lines, `154`-char YAML description) with zero host lock-in across Claude Code, Codex, Cursor, and Antigravity.
   - Extracted dedicated on-demand manuals `references/rewrite-and-feishu.md` and `references/ablation-and-spotcheck.md`.
 - **Orthogonality Textbook & Empirical Appendices**:
-  - Added `appendix/reports/wordtax_orthogonality_collinearity_textbook.html` and `appendix/K-orthogonality-syntax-decoupling-v34/` (44-doc FWL/VIF/dCor/KSG-MI audit + `N = 8` 2×2 orthogonal double-blind verification).
+  - Added `appendix/archive/wordtax_orthogonality_collinearity_textbook.html` and `appendix/K-orthogonality-syntax-decoupling-v34/` (44-doc FWL/VIF/dCor/KSG-MI audit + `N = 8` 2×2 orthogonal double-blind verification).
 
 ---
 
